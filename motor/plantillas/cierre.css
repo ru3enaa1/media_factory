@@ -1,6 +1,6 @@
 /* El cierre de los videos (cierre.js; .claude/skills/art/movimiento.md, sección 6).
    La frase que cierra la historia y el logotipo que se arma. Lo usan lienzo, accion,
-   dentro, cuentas y cielo. */
+   dentro, cuentas, cielo y chat. */
 .cz { position: absolute; inset: 0; z-index: 60; display: none; pointer-events: none; }
 .cz-fondo { position: absolute; inset: 0; }
 .cz-velo { position: absolute; inset: 0; opacity: 0;

@@ -1,6 +1,6 @@
 // El cierre de los videos (.claude/skills/art/movimiento.md, sección 6). Script clásico:
 // depende de base.js (window.Base). Lo usan lienzo.html, accion.html, dentro.html,
-// cuentas.html y cielo.html.
+// cuentas.html, cielo.html y chat.html.
 //
 // Dos tiempos, unos 4 segundos:
 //   1. La frase que cierra la historia entra palabra por palabra; la parte entre

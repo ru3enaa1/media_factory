@@ -21,6 +21,7 @@ the brand (colors, fonts, logotype) and the images are read from the case.
 | `servir.mjs` | A static server on `127.0.0.1`, to open an already built web app (with its fallback route for single-page apps). `node motor/servir.mjs <carpeta> [puerto]` |
 | `pantalla.mjs` | Walks through a real app and saves one screenshot per step. `node motor/pantalla.mjs <recorrido.json> <carpeta-de-salida> [--ver]` |
 | `armar.mjs` | Builds one or more pieces from their file. `node motor/armar.mjs <pieza.json>…`. With `tiempo` (seconds) in the piece, it takes the still at that instant of a video: useful for covers and for checking frames |
+| `revisar.mjs` | Reviews a piece before it's delivered, without building it: what the finish review can measure without eyes. `node motor/revisar.mjs <pieza.json> [carpeta]`. It leaves the frame sheet and the report (see below) |
 | `gradar.mjs` | Runs an image, a video or a clip through the case's color grade and brings it to the piece's size. The case sets the presets (`toques`) in a JSON. It outputs an image, an mp4 or a folder of frames (`0001.jpg`…) for `accion.html`. `node motor/gradar.mjs <entrada> <salida> --toques <gradacion.json> [--toque suave]`; the other options, at the top of the file |
 
 ### The walkthrough (`pantalla.mjs`)
@@ -92,6 +93,42 @@ the brand (colors, fonts, logotype) and the images are read from the case.
   load (a bad path in its `@font-face`), and a `duracion` shorter than the closing's
   last movement. The error says what to fix.
 
+### The review (`revisar.mjs`)
+
+It opens the piece the same way `armar.mjs` does and sets each instant: the texts are
+measured every 0.1 seconds and the image every 0.5. It leaves two files in the folder
+(by default, the output's folder; in a shift, `proceso/<propuesta>/03-cuadros/`):
+
+- `<nombre>-hoja.jpg`: one frame every half second, 360 px wide (how it looks on a
+  phone), with its second. The frames that fall inside an alert have an orange border.
+- `<nombre>-revision.md`: the alerts, from the one that breaks the piece to the detail.
+
+| Severity | What it measures |
+|---|---|
+| Breaks the piece | A brand font that didn't load; text outside the canvas or cut by its box; an empty frame (the first one, or half a second or more in the middle); a video that ends before its closing; an audio file that isn't there |
+| Noticeable | Text below 28 px at 1080 wide; text outside the safe zone (vertical video); a text without time to read it (half a second plus 0.3 per word); no text before 0.3 seconds; more than three seconds without change; low contrast (below 3 to 1); 15 seconds or more without sound, if the audio goes in the file |
+| Detail | Contrast that's just enough for small text (between 3 and 4.5 to 1) |
+
+- A phrase is measured whole, even when the template splits it into one box per word
+  to animate it: it's the text of the first element that isn't inline. Its position is
+  that of each letter's 1 em square, not the taller line box, which sticks out of the
+  letters (and out of a mask) without cutting them.
+- What lasts less than 0.7 seconds out of place is a transition (a text that comes in
+  from the edge, letters being uncovered) and doesn't count, unless it stays that way
+  until the last frame.
+- Many alerts of the same kind (the labels of an app screen, for example) go in one
+  line with their count and three examples; the sheet still marks every frame.
+- Contrast is measured per part: the words of one color in a phrase, against the
+  median of what's behind them that isn't their color.
+- It exits with code 1 if something breaks the piece.
+
+What it doesn't see is left for a person or a separate agent with the sheet and the
+piece's spec sheet (`.claude/skills/art/movimiento.md`, sections 7 and 8): whether the
+first frame is the hook, a box inside another, whether the text looks like part of the
+product or pasted on top, something floating for no reason, identical entrances, what
+causes each transition, how it closes, and the text that comes inside an image, a clip or
+a canvas.
+
 ## The templates
 
 Each template is an HTML page that reads `window.DATOS`, signals with `window.LISTO`
@@ -115,6 +152,7 @@ at the top of its file.
 | `pantalla.html` | "What it does": a headline and the real app in a large phone over a field, with the signature |
 | `panel.html` | Fallback for `lienzo.html`. Floating panel: cropped shots of the real app, no phone, over a field; it marks each tap, puts one line per step, reveals the secret with an icon and closes |
 | `cuentas.html` | Editorial for doing a calculation: the trade's skin in bands, its large dot figure (vertical, as a counter over the bands), a phrase, a strip of expenses, a figure that fits the width, a panel of the app and the closing. Subtitles only if they say something the screen doesn't. The first scene is seen complete from the first frame. With `portada`, the video's cover |
+| `chat.html` | An acted conversation: one side's messages are typed in the box at the bottom and sent; the other side's arrive after the typing dots. The pace comes from each message's text (how long it takes to type it), not by hand; with more than six messages, the thread jumps from one to the next. The hook goes at the top from the first frame, and the thread starts under it and scrolls up when it reaches the box. Neutral bubbles in the brand's colors (`--chat-yo`, `--chat-otro` and their `-texto`), never a messaging app's look. It's a scene written by the script: never text copied from a real conversation, and never presented as a testimonial. It isn't the product's screen either. Closing with `cierre.js` |
 
 What's shared is in `base.js` (`window.Base`: the data, a helper to create
 elements, `*acento*` and line breaks, waiting for the fonts and images,

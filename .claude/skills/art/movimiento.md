@@ -601,6 +601,10 @@ the idea, in one line. No bullets, no icons in circles and not the whole drawing
   audio goes in the file.
 - Failures are ranked by severity (breaks the piece, noticeable, detail) and fixed in
   that order. No 1-to-10 score.
+- `motor/revisar.mjs` measures the alerts that don't need eyes (time to read, size,
+  safe zone, contrast, empty frames, frames without change, silence) and makes the sheet
+  of frames at 360 px. The rest of this section and section 7 are looked at by eye, with
+  that sheet and that report.
 - If possible, the review is done by someone who has only the spec sheet and the
   frames, without the conversation: another agent works.
 

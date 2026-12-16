@@ -115,7 +115,8 @@ from `caso/`; nothing about a specific case is written here.
    [movimiento.md](../art/movimiento.md): the full canvas, the first frame, the
    motion rules, the closing and the finish without a generator (section 8). A
    frame is pulled every half second and run through its test (section 7) and the finish
-   review. Before generating an image or a clip, go through "is there a
+   review: `motor/revisar.mjs` makes the sheet and measures what doesn't need eyes, into
+   `proceso/<propuesta>/03-cuadros/`. Before generating an image or a clip, go through "is there a
    generator?" (`movimiento.md`, section 5): if none is connected, or the owner hasn't
    given permission, the piece is made without a generator and the shift goes on. Everything
    goes in `caso/salida/` following the order in `FABRICA.md`, "The folders": what's

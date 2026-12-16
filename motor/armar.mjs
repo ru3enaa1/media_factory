@@ -27,7 +27,7 @@
 //
 // Necesita Chrome y ffmpeg. Si ffmpeg no está en el PATH, pon su ruta en FFMPEG.
 
-import { readFile, mkdir, rm } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { spawn, spawnSync } from 'node:child_process';
 import { dirname, resolve, isAbsolute, extname, join } from 'node:path';
@@ -86,16 +86,26 @@ function letraRota(rotas) {
   return new Error(`No cargó la letra ${rotas.join(', ')}: revisa la ruta de su @font-face en la marca del caso. La pieza no se entrega con otra letra.`);
 }
 
-export async function armar(archivoPieza) {
+export function cierreCortado(fin, duracion) {
+  return new Error(`El cierre termina en ${fin.toFixed(2)} s y el video dura ${duracion} s: saldría cortado. Sube «duracion» a ${(Math.ceil(fin * 10) / 10).toFixed(1)} o más.`);
+}
+
+/**
+ * Lee la pieza y la abre en Chrome, cargada y lista para poner instantes. La usan
+ * armar.mjs y revisar.mjs, así que los dos ven lo mismo. poner(t) deja la página en el
+ * instante t y lanza el error si una letra de la marca no cargó. Quien la abre la cierra
+ * con c.cerrar().
+ */
+export async function abrirPieza(archivoPieza) {
   const base = dirname(resolve(archivoPieza));
   const crudo = JSON.parse(await readFile(archivoPieza, 'utf8'));
   const pieza = resolverRutas(crudo, base);
   const { ancho = 1080, alto = 1920 } = pieza;
   const salida = isAbsolute(crudo.salida) ? crudo.salida : resolve(base, crudo.salida);
-  await mkdir(dirname(salida), { recursive: true });
   const esVideo = extname(salida).toLowerCase() === '.mp4';
   const plantilla = rutaPlantilla(crudo.plantilla, base);
   if (!existsSync(plantilla)) throw new Error(`No existe la plantilla ${plantilla}`);
+  const audio = crudo.audio ? (isAbsolute(crudo.audio) ? crudo.audio : resolve(base, crudo.audio)) : null;
 
   const c = await abrirChrome({ ancho, alto, escala: 1 });
   try {
@@ -104,24 +114,34 @@ export async function armar(archivoPieza) {
     // La plantilla puede avisar cuándo terminó de cargar (letras, imágenes, cálculos).
     await c.evaluar('window.LISTO ? Promise.resolve(window.LISTO).then(() => true) : true');
     await c.evaluar('document.fonts.ready.then(() => true)');
+    const fps = pieza.fps || 30;
+    const fin = Number(await c.evaluar('window.FIN || 0'));
+    const duracion = pieza.duracion || (fin ? Math.ceil((fin + 0.5) * fps) / fps : 10);
+    const poner = async (t) => {
+      const rotas = await c.evaluar(`(${PONER_TIEMPO})(${Number(t).toFixed(4)})`);
+      if (rotas) throw letraRota(rotas);
+    };
+    return { c, crudo, pieza, plantilla, ancho, alto, salida, esVideo, audio, fps, fin, duracion, poner };
+  } catch (e) {
+    await c.cerrar();
+    throw e;
+  }
+}
+
+export async function armar(archivoPieza) {
+  const { c, pieza, salida, esVideo, audio, fps, fin, duracion, poner } = await abrirPieza(archivoPieza);
+  try {
+    await mkdir(dirname(salida), { recursive: true });
 
     if (!esVideo) {
-      const rotas = await c.evaluar(`(${PONER_TIEMPO})(${Number(pieza.tiempo ?? 0)})`);
-      if (rotas) throw letraRota(rotas);
-      const { writeFile } = await import('node:fs/promises');
+      await poner(Number(pieza.tiempo ?? 0));
       await writeFile(salida, await c.foto({ formato: 'png' }));
       console.log(`Lámina: ${salida}`);
       return salida;
     }
 
-    const fps = pieza.fps || 30;
-    const fin = Number(await c.evaluar('window.FIN || 0'));
-    const duracion = pieza.duracion || (fin ? Math.ceil((fin + 0.5) * fps) / fps : 10);
-    if (fin && duracion < fin - 1e-6) {
-      throw new Error(`El cierre termina en ${fin.toFixed(2)} s y el video dura ${duracion} s: saldría cortado. Sube «duracion» a ${(Math.ceil(fin * 10) / 10).toFixed(1)} o más.`);
-    }
+    if (fin && duracion < fin - 1e-6) throw cierreCortado(fin, duracion);
     const cuadros = Math.round(fps * duracion);
-    const audio = crudo.audio ? (isAbsolute(crudo.audio) ? crudo.audio : resolve(base, crudo.audio)) : null;
     const args = [
       '-v', 'error', '-y',
       '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-',
@@ -135,8 +155,12 @@ export async function armar(archivoPieza) {
     const ff = spawn(rutaFfmpeg(), args, { stdio: ['pipe', 'inherit', 'inherit'] });
     const termino = new Promise((ok, mal) => ff.on('exit', (code) => (code === 0 ? ok() : mal(new Error(`ffmpeg salió con ${code}`)))));
     for (let i = 0; i < cuadros; i++) {
-      const rotas = await c.evaluar(`(${PONER_TIEMPO})(${(i / fps).toFixed(4)})`);
-      if (rotas) { ff.kill(); await termino.catch(() => 0); await rm(salida, { force: true }); throw letraRota(rotas); }
+      try {
+        await poner(i / fps);
+      } catch (e) {
+        ff.kill(); await termino.catch(() => 0); await rm(salida, { force: true });
+        throw e;
+      }
       const jpg = await c.foto({ formato: 'jpeg', calidad: 94 });
       if (!ff.stdin.write(jpg)) await new Promise((r) => ff.stdin.once('drain', r));
       if (i % fps === 0) process.stdout.write(`\r${Math.round((i / cuadros) * 100)} %`);

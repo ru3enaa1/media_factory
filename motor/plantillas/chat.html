@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Una conversación actuada</title>
+<!-- Una conversación en pantalla: los mensajes de un lado se escriben en la caja de abajo y
+     se envían; los del otro llegan después de los tres puntos. El ritmo sale del texto de
+     cada mensaje (cuánto se tarda en escribirlo), no se pone a mano. Con más de seis
+     mensajes, el hilo salta de uno a otro en vez de escribirse entero.
+
+     Es una escena actuada, no una conversación real: los mensajes los escribe el guion,
+     nunca se copian de la conversación de un cliente, y la pieza no la presenta como un
+     testimonio. Tampoco es la pantalla del producto ni la de una app de mensajería:
+     burbujas neutras, con los colores de la marca del caso.
+
+     DATOS:
+       campo       «claro» por defecto, «oscuro»… (lo define la marca del caso)
+       titular     el gancho arriba, desde el primer cuadro (*…* en acento, «\n» corta)
+       cabecera    con quién se habla, en una línea sobre el hilo (opcional)
+       mensajes    [{ de: "yo" | "otro", texto }]: «yo» se escribe y se envía; «otro» llega
+                   después de los puntos. *…* en acento, «\n» corta
+       ya          cuántos mensajes están desde el primer cuadro (por defecto, 1 sin
+                   titular y 0 con él: el primer cuadro nunca va vacío)
+       desde       segundo en que empieza el primero que no está (por defecto, 0,4)
+       cortes      true: el hilo salta de mensaje en mensaje, sin escribir; por defecto,
+                   solo con más de 6 mensajes
+       caja        el texto de la caja vacía (opcional; sin él, la caja va sin texto)
+       cierre      cierre.js: { linea, lema, sobre… }; sin «desde», entra cuando el último
+                   mensaje ya se leyó
+     La marca del caso puede cambiar los colores con --chat-yo, --chat-yo-texto, --chat-otro
+     y --chat-otro-texto.
+-->
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="cierre.css">
+<script src="base.js"></script>
+<script src="cierre.js"></script>
+<style>
+  #titular { position: absolute; font-family: var(--letra-titulo); font-weight: 600; font-size: 80px; letter-spacing: -.028em; line-height: 1.04; color: var(--campo-texto); }
+  #cabecera { position: absolute; font-family: var(--letra-texto); font-weight: 500; font-size: 32px; color: var(--campo-texto-2); padding-bottom: 20px; border-bottom: 2px solid color-mix(in srgb, var(--campo-texto) 14%, transparent); }
+  #hilo { position: absolute; top: 0; height: 100%; }
+  .burbuja { position: absolute; max-width: 82%; padding: 28px 38px 30px; border-radius: 44px; font-family: var(--letra-texto); font-weight: 500; font-size: 50px; line-height: 1.24; visibility: hidden; will-change: transform, opacity; }
+  .burbuja.yo { right: 0; border-bottom-right-radius: 14px; background: var(--chat-yo, var(--campo-acento)); color: var(--chat-yo-texto, var(--campo)); }
+  .burbuja.otro { left: 0; border-bottom-left-radius: 14px; background: var(--chat-otro, color-mix(in srgb, var(--campo-texto) 8%, var(--campo))); color: var(--chat-otro-texto, var(--campo-texto)); }
+  .burbuja.yo .acento { color: inherit; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 7px; }
+  .burbuja.otro .acento { color: var(--campo-acento); }
+  .puntos { display: flex; gap: 14px; padding: 38px 40px; }
+  .puntos i { width: 18px; height: 18px; border-radius: 50%; background: currentColor; }
+  #caja { position: absolute; display: flex; align-items: flex-end; gap: 18px; }
+  #caja .campo { flex: 1; min-height: 104px; padding: 25px 34px; border-radius: 52px; background: color-mix(in srgb, var(--campo-texto) 6%, var(--campo)); border: 2px solid color-mix(in srgb, var(--campo-texto) 14%, transparent); font-family: var(--letra-texto); font-weight: 400; font-size: 44px; line-height: 1.24; color: var(--campo-texto); }
+  #caja .vacia { color: var(--campo-texto-2); }
+  #caja .cursor { display: inline-block; width: 3px; height: 1.05em; margin-left: 2px; vertical-align: -0.16em; background: var(--campo-acento); }
+  #caja .enviar { flex: none; width: 104px; height: 104px; border-radius: 50%; display: grid; place-items: center; background: var(--campo-acento); color: var(--campo); }
+</style>
+</head>
+<body>
+<script>
+const { D, h, lineas, listo, campo } = Base;
+const W = D.ancho || 1080, H = D.alto || 1920;
+const vertical = H / W > 1.5;
+campo(D.campo || 'claro', D.firma_campo ?? false);
+
+const C = 1 / 30;                                   // el ritmo se cuenta en cuadros de 30 por segundo
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => (b <= a ? (t >= b ? 1 : 0) : clamp((t - a) / (b - a)));
+const llega = (p) => 1 - Math.pow(1 - p, 3);
+const lectura = (texto) => 0.5 + 0.3 * (String(texto).match(/\S+/g) || []).length;
+
+// La zona segura en vertical; en 4:5 y cuadrado, un margen.
+const IZQ = vertical ? 60 : 70, DER = vertical ? W - 150 : W - 70;
+const ARRIBA = vertical ? 220 : 80, ABAJO = vertical ? H - 450 : H - 80;
+const SEP = 22;                                     // entre burbujas
+const FUNDE = 90;                                   // lo que sube se desvanece en este trecho bajo el titular
+
+const titular = D.titular ? document.body.appendChild(h('div', { id: 'titular' }, lineas(D.titular))) : null;
+const cabecera = D.cabecera ? document.body.appendChild(h('div', { id: 'cabecera' }, D.cabecera)) : null;
+for (const e of [titular, cabecera]) if (e) Object.assign(e.style, { left: IZQ + 'px', width: DER - IZQ + 'px' });
+
+const hilo = document.body.appendChild(h('div', { id: 'hilo', style: `left:${IZQ}px;width:${DER - IZQ}px` }));
+const mensajes = (D.mensajes || []).map((m) => {
+  const yo = m.de === 'yo';
+  const el = hilo.appendChild(h('div', { class: 'burbuja ' + (yo ? 'yo' : 'otro') }, lineas(m.texto)));
+  return { yo, texto: String(m.texto).replace(/\*/g, ''), el, alto: 0 };
+});
+const puntos = hilo.appendChild(h('div', { class: 'burbuja otro puntos' }, h('i'), h('i'), h('i')));
+
+const escrito = h('span');
+const cursor = h('span', { class: 'cursor' });
+const flecha = h('div', { class: 'enviar', html: '<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>' });
+const caja = document.body.appendChild(h('div', { id: 'caja' }, h('div', { class: 'campo' }, escrito, cursor), flecha));
+Object.assign(caja.style, { left: IZQ + 'px', width: DER - IZQ + 'px', bottom: H - ABAJO + 'px' });
+
+let tope = ARRIBA, altoPuntos = 0, altoVacia = 0, cortes = false, pintarCierre = () => {};
+
+/** Con las letras cargadas: la altura de cada burbuja, el tiempo de cada mensaje y el cierre. */
+function medir() {
+  if (titular) { titular.style.top = ARRIBA + 'px'; tope = ARRIBA + titular.offsetHeight + 44; }
+  if (cabecera) { cabecera.style.top = tope + 'px'; tope += cabecera.offsetHeight + 26; }
+  for (const m of mensajes) m.alto = m.el.offsetHeight;
+  altoPuntos = puntos.offsetHeight;
+  escrito.textContent = D.caja || '';
+  altoVacia = caja.offsetHeight;
+  for (const m of mensajes) if (m.yo) { escrito.textContent = m.texto; m.altoCaja = caja.offsetHeight; }
+  escrito.textContent = '';
+
+  // Escribir: unos 2,2 cuadros por letra, entre 18 y 86. Los puntos: de 34 a 70 cuadros.
+  // Llegar: 14 cuadros. Después, una pausa que crece con lo que hay que leer (el resto se
+  // lee mientras llega el siguiente: lo de antes sigue en pantalla).
+  const ya = Math.min(mensajes.length, D.ya ?? (D.titular ? 0 : 1));
+  cortes = D.cortes ?? mensajes.length > 6;
+  let t = D.desde ?? 0.4;
+  mensajes.forEach((m, i) => {
+    const n = m.texto.length;
+    if (i < ya) { m.llega = -1; return; }
+    if (cortes) { m.llega = t; t += 8 * C + lectura(m.texto); return; }
+    if (m.yo) { m.escribe = t; m.dura = clamp(2.2 * n, 18, 86) * C; m.llega = t + m.dura + 4 * C; }
+    else { m.puntos = t; m.llega = t + clamp(34 + 0.6 * n, 34, 70) * C; }
+    t = m.llega + 14 * C + Math.max(18 * C, lectura(m.texto) / 3);
+  });
+  const ultimo = mensajes[mensajes.length - 1];
+  const fin = ultimo ? Math.max(0, ultimo.llega) + (cortes ? 8 : 14) * C + Math.max(2, lectura(ultimo.texto)) : 2;
+  window.FIN = Math.max(window.FIN || 0, fin);
+  if (D.cierre) pintarCierre = Cierre.crear(Object.assign({}, D.cierre, { desde: D.cierre.desde ?? fin }), document.body, W, H);
+}
+
+/** Cuánto ocupa un mensaje en el hilo en el instante t, y cuánto se ve. */
+function ocupa(m, t) {
+  if (m.llega < 0) return { espacio: m.alto + SEP, q: 1 };
+  if (m.puntos !== undefined && t >= m.puntos && t < m.llega) {
+    const qp = llega(prog(t, m.puntos, m.puntos + 8 * C));
+    return { espacio: (altoPuntos + SEP) * qp, q: 0, conPuntos: true, qp };
+  }
+  if (t < m.llega) return { espacio: 0, q: 0 };
+  const q = llega(prog(t, m.llega, m.llega + (cortes ? 8 : 14) * C));
+  const antes = m.puntos !== undefined ? altoPuntos + SEP : 0;
+  return { espacio: antes + (m.alto + SEP - antes) * q, q };
+}
+
+window.pintar = function (t) {
+  // La caja: lo que se está escribiendo; al enviar, se vacía y vuelve a su altura.
+  let texto = '', alto = altoVacia, escribiendo = false, envio = 0;
+  for (const m of mensajes) {
+    if (!m.yo || m.escribe === undefined) continue;
+    if (t >= m.escribe && t < m.llega) {
+      texto = m.texto.slice(0, Math.floor(m.texto.length * prog(t, m.escribe, m.escribe + m.dura)));
+      escribiendo = true;
+    } else if (t >= m.llega && t < m.llega + 14 * C) {
+      const q = llega(prog(t, m.llega, m.llega + 14 * C));
+      alto = m.altoCaja + (altoVacia - m.altoCaja) * q;
+      envio = 1 - q;
+    }
+  }
+  escrito.textContent = texto || D.caja || '';
+  escrito.className = texto ? '' : 'vacia';
+  caja.style.height = 'auto';
+  if (!escribiendo) caja.style.height = (texto ? caja.offsetHeight : alto) + 'px';
+  const altoCaja = escribiendo ? caja.offsetHeight : alto;
+  cursor.style.opacity = escribiendo && Math.floor(t * 2.4) % 2 === 0 ? 1 : escribiendo ? 0.35 : 0;
+  flecha.style.transform = `scale(${1 - 0.12 * envio})`;
+
+  // El hilo empieza bajo el titular y baja; cuando llega a la caja, lo que llega empuja
+  // lo de antes hacia arriba.
+  const lugar = mensajes.map((m) => ocupa(m, t));
+  const altoHilo = lugar.reduce((a, x) => a + x.espacio, 0);
+  let y = Math.min(ABAJO - altoCaja - 28, tope + FUNDE + altoHilo - SEP);
+  puntos.style.visibility = 'hidden';
+  for (let i = mensajes.length - 1; i >= 0; i--) {
+    const m = mensajes[i];
+    const { espacio, q, conPuntos, qp } = lugar[i];
+    if (conPuntos) {
+      const arriba = y - altoPuntos;
+      puntos.style.visibility = 'visible';
+      puntos.style.top = arriba + 'px';
+      puntos.style.opacity = qp * clamp((arriba - tope) / FUNDE);
+      puntos.querySelectorAll('i').forEach((p, k) => {
+        const s = Math.max(0, Math.sin(t * Math.PI * 3.2 - k * 0.7));
+        p.style.transform = `translateY(${-10 * s}px)`;
+        p.style.opacity = 0.4 + 0.6 * s;
+      });
+    }
+    if (q <= 0) { m.el.style.visibility = 'hidden'; y -= espacio; continue; }
+    const arriba = y - m.alto;
+    m.el.style.visibility = 'visible';
+    m.el.style.top = arriba + 'px';
+    // Lo que sube hasta el titular se desvanece antes de tocarlo: nada queda cortado.
+    m.el.style.opacity = q * clamp((arriba - tope) / FUNDE);
+    m.el.style.transform = `translateY(${(1 - q) * 30}px) scale(${0.97 + 0.03 * q})`;
+    m.el.style.transformOrigin = m.yo ? '100% 100%' : '0 100%';
+    y -= espacio;
+  }
+  pintarCierre(t);
+};
+
+listo();
+window.LISTO = window.LISTO.then(() => { medir(); window.pintar(0); return true; });
+</script>
+</body>
+</html>
