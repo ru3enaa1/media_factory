@@ -41,7 +41,7 @@
 
   #arriba { position: absolute; left: 70px; top: 236px; display: flex; align-items: center; gap: 20px; z-index: 5; }
   #arriba .logotipo { font-size: 42px; color: var(--marca); }
-  #arriba .serie { font-family: var(--letra-datos); font-weight: 500; font-size: 24px; letter-spacing: .14em; text-transform: uppercase; color: var(--acento); }
+  #arriba .serie { font-family: var(--letra-datos); font-weight: 500; font-size: 28px; color: var(--acento); }
 
   .escena { position: absolute; left: 70px; right: 150px; top: 360px; opacity: 0; will-change: transform, opacity; }
   .frase .t { font-family: var(--letra-titulo); font-weight: 600; font-size: 84px; line-height: 1.04; letter-spacing: -.03em; color: var(--tinta); }
@@ -58,6 +58,8 @@
   .cifra { text-align: left; }
   .cifra .a, .cifra .d { font-family: var(--letra-titulo); font-weight: 600; font-size: 64px; line-height: 1.1; letter-spacing: -.025em; color: var(--tinta); }
   .cifra .v { font-family: var(--letra-titulo); font-weight: 600; font-size: 190px; line-height: 1; letter-spacing: -.045em; margin: 18px 0 22px; white-space: nowrap; }
+  /* Las cifras, de ancho fijo: no saltan cuando cambian y se alinean en columna. */
+  .cinta .r .v, .cifra .v { font-variant-numeric: tabular-nums; }
 
   .panel { position: absolute; overflow: hidden; border-radius: 40px; background: var(--superficie); box-shadow: 0 34px 80px rgba(45, 49, 66, .22), 0 6px 18px rgba(45, 49, 66, .10); opacity: 0; }
   .panel img { position: absolute; left: 0; width: 100%; }
@@ -69,7 +71,7 @@
 </head>
 <body>
 <script>
-const { D, h, lineas, listo } = Base;
+const { D, h, lineas, listo, logotipo } = Base;
 const W = D.ancho || 1080, H = D.alto || 1920;
 const vertical = H / W > 1.5;
 if (D.piel) document.body.classList.add('piel-' + D.piel);
@@ -98,7 +100,7 @@ if (D.figura) {
   document.body.append(figura);
 }
 
-document.body.append(h('div', { id: 'arriba' }, h('span', { class: 'logotipo' }, 'nota'),
+document.body.append(h('div', { id: 'arriba' }, logotipo(),
   D.serie ? h('span', { class: 'serie' }, D.serie, D.numero ? ` · #${D.numero}` : '') : null));
 if (!vertical) Object.assign(document.getElementById('arriba').style, { top: '60px' });
 

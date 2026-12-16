@@ -43,7 +43,7 @@
 </head>
 <body>
 <script>
-const { D, h, lineas, listo, campo } = Base;
+const { D, h, lineas, listo, campo, logotipo } = Base;
 const W = D.ancho || 1080, H = D.alto || 1350;
 campo(D.campo || 'oscuro');
 if (D.piel) document.body.classList.add('piel-' + D.piel);
@@ -158,7 +158,7 @@ document.body.append(frase);
 frase.querySelectorAll('.acento').forEach((a) => { a.style.color = D.color_acento || 'color-mix(in srgb, var(--acento) 45%, var(--acento-suave))'; });
 
 const lg = D.logotipo || {};
-const logo = h('div', { id: 'logo' }, h('span', { class: 'logotipo', style: `font-size:${lg.tamano || 64}px; color:${lg.color || 'var(--marca-clara)'}` }, 'nota'));
+const logo = h('div', { id: 'logo' }, logotipo({ style: `font-size:${lg.tamano || 64}px; color:${lg.color || 'var(--marca-clara)'}` }));
 document.body.append(logo);
 
 listo((async () => {

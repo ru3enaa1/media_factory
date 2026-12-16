@@ -18,9 +18,16 @@
 // aquí se detiene el reloj, se pone cada instante y se toma la foto. Así sale igual cada
 // vez, sin saltos.
 //
+// Dos cosas paran la pieza en vez de entregarla mal:
+//   - una letra de la marca que no cargó (una ruta mala en su @font-face): el video
+//     saldría con una letra del sistema;
+//   - un video que acaba antes de que termine su cierre. La plantilla dice en window.FIN
+//     cuándo termina su último movimiento (cierre.js lo pone). Sin «duracion», el video
+//     dura eso y medio segundo más; sin FIN, 10 segundos.
+//
 // Necesita Chrome y ffmpeg. Si ffmpeg no está en el PATH, pon su ruta en FFMPEG.
 
-import { readFile, mkdir } from 'node:fs/promises';
+import { readFile, mkdir, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { spawn, spawnSync } from 'node:child_process';
 import { dirname, resolve, isAbsolute, extname, join } from 'node:path';
@@ -63,12 +70,21 @@ function rutaPlantilla(nombre, base) {
 }
 
 // pintar(t) puede devolver una promesa (por ejemplo, mientras decodifica el cuadro de un
-// clip): se espera antes de tomar la foto.
+// clip): se espera antes de tomar la foto. Una letra que aparece por primera vez en este
+// instante también se espera; si no cargó, se devuelve su nombre y la pieza se detiene.
 const PONER_TIEMPO = `async (t) => {
   for (const a of document.getAnimations()) { a.pause(); a.currentTime = t * 1000; }
   if (window.pintar) await window.pintar(t);
-  return new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r(true))));
+  void document.body.offsetWidth;
+  await document.fonts.ready;
+  const rotas = [...new Set([...document.fonts].filter((f) => f.status === 'error').map((f) => f.family.replace(/["']/g, '') + ' ' + f.weight))];
+  if (rotas.length) return rotas;
+  return new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r(null))));
 }`;
+
+function letraRota(rotas) {
+  return new Error(`No cargó la letra ${rotas.join(', ')}: revisa la ruta de su @font-face en la marca del caso. La pieza no se entrega con otra letra.`);
+}
 
 export async function armar(archivoPieza) {
   const base = dirname(resolve(archivoPieza));
@@ -90,7 +106,8 @@ export async function armar(archivoPieza) {
     await c.evaluar('document.fonts.ready.then(() => true)');
 
     if (!esVideo) {
-      await c.evaluar(`(${PONER_TIEMPO})(${Number(pieza.tiempo ?? 0)})`);
+      const rotas = await c.evaluar(`(${PONER_TIEMPO})(${Number(pieza.tiempo ?? 0)})`);
+      if (rotas) throw letraRota(rotas);
       const { writeFile } = await import('node:fs/promises');
       await writeFile(salida, await c.foto({ formato: 'png' }));
       console.log(`Lámina: ${salida}`);
@@ -98,7 +115,11 @@ export async function armar(archivoPieza) {
     }
 
     const fps = pieza.fps || 30;
-    const duracion = pieza.duracion || 10;
+    const fin = Number(await c.evaluar('window.FIN || 0'));
+    const duracion = pieza.duracion || (fin ? Math.ceil((fin + 0.5) * fps) / fps : 10);
+    if (fin && duracion < fin - 1e-6) {
+      throw new Error(`El cierre termina en ${fin.toFixed(2)} s y el video dura ${duracion} s: saldría cortado. Sube «duracion» a ${(Math.ceil(fin * 10) / 10).toFixed(1)} o más.`);
+    }
     const cuadros = Math.round(fps * duracion);
     const audio = crudo.audio ? (isAbsolute(crudo.audio) ? crudo.audio : resolve(base, crudo.audio)) : null;
     const args = [
@@ -114,7 +135,8 @@ export async function armar(archivoPieza) {
     const ff = spawn(rutaFfmpeg(), args, { stdio: ['pipe', 'inherit', 'inherit'] });
     const termino = new Promise((ok, mal) => ff.on('exit', (code) => (code === 0 ? ok() : mal(new Error(`ffmpeg salió con ${code}`)))));
     for (let i = 0; i < cuadros; i++) {
-      await c.evaluar(`(${PONER_TIEMPO})(${(i / fps).toFixed(4)})`);
+      const rotas = await c.evaluar(`(${PONER_TIEMPO})(${(i / fps).toFixed(4)})`);
+      if (rotas) { ff.kill(); await termino.catch(() => 0); await rm(salida, { force: true }); throw letraRota(rotas); }
       const jpg = await c.foto({ formato: 'jpeg', calidad: 94 });
       if (!ff.stdin.write(jpg)) await new Promise((r) => ff.stdin.once('drain', r));
       if (i % fps === 0) process.stdout.write(`\r${Math.round((i / cuadros) * 100)} %`);

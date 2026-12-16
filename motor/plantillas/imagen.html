@@ -30,8 +30,8 @@
   /* El nombre de la serie, como texto sobre la escena: se lee por la sombra, sin caja. */
   #serie {
     position: absolute; z-index: 5; left: 56px; top: 50px;
-    font-family: var(--letra-datos); font-weight: 500; font-size: 24px; letter-spacing: .14em;
-    text-transform: uppercase; color: #FAF7F0;
+    font-family: var(--letra-datos); font-weight: 500; font-size: 28px;
+    color: #FAF7F0;
     text-shadow: 0 1px 3px rgba(16, 18, 24, .55), 0 0 22px rgba(16, 18, 24, .45);
     /* Con «\n» en «serie», el nombre se parte: deja libre lo alto de la escena. */
     white-space: pre-line; line-height: 1.5;
@@ -42,14 +42,14 @@
     position: absolute; left: 70px; right: 170px; top: 250px;
     display: flex; flex-direction: column; gap: 14px;
   }
-  body.marco #titulo .rotulo { font-family: var(--letra-datos); font-weight: 500; font-size: 26px; letter-spacing: .14em; text-transform: uppercase; color: var(--campo-acento); }
+  body.marco #titulo .rotulo { font-family: var(--letra-datos); font-weight: 500; font-size: 28px; color: var(--campo-acento); }
   body.marco #titulo .nombre { font-family: var(--letra-titulo); font-weight: 600; font-size: 64px; line-height: 1.04; letter-spacing: -.025em; color: var(--campo-texto); white-space: pre-line; }
   body.marco #cuadro { border-radius: 40px; box-shadow: 0 30px 80px rgba(10, 12, 18, .35); }
 </style>
 </head>
 <body>
 <script>
-const { D, h, listo, campo } = Base;
+const { D, h, listo, campo, logotipo } = Base;
 const W = D.ancho || 1080, H = D.alto || 1350;
 if (D.marco) { document.body.classList.add('marco'); campo(D.campo || 'oscuro'); }
 
@@ -68,7 +68,7 @@ if (D.marco) {
   caja = { left: 0, top: 0, width: W, height: H };
   if (D.serie) {
     const sr = cuadro.appendChild(h('div', { id: 'serie' }, D.serie, D.numero ? ` · #${D.numero}` : ''));
-    if (D.serie_arriba) Object.assign(sr.style, { top: D.serie_arriba + 'px', left: '70px', fontSize: '26px' });
+    if (D.serie_arriba) Object.assign(sr.style, { top: D.serie_arriba + 'px', left: '70px' });
   }
 }
 Object.assign(cuadro.style, Object.fromEntries(Object.entries(caja).map(([k, v]) => [k, v + 'px'])));
@@ -76,7 +76,7 @@ Object.assign(cuadro.style, Object.fromEntries(Object.entries(caja).map(([k, v])
 // El logotipo en el piso de la escena.
 const lg = D.logotipo || {};
 const escala = caja.width / 1080;
-const piso = h('div', { id: 'piso' }, h('span', { class: 'logotipo' }, 'nota'));
+const piso = h('div', { id: 'piso' }, logotipo());
 piso.style.bottom = Math.round((lg.abajo ?? 64) * escala) + 'px';
 if (lg.izquierda !== undefined) piso.style.left = Math.round(lg.izquierda * escala) + 'px';
 else Object.assign(piso.style, { left: 0, right: 0, justifyContent: 'center' });

@@ -477,6 +477,8 @@ it:
 - glows, neon, sparkles and particles; purple or blue gradients; glass used out of
   habit;
 - labels in the corners, frames and decorative screen readouts;
+- a label in capitals with wide letter-spacing, the series name included: it's written
+  in sentence case, with the font's own spacing and at 28 px or more;
 - the logo stuck in a corner for the whole video;
 - an empty dark background, with no field or signature;
 - generic ad words: "te presentamos" (we present), "conoce" (meet), "desbloquea"
@@ -665,6 +667,10 @@ and the cost is compared by quoting the same clip on both generators.
   the lip review: from reading in December 2026 the code of Open Generative AI (MIT
   license). Assigning the lens by shot size is the factory's own.
 - The recorded voice has its sources in `voz.md`.
+- The label in capitals with wide spacing as a giveaway, the closing that must not be
+  cut short and the font that must stop the piece if it didn't load: from reading in
+  December 2026 the craft rules and the scene reviewer of Remocn (MIT license), a
+  library of Remotion components.
 - The animated world, the light by acts, the word-by-word text and "What holds
   attention": from looking in December 2026 at the reels of an AI and marketing account
   that builds them with code and a faceless character (144 reels measured against their

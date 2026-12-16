@@ -93,6 +93,10 @@
     const d = c.desde;
     const giro = c.giro ?? 90;
 
+    // Cuándo termina el último movimiento del cierre (la acción, el lema o las letras del
+    // logotipo). armar.mjs no deja que el video acabe antes: el cierre saldría cortado.
+    window.FIN = Math.max(window.FIN || 0, d + (accion ? 3.9 : lema ? 3.6 : 3.35));
+
     return function (t) {
       el.style.display = t >= d ? 'block' : 'none';
       if (t < d) return;

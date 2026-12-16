@@ -86,6 +86,11 @@ the brand (colors, fonts, logotype) and the images are read from the case.
   without `audio`, the track is silent, because some networks require one.
 - Paths to files are relative to the piece's file.
 - Everything else passes to the template as `window.DATOS`.
+- Without `duracion`, a video lasts until its closing ends plus half a second (the
+  template says when in `window.FIN`), or 10 seconds if it has no closing.
+- Two things stop the piece instead of delivering it wrong: a brand font that didn't
+  load (a bad path in its `@font-face`), and a `duracion` shorter than the closing's
+  last movement. The error says what to fix.
 
 ## The templates
 
@@ -112,8 +117,9 @@ at the top of its file.
 | `cuentas.html` | Editorial for doing a calculation: the trade's skin in bands, its large dot figure (vertical, as a counter over the bands), a phrase, a strip of expenses, a figure that fits the width, a panel of the app and the closing. Subtitles only if they say something the screen doesn't. The first scene is seen complete from the first frame. With `portada`, the video's cover |
 
 What's shared is in `base.js` (`window.Base`: the data, a helper to create
-elements, `*acento*` and line breaks, waiting for the fonts and images, and
-`campo(nombre)`) and in `base.css` (the safe zone, the phone and the field's default
+elements, `*acento*` and line breaks, waiting for the fonts and images,
+`campo(nombre)` and `logotipo()`, which takes its letters from the brand: no template
+writes them) and in `base.css` (the safe zone, the phone and the field's default
 values). No notices or pills go inside the image: the idea, the series and the
 signature, nothing else.
 
@@ -128,7 +134,7 @@ field (a trade's skin, for example) is added in the brand, without touching the 
 Each preset carries saturation, gamma, contrast, per-channel curves and a vignette, and
 it can carry a `realce`: a color that keeps its saturation when the rest is toned down.
 
-**The closing** of the video templates is built by `cierre.js` (with `cierre.css`), the same in all of them: the phrase that pays off the story, word by word and with its accent, and then the logotype assembling itself (its first stroke comes in rotated and the letters come out from behind it), with the tagline. Over the ink, the light field or the last shot of a scene (`sobre`). No call-to-action card and no account handle: the action goes in the story and in the caption (`.claude/skills/art/movimiento.md`, section 6). It reads the logotype's letters from the `--logotipo-texto` variable in the case's brand.
+**The closing** of the video templates is built by `cierre.js` (with `cierre.css`), the same in all of them: the phrase that pays off the story, word by word and with its accent, and then the logotype assembling itself (its first stroke comes in rotated and the letters come out from behind it), with the tagline. Over the ink, the light field or the last shot of a scene (`sobre`). No call-to-action card and no account handle: the action goes in the story and in the caption (`.claude/skills/art/movimiento.md`, section 6). It reads the logotype's letters from the `--logotipo-texto` variable in the case's brand, and it sets `window.FIN` to the moment its last movement ends, so `armar.mjs` never cuts it.
 
 ## What the brand has to provide
 
@@ -137,7 +143,8 @@ A stylesheet with:
 - The fonts with these family names: `Titulo`, `Texto`, `Datos` and `Mano`.
 - The variables `--fondo`, `--superficie`, `--tinta`, `--tinta-2`, `--marca`,
   `--marca-clara`, `--lema`, `--noche`, `--noche-tinta` and the `--letra-*` ones.
-- The `.logotipo` class, which draws the logotype with text and CSS.
+- The `.logotipo` class, which draws the logotype with text and CSS, and the
+  `--logotipo-texto` variable with its letters.
 - The fields it uses (`.campo-claro`, `.campo-oscuro` and any others it wants) and
   `.con-firma`, as explained above.
 - For `cuentas.html`, one `.piel-<nombre>` class per trade with `--acento` and

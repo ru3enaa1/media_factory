@@ -27,8 +27,8 @@
   #fondo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   #texto { position: absolute; display: flex; flex-direction: column; gap: 26px; z-index: 3; }
   #serie {
-    font-family: var(--letra-datos); font-weight: 500; font-size: 26px; letter-spacing: .14em;
-    text-transform: uppercase; color: var(--campo-acento);
+    font-family: var(--letra-datos); font-weight: 500; font-size: 28px;
+    color: var(--campo-acento);
     text-shadow: 0 1px 10px rgba(16, 18, 24, .35);
   }
   #titular {
@@ -44,7 +44,7 @@
 </head>
 <body>
 <script>
-const { D, h, lineas, listo, campo } = Base;
+const { D, h, lineas, listo, campo, logotipo } = Base;
 const W = D.ancho || 1080, H = D.alto || 1350;
 const vertical = H / W > 1.5;
 campo(D.campo || 'oscuro', !D.fondo);
@@ -69,7 +69,7 @@ texto.querySelector('#titular').style.fontSize = (D.letra_titular || (vertical ?
 document.body.append(texto);
 
 const lg = Object.assign({ tamano: 60, izquierda: izq, abajo: vertical ? 470 : 64 }, D.logotipo || {});
-const piso = h('div', { id: 'piso' }, h('span', { class: 'logotipo' }, 'nota'));
+const piso = h('div', { id: 'piso' }, logotipo());
 Object.assign(piso.style, { left: lg.izquierda + 'px', bottom: lg.abajo + 'px' });
 piso.firstChild.style.fontSize = lg.tamano + 'px';
 document.body.append(piso);
