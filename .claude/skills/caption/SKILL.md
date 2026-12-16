@@ -115,6 +115,9 @@ Before delivering, run the text through [humano.md](humano.md).
 
 - Does it say something that isn't in `caso/OFERTA.md`? Remove it.
 - Does it promise a result or break something in `caso/REGLAS.md`? Remove it.
+- Did something made up get back in by one of the four ways (`../shift/guion.md`,
+  section 2)? Remove it, and if the claim is worth having, note in `caso/PENDIENTES.md`
+  what proof would allow it.
 - Does the first line make sense without seeing the video, and does it start without a
   greeting, hashtag or emoji?
 - Is there a single question and a single action? (The send request doesn't count as
@@ -154,4 +157,5 @@ Between two pieces being compared, only one thing changes.
 What the networks and the head of Instagram say about hashtags and signals, reviewed in
 December 2026 (`hashtags.md`). The 125 characters, the two jobs, the word to comment, the
 send request and some signals in `humano.md`: from instagram-agent-skill (MIT license)
-and from the captions of the peaks that were studied, put in our own words.
+and from the captions of the peaks that were studied, put in our own words. The four
+ways the made-up gets back in: from marketingskills (Corey Haines, MIT license).

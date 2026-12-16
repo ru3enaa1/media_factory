@@ -17,6 +17,12 @@ from `caso/`; nothing about a specific case is written here.
    carry on with what can be done without it.
 4. If `caso/MARCA.md` doesn't have the "Perception" section, run `/art` before
    producing. Also if the owner brought a new reference.
+5. **Did the product change?** If a price, a feature or a limit changed since the last
+   shift (the product's repository, its store page or the owner say so), look for every
+   place that states the old fact: the pieces in `caso/COLA.csv` not yet posted,
+   `caso/RESPUESTAS.md`, the translations in `caso/BANCO.csv` and the profile with its
+   pinned posts. List the corrections in `caso/PENDIENTES.md`. Only what has already
+   shipped counts. `caso/OFERTA.md` notes the product version it was last checked against.
 
 ## The shift
 
@@ -30,14 +36,21 @@ from `caso/`; nothing about a specific case is written here.
    `guion.md`, section 9 asks for (retention at the turn, the comments that ask about the
    product and the ones that talk about the AI).
    Also log the per-reach measures and the own multiple (`FABRICA.md`, "What counts as a
-   winner"), the machine and the hook form. Count the comments by type: the
+   winner"), the machine and the hook form. Pieces are compared at the same age (the
+   same days since posting), and the own median only takes pieces older than ten days.
+   Count the comments by type: the
    requested word, those who ask about the product, those who add something, those who
    ask something else, those who have a problem, and the noise. A question that repeats
    is a piece and goes to `caso/IDEAS.md` with `fuente` (source) set to `cliente`.
 2. **Learn.** Apply the order in "What counts as a winner" from `FABRICA.md`. Write the
    shift's entry in `caso/APRENDIDO.md`: what won, what lost, what repeats and what gets
-   dropped. Compare the best and the worst piece of the shift on the four levers of
-   `guion.md` and note which one changed. With few pieces or few views, say the data
+   dropped. What holds stays at the top of the file as a short list, each line with a
+   status: active (it's used when writing), watch (a lead, not enough yet) or retired
+   (with the reason; it isn't deleted). A line becomes active with a finished test, the
+   same pattern in two shifts, or a correction the owner made twice, and it says what it
+   applies to and its evidence with the count. Compare the best and the worst piece of
+   the shift on the four levers of `guion.md` and note which one changed. With few
+   pieces or few views, say the data
    isn't enough to draw a conclusion.
    Also say at which funnel step the most people are dropping off, and compare against
    what the owner defined as validating in `caso/EMBUDO.md`. Use the diagnosis in "What
@@ -83,8 +96,9 @@ from `caso/`; nothing about a specific case is written here.
      the video it goes inside the story and in the caption; the video closes with a
      payoff line and the logo (`movimiento.md`, section 6).
    - On-screen text for each scene, style (`caso/ESTILOS.md`), the register (meme,
-     direct or serious: `../art/movimiento.md`, section 1), the pillar, and the single
-     variable that changes against the piece it is compared with.
+     direct or serious: `../art/movimiento.md`, section 1), the pillar, how much the viewer
+     already knows (`guion.md`, section 5), and the single variable that changes
+     against the piece it is compared with.
    - The four levers (topic, who it applies to, first seconds, timeliness), each
      one marked weak or strong. With two weak ones, rewrite.
    Then critique it as the ideal customer: at what second would they stop watching, and why?

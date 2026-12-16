@@ -197,7 +197,8 @@ And the qualified conversation always wins, not the bare conversation.
   (Navarro). It matches what TikTok asks for: homemade.
 - **The second round is built from building blocks:** the best hook, the best
   body and the best closing, even if they come from different ads. PRACTITIONER
-  (Navarro).
+  (Navarro). A hook only goes on a body whose first seconds carry on with what that hook
+  opened (`../shift/guion.md`, "The body of the reel").
 - **A log of hooks is kept** with their click and their retention. PRACTITIONER.
 
 ## 8. After the click
@@ -306,6 +307,9 @@ drawn from the platforms' documentation and from practitioners who publish them.
   (Meta, read on 2026-12-16) and Chatwoot's public help (WhatsApp
   channel, coexistence, templates, reports and surveys), with its open bugs
   on GitHub.
+- **marketingskills** (Corey Haines, MIT license; read in December 2026): each hook's
+  bridge into the body, and the weekly reading that ends in a single call against the
+  case's own weeks (`SKILL.md`, "The weekly reading").
 - **Fit:** the Sean Ellis survey (40 % "very disappointed"), as POURSA uses it.
 - **Statistics and validation:** Evan Miller (evanmiller.org: Poisson, Bayesian
   test, how not to run an A/B test); Brown, Cai and DasGupta (2001) for

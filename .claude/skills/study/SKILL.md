@@ -52,7 +52,8 @@ deceives. If the owner rules out a type of reference, it's written down in
    - Only look: don't follow, don't comment, don't like and don't download.
      No scrapers or tools that break the network's terms.
 2. **Measure the usual.** The account's median in the measure available (views if
-   there are any; if not, likes and comments), with 12 pieces at minimum and preferably 30. Each
+   there are any; if not, likes and comments), with 12 pieces at minimum and preferably 30. Pieces
+   younger than ten days don't go into the median yet: they're still collecting. Each
    piece gets its multiple (its number ÷ the median):
    - more than 3 times: it **stands out**, and it's a signal;
    - between 1.5 and 3: it's a lead;
@@ -140,3 +141,8 @@ lead. At the end, the three you recommend producing first and why.
 
 Once a month. Sooner if a machine ran out of new rows in the bank or the owner
 brings an account.
+
+## Where this comes from
+
+Leaving the youngest pieces out of the median: from marketingskills (Corey Haines,
+MIT license), its reverse-engineer-marketing and analytics skills, put in our own words.

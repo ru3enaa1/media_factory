@@ -99,6 +99,12 @@ What gives away a post written for the algorithm and not for a person:
 | The life change | "Esto cambió todo" (This changed everything), "Nadie te dice esto" (Nobody tells you this) | The concrete change, with a number if there is one |
 | Buzzwords | disruptivo (disruptive), ecosistema (ecosystem), sinergia (synergy), apalancar (leverage), escalar (scale) as a verb for everything | The everyday word |
 
+The signs that survive a first pass (the wise sentence, forced wit, a burst of short
+sentences, everything the same size, a voice with no limits, the text talking about itself,
+a number too round) are in `../caption/humano.md`, "Signs that survive the first pass",
+and they apply here too. So does the competitor test: if another founder could sign the
+post as it is, it's missing what only the owner lived.
+
 ### 3. The `humanizer` skill, if it's installed
 
 It's a public add-on for Claude (github.com/blader/humanizer, MIT license). If it
@@ -140,3 +146,5 @@ The draft notes which passes were done: "human, LinkedIn, humanizer" or
 - The "case and bridge" form comes from reading 20 consecutive posts by a
   Spanish-language business creator with a large audience (2026-12-15). It's an
   observation, not a tested rule.
+- The signs that survive a first pass and the competitor test: from the list of AI tells
+  in marketingskills (Corey Haines, MIT license), put in our own words.

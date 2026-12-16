@@ -20,8 +20,9 @@ A piece has two layers with the same weight:
 The art is built to fit the message, without depending on it. It has its own
 rules, its own test and its own continuity (the series, the profile), which don't change
 with each script. The two layers meet in the piece's register
-(`../art/movimiento.md`, section 1). The hook's image says the same thing as its
-text, and the art gives the brand's feel to what the message tells.
+(`../art/movimiento.md`, section 1). The hook's image carries the same idea as its
+text, without repeating its words, and the art gives the brand's feel to what the
+message tells.
 
 In the message layer, the method was explained in public by 30X, an account that grew
 fast on social media, in its open classes and panel. It is checked against what the
@@ -80,6 +81,17 @@ proposes `/study` or `/spy`.
 
 The piece without authority asks to be believed. The piece with it shows it.
 
+**How the made-up gets back in.** Four ways, checked in every script and every caption:
+
+- a true fact loses its condition: what holds for some, or for a while, is said for
+  everyone and for good;
+- something the piece suggests ends up said as a fact;
+- a claim that was ruled out comes back softened ("many businesses…", "almost always");
+- a credential, a number or an experience shows up that nobody provided.
+
+When a claim is ruled out, the script notes what proof would allow it, and that goes to
+`caso/PENDIENTES.md` as a request to the owner.
+
 On top of the backbone goes the usual form: hook, context, problem, solution,
 proof and action.
 
@@ -110,7 +122,7 @@ brand, or the introduction to the topic.
 Working rules:
 
 1. **Up to eight words on screen.** It is read in under two seconds, and the image
-   says the same thing for people watching without sound.
+   carries the same idea for people watching without sound.
 2. **It goes in the first frame,** with something that is already moving (`../art/movimiento.md`,
    section 3). The series name, if it is there, goes small.
 3. **It opens something and the piece closes it.** What the hook promises is paid off
@@ -121,10 +133,14 @@ Working rules:
    situation, the pain is told as a scene or as an example.
 5. **Write three, of at least two types.** Each one stays in the script with its
    type. That way the shift can later look at which type gets more people past the
-   three seconds.
+   three seconds. The three differ in who they speak to, what moves that person (in
+   their words) or the form: three wordings of the same line count as one.
 6. **The test:** with only the first frame in view, would someone from the segment who
    doesn't know the brand understand what it is about and want to see second 4? If not,
    rewrite it before producing.
+7. **Three parts.** Each hook is written as what is seen, what is said and what is
+   read. They carry the same idea and split the work: the image shows what the text
+   doesn't need to say, and the line on screen isn't the spoken one word for word.
 
 A weak hook isn't fixed with production. If all three come out weak, one of the
 three inputs is missing: go back to what people ask.
@@ -197,6 +213,11 @@ than at guessing the best one. The winner is decided by the case's retention.
 
 Working rules:
 
+- **Each hook has its own bridge.** Seconds 3 to 7 carry on with what the hook opened.
+  Another hook on the same body only works if it opens the same premise; if it opens a
+  different one, the bridge is rewritten too. If not, people leave right after the hook,
+  and the numbers blame the hook when what failed was the joint: the drop shows in who
+  stays to the halfway point, not in the three seconds.
 - Three beats in a row of pure idea lose people. One of them shows the
   product, the scene or the number.
 - The last line repeats a word from the hook. The end calls back to the beginning and the
@@ -248,6 +269,13 @@ The names come from the source; the definitions are the factory's. No pillar
 allows saying something that `caso/REGLAS.md` forbids: status isn't made up and
 power isn't a promise of results.
 
+**How much the viewer already knows.** Next to the pillar, each script notes one of four:
+they don't see the problem yet, they know the problem, they know there are ways to solve
+it, or they know the product. The hook and the ask follow it: whoever doesn't see the
+problem gets it as a scene and a light ask (save it, send it); whoever knows the product
+gets the proof and the action in `caso/EMBUDO.md`. The evidence goes by kind too: a
+customer's complaint backs the pain; only a figure that is in `caso/` backs a number.
+
 ## 6. How to speak
 
 - From lived experience: "this is how we did it", "this happened to us", "this is what we saw". Not "you have to"
@@ -266,7 +294,10 @@ power isn't a promise of results.
   word to receive something, if the owner approved it. The word is a single one, easy to
   type, and it is the same in the voice, on screen and in the caption. Whoever
   comments it receives what was promised in the first message, with no conditions; the owner
-  sends it, with the text in `caso/RESPUESTAS.md`.
+  sends it, with the text in `caso/RESPUESTAS.md`. What is sent solves one
+  concrete problem, can be used on the phone in under ten minutes, comes in a single
+  format (a list, a template, a short video) and is a piece of what the product also
+  solves. If it's only there to get the comment, the word isn't asked for.
 - **The send ask** can go with the main one, because it asks for nothing in return. It says
   to whom: "Send this to someone who still does it by hand", not "share this". Sends are
   the signal that does the most to carry a piece to people who don't follow the account (`FABRICA.md`, "What
@@ -327,6 +358,12 @@ A carousel is built in five passes. Each one leaves something behind, and none i
 2. **The structure, slide by slide:** title, text and what is seen. The cover
    hooks, the middle ones hold and the last one closes with an action. No filler and
    no empty slides.
+   - The shape follows what it carries. A list delivers exactly the number the cover
+     promises, with no filler to reach it. A walkthrough of the product puts a slide
+     with "N steps" before the steps, so people know how long it is and finish it. An
+     opinion has a slide that says what it isn't attacking, so the debate stays on the
+     idea. Several techniques go one per slide, and each one can be saved or sent on its
+     own.
    - Cover: up to six words and a line with what it brings.
    - The second says what's at stake and works as a second cover. According to
      third-party guides, Instagram can show the carousel again from there to people who
@@ -384,7 +421,8 @@ the piece solves decide; in the art, that it looks like the brand and not cheap.
    says which one it takes (the form, not the content) and why.
 2. **Three hooks of at least two types** (section 3). The first clip is generated for the
    chosen one. The second variant changes only the text and the first frame, so it comes out
-   almost free.
+   almost free, as long as the new hook opens the same premise the body carries on with
+   ("The body of the reel").
 3. **The full backbone** (section 2). The AI provides the scene and the problem; the
    authority is the real product.
 4. **The four levers** (section 4), with "the first seconds" strong.
@@ -452,6 +490,11 @@ is decided the same way for all of them (`FABRICA.md`, "What counts as a winner"
   account (December 2026).
 - What carries weight on Instagram: what its head said at the start of 2025, according to the
   trade press.
+- How the made-up gets back in, the three parts of a hook, what makes three hooks
+  different, each hook's bridge, how much the viewer already knows, the shape of a
+  carousel and what is sent for the word: from marketingskills (Corey Haines, MIT
+  license), its copywriting, ad-creative, social and lead-magnets skills, read in
+  December 2026 and put in our own words.
 
 What 30X says are claims from someone who sells training. They carry weight because they
 showed the proof (the two videos from the same day) and because the niche's peaks point

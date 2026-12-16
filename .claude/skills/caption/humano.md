@@ -4,8 +4,10 @@ So the caption sounds like a person who knows the business and not like an ad.
 
 The idea of checking a text against a list of signs comes from the public skill
 `humanizer` (github.com/blader/humanizer, MIT license), made for prose in English.
-This list is written from scratch for sales copy in Spanish. Each business's tone and
-words are read from `caso/MARCA.md` and `caso/ICP.md`.
+This list is written from scratch for sales copy in Spanish. The signs that survive
+the first pass and the competitor test come from the list of AI tells in
+marketingskills (Corey Haines, MIT license), rewritten the same way. Each business's
+tone and words are read from `caso/MARCA.md` and `caso/ICP.md`.
 
 ## What stays untouched
 
@@ -37,6 +39,27 @@ it's said, never what is said. If a promise slips in while rewriting, it is take
 | Characters a tool brings in | Two kinds of quotation marks, double or invisible spaces | Clean them up before pasting |
 
 A single sign doesn't ruin a text. Several together do.
+
+## Signs that survive the first pass
+
+Once the obvious ones are gone, these remain:
+
+| Sign | What it's like | What to do |
+|---|---|---|
+| The wise sentence | A truth nobody would argue with: "Cada peso cuenta" (Every peso counts) | Say something someone could disagree with, or cut it |
+| Forced wit | A pun the customer would never make | The plain sentence |
+| A burst of short sentences | Three or four in a row, for drama | Join them; keep the short one for the line that matters |
+| Everything the same size | Every paragraph, or every line, the same length | Let what matters take more room |
+| A voice with no limits | It never says what it doesn't do or where it doesn't apply | One true limit, when it's relevant |
+| The text talking about itself | "Te lo explico" (Let me explain), "Aquí va lo importante" (Here's the important part) | Say it |
+| A number too round | "El 90 %" (90%), "diez veces más" (ten times more), with no source | The figure in `caso/` with its source, or no figure |
+
+**The competitor test.** If a competitor could post the line as it is, it gets rewritten
+with something only the case has: its customer's words, its product, its scene.
+
+**Across the batch.** The captions of a batch don't all open the same way, and the fix for
+one sign doesn't become the new habit: if every caption now opens with a scene at six in
+the evening, that's the next sign.
 
 ## What makes it human
 

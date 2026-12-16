@@ -183,7 +183,8 @@ rules.
 
 1. **Measure.** Read the stats of what was posted and each funnel step, by network.
 2. **Learn.** Mark winners and losers; write in `APRENDIDO.md` what to repeat, what to
-   change and what to drop.
+   change and what to drop. What holds stays at the top as a short list, each line
+   active, watch or retired, with its evidence (`/shift`, step 2).
 3. **Look outside.** If it is time, `/study` and `/spy` (once a week is enough).
 4. **Ideate.** The next batch starts from the winners: the same idea with another hook,
    the same hook with another trade.
@@ -459,6 +460,9 @@ The factory does not come with a fixed funnel. Each case declares its own in
   the case and what it will never ask for (passwords, codes that arrive by message,
   payments outside the official channel). When more messages arrive than can be answered,
   say how long the reply takes.
+- **The follow-ups:** how many and how far apart. Writing once isn't permission for later
+  offers: the case asks in the chat first. A "not now" is a pause with a date, and the
+  person always has an easy way to ask for no more messages.
 - **The inbox,** if the case uses one (a shared inbox for the chat): labels by network and
   by step, which are added and never replaced, because the report counts the ones the
   conversation has today; the step's data as conversation fields; and first response

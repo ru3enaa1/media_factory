@@ -82,18 +82,23 @@ it you can still run ads, and then the ad tests a hypothesis, it doesn't scale a
 
 The owner brings the numbers from the platform and from the channel. With that:
 
-1. Fill in the dashboard and work out each ad's cost per action.
+1. Fill in the dashboard and work out each ad's cost per action. A number the owner
+   didn't bring is written as missing, never estimated.
 2. Compare the ads with each other, not against a number from the internet. There's no
    standard that works for every business: the case's benchmark is built from its own
-   weeks.
+   weeks. One week against the one before isn't a trend: compare against the last six to
+   eight, when there are that many.
 3. Look up the symptom in `tablero.md` and say what gets fixed: the ad, the reply or
    the offer.
 4. Say whether there's enough to conclude, with the test in `metodo.md`, section 5: "not
    known yet", "favorite at X %", "winner" or "tie". Never by eye. The qualified action
    wins (the person answered the question and is in the segment), not the bare action.
    Also say which ad gets turned off (section 6).
-5. Compare against the cutoff in `caso/EMBUDO.md` and recommend one of three: keep going
-   as is, change one thing, or stop. Stopping is also a result.
+5. Compare against the cutoff in `caso/EMBUDO.md` and end in a single call: keep going
+   as is, change one thing, stop, or find out. Stopping is also a result. Finding out comes
+   first when two counts disagree (the platform's and the channel's): nothing changes until
+   it's known why. The reading closes with three short lists: facts, hypotheses and what's
+   missing.
 6. If what's sold doesn't have a price yet, say so: the ads are buying learning, not
    sales, and there's no return to calculate.
 

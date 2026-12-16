@@ -27,7 +27,9 @@ approve them. Ring 2 is also filled by searching for the words of the problem
 2. **Choose what to look at.** The oldest active ads and the ones with several
    versions of the same idea (the brand is testing it). An ad that has been active for
    months **probably** works: it's a clue, not proof.
-3. **Fill in the sheet** for each one:
+3. **Fill in the sheet** for each one, with each finding marked seen, inferred (concluded
+   from what was seen) or not found. Not finding a brand in an ad library, in a country
+   and on a date, says only that: not that the brand doesn't advertise. The sheet:
    - Hook: what it says or shows in the first 3 seconds.
    - Promise and proof.
    - CTA and where it leads (chat, app store, page, form). It's their funnel: note it
@@ -40,7 +42,10 @@ approve them. Ring 2 is also filled by searching for the words of the problem
    - Since when it has been active and how many versions it has.
 4. **Listen to their people.** In the comments on their pieces and in the app store
    reviews: what they ask for, what they complain about and in what words. Count how
-   many times each thing comes up. Who said it is never saved.
+   many times each thing comes up. Who said it is never saved. A complaint becomes a
+   theme from five times, spread over more than a month. The ones that come after a recent
+   change to their product are the most useful, and those from the case's segment weigh
+   more than many from outside it.
 5. **Compare with `caso/OFERTA.md`:** what they promise that the case cannot promise,
    and what gap they leave.
 6. **Pull out the common format.** What repeats among the longest-running ones, above
@@ -76,4 +81,10 @@ reference.
 - The structure is taken. No text, image, audio or video is copied.
 - Nothing seen authorizes saying something that `caso/REGLAS.md` forbids.
 - No source shows how much a commercial ad spent or sold. Whatever is concluded is
-  written as a hypothesis.
+  written as a hypothesis, and why the brand did something is never stated as known.
+
+## Where this comes from
+
+The marks seen, inferred and not found, and when complaints make a theme: from
+marketingskills (Corey Haines, MIT license), its competitor-profiling and
+customer-research skills, put in our own words.
