@@ -44,6 +44,22 @@
     });
   }
 
+  /** Que el texto quepa en «ancho» sin partir los renglones del guion: la letra baja hasta
+   *  un 80 % de su tamaño; si ni así cabe, el renglón se parte, parejo (.parte). */
+  function caber(el, ancho) {
+    el.style.fontSize = '';
+    el.classList.remove('parte');
+    const ancho0 = el.style.width;
+    el.style.width = 'max-content';
+    const natural = el.getBoundingClientRect().width;
+    el.style.width = ancho0;
+    if (!natural || natural <= ancho) return;
+    const base = parseFloat(getComputedStyle(el).fontSize);
+    const f = (ancho / natural) * 0.995;
+    el.style.fontSize = `${(base * Math.max(f, 0.8)).toFixed(2)}px`;
+    if (f < 0.8) el.classList.add('parte');
+  }
+
   const COLORES = {
     tinta: { fondo: 'var(--tinta)', texto: '#FAF7F0', acento: 'var(--marca-clara)', logo: 'var(--marca-clara)', lema: 'var(--lema, #FAF7F0)' },
     claro: { fondo: '#FAF7F0', texto: 'var(--tinta)', acento: 'var(--marca)', logo: 'var(--marca)', lema: 'var(--tinta-2, var(--tinta))' },
@@ -97,10 +113,18 @@
     // logotipo). armar.mjs no deja que el video acabe antes: el cierre saldría cortado.
     window.FIN = Math.max(window.FIN || 0, d + (accion ? 3.9 : lema ? 3.6 : 3.35));
 
+    // Se mide al mostrarse, con la letra de la marca ya cargada (armar.mjs la espera).
+    let medido = false;
+
     return function (t) {
       el.style.display = t >= d ? 'block' : 'none';
       if (t < d) return;
       if (!dentro.textContent) dentro.textContent = leer();
+      if (!medido) {
+        caber(linea, centro.clientWidth);
+        if (lema) caber(lema, marca.clientWidth);
+        medido = document.fonts.status === 'loaded';
+      }
       if (!sobreLaEscena) fondo.style.clipPath = `circle(${viaja(prog(t, d, d + 0.45)) * radio}px at ${o.x}px ${o.y}px)`;
       if (velo) velo.style.opacity = llega(prog(t, d, d + 0.6));
 

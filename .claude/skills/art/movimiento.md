@@ -420,6 +420,11 @@ generic and salesy, and breaks the feeling that everything was flowing.
   go.
 - The whole closing lasts 3.5 to 4 seconds. It comes in with the color flood or, over a
   scene, with a shadow that comes down and the logotype over the last shot.
+- The line, the logotype and the tagline go between 150 px margins on both sides: the
+  safe zone's right margin, mirrored so the closing stays centered. Each line the script
+  wrote stays whole; if one doesn't fit, its type shrinks up to 20%, and only beyond
+  that does it break into two even lines. A line that has to break is better rewritten
+  shorter.
 - `motor/plantillas/cierre.js` builds it the same way in every template.
 
 ## 7. The video test
