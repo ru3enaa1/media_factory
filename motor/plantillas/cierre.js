@@ -2,7 +2,7 @@
 // depende de base.js (window.Base). Lo usan lienzo.html, accion.html, dentro.html,
 // cuentas.html, cielo.html y chat.html.
 //
-// Dos tiempos, unos 4 segundos:
+// Dos tiempos, unos 4 segundos (hasta 4,6 con una frase de ocho palabras):
 //   1. La frase que cierra la historia entra palabra por palabra; la parte entre
 //      *asteriscos* va en el acento. Es el remate del video, no una orden.
 //   2. La frase se va y el logotipo se arma: su primer trazo entra girado y gira hasta su
@@ -109,9 +109,15 @@
     const d = c.desde;
     const giro = c.giro ?? 90;
 
+    // La frase se queda lo que pide leerla: medio segundo y 0,3 por palabra, contados desde
+    // que se ve la primera (revisar.mjs mide igual). Con cuatro palabras o menos, 2,35 s. El
+    // logotipo llega cuando ella se va: con una frase larga, todo lo que sigue se corre.
+    const sale = Math.max(2.35, 0.9 + 0.3 * spans.length);
+    const e = d + sale - 2.35;
+
     // Cuándo termina el último movimiento del cierre (la acción, el lema o las letras del
     // logotipo). armar.mjs no deja que el video acabe antes: el cierre saldría cortado.
-    window.FIN = Math.max(window.FIN || 0, d + (accion ? 3.9 : lema ? 3.6 : 3.35));
+    window.FIN = Math.max(window.FIN || 0, e + (accion ? 3.9 : lema ? 3.6 : 3.35));
 
     // Se mide al mostrarse, con la letra de la marca ya cargada (armar.mjs la espera).
     let medido = false;
@@ -129,7 +135,7 @@
       if (velo) velo.style.opacity = llega(prog(t, d, d + 0.6));
 
       // 1. La frase, palabra por palabra; se va cuando llega el logotipo.
-      const fuera = llega(prog(t, d + 2.35, d + 2.7));
+      const fuera = llega(prog(t, d + sale, d + sale + 0.35));
       spans.forEach((s, i) => {
         const q = llega(prog(t, d + 0.3 + i * 0.1, d + 0.3 + i * 0.1 + 0.42));
         s.style.opacity = q * (1 - fuera);
@@ -137,16 +143,16 @@
       });
 
       // 2. El logotipo: el primer trazo gira hasta su lugar y las letras salen de detrás.
-      const qc = prog(t, d + 2.5, d + 3.05);
-      logo.style.setProperty('--cz-op', llega(prog(t, d + 2.5, d + 2.7)));
+      const qc = prog(t, e + 2.5, e + 3.05);
+      logo.style.setProperty('--cz-op', llega(prog(t, e + 2.5, e + 2.7)));
       logo.style.setProperty('--cz-esc', 0.55 + 0.45 * llega(qc));
       logo.style.setProperty('--cz-giro', `${giro * (1 - viaja(qc))}deg`);
-      const qa = viaja(prog(t, d + 2.85, d + 3.35));
+      const qa = viaja(prog(t, e + 2.85, e + 3.35));
       letras.style.maxWidth = qa * dentro.scrollWidth + 'px';
-      dentro.style.opacity = llega(prog(t, d + 2.85, d + 3.15));
-      const ql = llega(prog(t, d + 3.2, d + 3.6));
+      dentro.style.opacity = llega(prog(t, e + 2.85, e + 3.15));
+      const ql = llega(prog(t, e + 3.2, e + 3.6));
       if (lema) { lema.style.opacity = ql; lema.style.transform = `translateY(${(1 - ql) * 14}px)`; }
-      if (accion) accion.style.opacity = llega(prog(t, d + 3.5, d + 3.9));
+      if (accion) accion.style.opacity = llega(prog(t, e + 3.5, e + 3.9));
     };
   }
 

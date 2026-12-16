@@ -186,7 +186,7 @@ character, and only in the series that has it. The character doesn't pose or poi
 | **2. Consequence** | 3 to 6 | It goes wrong, in a way the customer recognizes. It laughs at the situation, not at the person |
 | **3. Turn** | About 1 | The character takes out the product. The object becomes the world |
 | **4. The task** | 4 to 6 | The real product does the right thing, full canvas (section 2) |
-| **5. Closing** | 3.5 to 4 | The line that lands it and the logotype that assembles (section 6) |
+| **5. Closing** | 3.5 to 4.5 | The line that lands it and the logotype that assembles (section 6) |
 
 12 to 20 seconds in total.
 
@@ -229,7 +229,7 @@ cinema and with no joke. The brand comes in through color, not through text.
 | **3. The action** | 3 to 5 | The customer does the task, from behind, in silhouette or only with the hands |
 | **4. The product** | 4 to 6 | The screen lights up and becomes the canvas: the real product, full canvas (section 2) |
 | **5. The payoff** | 2 to 3 | A calm wide shot: the task done. One line |
-| **6. Closing** | 3.5 to 4 | The line that lands it and the logotype over the last shot, or with the color flood (section 6) |
+| **6. Closing** | 3.5 to 4.5 | The line that lands it and the logotype over the last shot, or with the color flood (section 6) |
 
 15 to 22 seconds in total.
 
@@ -418,8 +418,11 @@ generic and salesy, and breaks the feeling that everything was flowing.
   end.
 - **It doesn't repeat what the profile already says:** the account's username doesn't
   go.
-- The whole closing lasts 3.5 to 4 seconds. It comes in with the color flood or, over a
+- The whole closing lasts 3.5 to 4.5 seconds. It comes in with the color flood or, over a
   scene, with a shadow that comes down and the logotype over the last shot.
+- The line stays the time it takes to read: half a second plus 0.3 per word, counted
+  from its first word. The logotype comes when it leaves, so a long line makes the
+  closing longer, up to about 4.6 seconds with eight words.
 - The line, the logotype and the tagline go between 150 px margins on both sides: the
   safe zone's right margin, mirrored so the closing stays centered. Each line the script
   wrote stays whole; if one doesn't fit, its type shrinks up to 20%, and only beyond
