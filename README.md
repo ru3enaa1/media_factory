@@ -17,6 +17,7 @@
 <p align="center">
   <b><a href="#the-golden-ticket">The golden ticket</a></b> &middot;
   <b><a href="#inside-the-factory">Inside the factory</a></b> &middot;
+  <b><a href="#how-to-use-it">How to use it</a></b> &middot;
   <b><a href="#a-shift">A shift</a></b> &middot;
   <b><a href="#house-rules">House rules</a></b> &middot;
   <b><a href="#faq">FAQ</a></b>
@@ -92,7 +93,7 @@ output (`caso/salida/`) are never versioned.
 
 | Command | What it does |
 |---|---|
-| `/media-factory` | The guide: the order in which the skills are used, from setting up a case to running ads, and what you do at each step |
+| `/media-factory` | The guide: the order in which the skills are chained, from setting up a case to running ads, which one to use alone for a single job, and what you do at each step |
 | `/study` | Studies the creators in your niche. Finds the videos and carousels that beat their author's usual, drops the paid ones, breaks them down into hook, proof and payoff, and fills the bank of what works |
 | `/spy` | Looks at what competitors, neighboring niches and format references from other industries are paying to promote, and what their audience asks for in public. Pulls out the format that repeats and translates it to your case |
 | `/art` | Builds how your case looks. Takes the essence of the brand from its product and turns it into a system: one style per series, where the color goes in each setting, the rhythm of the profile and the color grade |
@@ -102,6 +103,49 @@ output (`caso/salida/`) are never versioned.
 | `/ads` | Prepares and reads a paid test: checks whether the case is ready and builds the plan with a spending cap, the ads and the dashboard. It doesn't pay or launch anything: the key is yours |
 | `/linkedin` | The founder's LinkedIn posts, about their projects or about a topic. Runs apart from the case |
 | `/bridge` | Optional. Connects the factory with [POURSA](https://github.com/ru3enaa1/Poursa_leads), the system for getting the first clients of a product that's already built, both ways: it sends conversations and the week's numbers, and brings back what POURSA knows. Without POURSA the factory works the same; with it, the shift decides with more data |
+
+## How to use it
+
+Two ways. **The full line** chains every skill: you set up your case once, and then
+each session is a shift that measures, learns and builds the next batch. **One machine
+on its own** does a single job with what you hand it, when that job is all you need.
+
+Only the full line learns. A machine on its own doesn't measure: what it makes is
+measured only if it goes into `caso/COLA.csv`, where the next `/shift` reads it.
+
+### The full line, in order
+
+```
+once per case       the way in → fill caso/ → connect
+                    /spy → /study → /art → a plan per network
+every session       /shift      measure → learn → propose → produce → queue → ask
+                      ├─ /caption    on each piece
+                      └─ /bridge     at the end, if POURSA is connected
+when it happens     /feedback   a conversation with a prospect came in
+                    /art        you bring a reference, or something looks cheap
+                    /study /spy the ideas ran out, or a machine ran out of rows
+when the gates open /ads        a paid test, with a cap you write down
+any time            /linkedin   your own posts, apart from the case
+```
+
+`/media-factory` walks you through it step by step, with what you do at each one.
+
+### One machine on its own
+
+Each skill also works alone. It still reads your case, so fill in first what it reads.
+
+| You only want | Use | It reads | You get |
+|---|---|---|---|
+| A caption and hashtags for a piece you already have | `/caption` | `caso/MARCA.md` (the tone), `ICP.md`, `OFERTA.md`, `REGLAS.md`, `EMBUDO.md` and `HASHTAGS.md` | The caption for each network and its hashtag set |
+| To know how a sales conversation went | `/feedback` | The conversation, without names or phone numbers; `caso/OFERTA.md`, `EMBUDO.md`, `RESPUESTAS.md` and `REGLAS.md` | A score, the real objection, the reply ready to paste and the next step |
+| What works for the creators in your niche | `/study` | `caso/CREADORES.md`; if it's empty, it asks you for 5 to 10 accounts | Measured rows in `caso/BANCO.csv` and ideas with their source |
+| What your competitors pay to promote | `/spy` | `caso/CREADORES.md` and `caso/ICP.md`; if a ring is empty, it proposes names | `caso/MERCADO.md` and the format that repeats |
+| A look for your brand | `/art` | Your product (logo, app screens, packaging) and the references you like | "Perception" in `caso/MARCA.md`, the styles in `caso/ESTILOS.md` and a profile sample |
+| A paid test | `/ads` | Its four gates: a cutoff, someone replying in minutes, a profile that explains and sells, and a written cap | The plan, the ads, the replies and the dashboard; with a gate closed, the list of what's missing |
+| Your LinkedIn | `/linkedin` | Only `persona/`: no case needed | The post, ready to publish |
+| One piece of a format: a carousel, a code-built video, a story | Ask for it by its machine: *"a carousel about…"* | `caso/REGLAS.md`, `OFERTA.md`, and `MARCA.md` with its perception (if it's missing, `/art` goes first) | The piece, its cover and its caption, through the same machine as in a shift |
+| A still or a video from a piece file | `node motor/armar.mjs <pieza.json>` | A template from `motor/plantillas/` and your brand | The PNG or the MP4 ([how](motor/README.md)) |
+| Your real app's screens, step by step | `node motor/pantalla.mjs <recorrido.json> <carpeta>` | Your built app | One screenshot per step |
 
 ## A shift
 

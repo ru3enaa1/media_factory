@@ -1,12 +1,26 @@
 ---
 name: media-factory
-description: The factory's guide. Says in what order the skills are used so it works end to end, from setting up a case to running ads, and what the owner does at each step. Use it when the owner opens a new session and asks where to start, types /media-factory or asks for the factory's guide.
+description: The factory's guide. Says in what order the skills are chained so it works end to end, from setting up a case to running ads, which one to use alone when the owner needs a single job, and what the owner does at each step. Use it when the owner opens a new session and asks where to start, types /media-factory or asks for the factory's guide.
 ---
 
 # Media Factory
 
-That's the name of this factory's engine when it's published: `FABRICA.md` (the
-blueprint), `.claude/skills/` and `motor/`. The business side lives in `caso/`.
+That's the name of this factory's engine: `FABRICA.md` (the blueprint),
+`.claude/skills/` and `motor/`. The business side lives in `caso/`.
+
+## Two ways to use it
+
+- **The full line.** The case is set up once, and then each session is a shift
+  (`/shift`) that measures, learns and produces the next batch. It's the only way the
+  factory learns from what was posted. From "Before the first shift" to "When something
+  happens".
+- **One machine on its own.** The owner needs a single job: a caption, a read of a
+  conversation, a study, a look, a paid-test plan, a LinkedIn post or one piece. See
+  "One machine on its own".
+
+If it isn't clear which one the owner wants, ask before starting. A machine on its own
+doesn't measure or learn: what it makes is measured only if it goes into
+`caso/COLA.csv`, where the next `/shift` reads it.
 
 ## Before the first shift (once per case)
 
@@ -75,6 +89,37 @@ One session, one shift. Inside, in this order:
 | They want a LinkedIn post about a project or a topic | `/linkedin` (standalone) or `/linkedin thread <project>` |
 | The cutoff in `caso/EMBUDO.md` arrived | The verdict from "What counts as validation" |
 | The paid-ads gates are open | `/ads`, and its panel (`ads/panel.md`) |
+
+## One machine on its own
+
+Each skill also works alone. It still reads the case: fill in first what it reads.
+
+| The owner only wants | Use | Reads (fill it in first) | Leaves |
+|---|---|---|---|
+| The caption and hashtags of a piece they already have | `/caption` | `caso/MARCA.md` (the tone), `ICP.md`, `OFERTA.md`, `REGLAS.md`, `EMBUDO.md` and `HASHTAGS.md` | The caption for each network and its hashtag set |
+| To know how a conversation with a prospect went | `/feedback` | The conversation, without names or phone numbers; `caso/OFERTA.md`, `EMBUDO.md`, `RESPUESTAS.md` and `REGLAS.md` | The score, the real objection, the reply ready to paste and the next step |
+| What works for the creators in the niche | `/study` | `caso/CREADORES.md`; if it's empty, it asks for 5 to 10 accounts | Rows in `caso/BANCO.csv` and ideas with their source |
+| What competitors pay to promote | `/spy` | `caso/CREADORES.md` and `caso/ICP.md`; if a ring is empty, it proposes names | `caso/MERCADO.md` and the format that repeats |
+| How the brand looks | `/art` | The product (logo, app screens, packaging) and the references the owner likes | "Perception" in `caso/MARCA.md`, the styles in `caso/ESTILOS.md` and a profile sample |
+| A paid test | `/ads` | Its four gates: the cutoff in `caso/EMBUDO.md`, someone replying with `caso/RESPUESTAS.md`, a profile that explains and sells, and a written cap | The plan, the ads, the replies and the dashboard; with a gate closed, the list of what's missing |
+| A LinkedIn post | `/linkedin` | Only `persona/`: no case needed | The post, ready, in `persona/salida/entregas/linkedin/` |
+| One piece of a format (a carousel, a code-built video, a story) | Ask for it by its machine: "a carousel about…" | `caso/REGLAS.md`, `OFERTA.md` and `MARCA.md` with "Perception" | The piece, its cover and its caption |
+| A still or a video from a piece file, straight from the engine | `node motor/armar.mjs <pieza.json>` | A template from `motor/plantillas/` and the case's brand | The PNG or the MP4 (`motor/README.md`) |
+| The real app's screens, step by step | `node motor/pantalla.mjs <recorrido.json> <carpeta>` | The built app | One screenshot per step |
+
+**One piece outside a shift.** It goes through the same machine as in a shift; what it
+skips is measuring, learning and the queue.
+
+1. Read `caso/REGLAS.md`, `caso/OFERTA.md` and `caso/MARCA.md`. If "Perception" is
+   missing, `/art` comes first.
+2. Name the series first and the machine second (`FABRICA.md`, "The machines and the
+   cascade").
+3. Take that machine's rows from `caso/BANCO.csv`. If there are none, say so before
+   producing: the piece goes out without data in its favor.
+4. The message with `shift/guion.md` and the art with `/art`'s map and `motor/`, in the
+   machine's sections; then `/caption`. It goes out when it passes both tests.
+5. Leave it in `caso/salida/entregas/` like any proposal (`FABRICA.md`, "The folders"),
+   and ask the owner whether it goes into `caso/COLA.csv`.
 
 ## What the owner does, not the factory
 
