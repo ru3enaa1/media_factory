@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Hagamos cuentas (editorial)</title>
+<!-- Lo serio, en estilo editorial: la piel del oficio en tonos escalonados, una figura
+     de puntos de la piel, letras grandes y una idea por escena. La cuenta se escribe como
+     una cinta: cada renglón entra cuando la voz lo dice. Al final, la prueba: un solo
+     panel de la app real. Sin subtítulos que repitan la frase grande: van solo si dicen
+     algo que la pantalla no dice (movimiento.md, sección 4). Sirve para el video (con window.pintar) y
+     para la portada (una lámina con «portada»).
+
+     DATOS:
+       piel                     la clase de la marca del caso («despensa»…): da --acento y
+                                --acento-suave; tonos[] (opcional) fija los cinco tonos
+       figura                   SVG de puntos de la piel (archivo). En vertical va grande:
+                                cruza el centro y la cortan los bordes (ESTILOS, «Editorial»).
+                                figura_ancho, figura_abajo (px), figura_opacidad, figura_filtro
+       alto_franjas             px de las bandas del pie (en vertical, el 15 % del alto)
+       serie, numero            como texto, arriba, junto al logotipo
+       escenas[]                { tipo, desde, hasta, … }:
+         frase                  { texto, bajada, letra }          una frase grande (letra: px)
+         cinta                  { titulo, renglones: [{ texto, valor, en }],
+                                  total: { texto, valor, en } }
+         cifra                  { antes, valor, despues, color }   un número que manda
+         panel                  { foto, recorte { y, h } }         la app real
+       subtitulos[]             { texto, desde, hasta } (opcional; ver arriba)
+       cierre                   cierre.js: { desde, linea, lema, sobre, origen, y }
+       portada                  { texto, bajada } (lámina fija: solo eso, la figura y el logo)
+-->
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="cierre.css">
+<script src="base.js"></script>
+<script src="cierre.js"></script>
+<style>
+  body { background: var(--fondo); }
+  #franjas { position: absolute; left: 0; right: 0; bottom: 0; }
+  #franjas div { position: absolute; left: 0; right: 0; bottom: 0; }
+  #figura { position: absolute; left: 0; right: 0; display: flex; justify-content: center; }
+  #figura svg { width: 100%; height: auto; display: block; }
+
+  #arriba { position: absolute; left: 70px; top: 236px; display: flex; align-items: center; gap: 20px; z-index: 5; }
+  #arriba .logotipo { font-size: 42px; color: var(--marca); }
+  #arriba .serie { font-family: var(--letra-datos); font-weight: 500; font-size: 24px; letter-spacing: .14em; text-transform: uppercase; color: var(--acento); }
+
+  .escena { position: absolute; left: 70px; right: 150px; top: 360px; opacity: 0; will-change: transform, opacity; }
+  .frase .t { font-family: var(--letra-titulo); font-weight: 600; font-size: 84px; line-height: 1.04; letter-spacing: -.03em; color: var(--tinta); }
+  .frase .b { margin-top: 26px; font-family: var(--letra-texto); font-weight: 400; font-size: 40px; line-height: 1.3; color: var(--tinta-2); max-width: 800px; }
+  .acento { color: var(--acento); }
+
+  .cinta .t { font-family: var(--letra-titulo); font-weight: 600; font-size: 80px; letter-spacing: -.03em; color: var(--tinta); margin-bottom: 34px; }
+  .cinta .r { display: flex; justify-content: space-between; align-items: baseline; padding: 26px 0; border-bottom: 2px dotted color-mix(in srgb, var(--acento) 35%, transparent); opacity: 0; }
+  .cinta .r .n { font-family: var(--letra-texto); font-weight: 500; font-size: 56px; color: var(--tinta); }
+  .cinta .r .v { font-family: var(--letra-datos); font-weight: 500; font-size: 60px; color: var(--tinta); }
+  .cinta .r.total { border-bottom: 0; border-top: 4px solid var(--tinta); margin-top: 8px; }
+  .cinta .r.total .n, .cinta .r.total .v { font-family: var(--letra-titulo); font-weight: 600; font-size: 72px; color: var(--acento); }
+
+  .cifra { text-align: left; }
+  .cifra .a, .cifra .d { font-family: var(--letra-titulo); font-weight: 600; font-size: 64px; line-height: 1.1; letter-spacing: -.025em; color: var(--tinta); }
+  .cifra .v { font-family: var(--letra-titulo); font-weight: 600; font-size: 190px; line-height: 1; letter-spacing: -.045em; margin: 18px 0 22px; white-space: nowrap; }
+
+  .panel { position: absolute; overflow: hidden; border-radius: 40px; background: var(--superficie); box-shadow: 0 34px 80px rgba(45, 49, 66, .22), 0 6px 18px rgba(45, 49, 66, .10); opacity: 0; }
+  .panel img { position: absolute; left: 0; width: 100%; }
+
+  #sub { position: absolute; left: 70px; right: 150px; top: 1290px; z-index: 6; text-align: left;
+    font-family: var(--letra-texto); font-weight: 500; font-size: 40px; line-height: 1.3; color: var(--tinta); }
+
+</style>
+</head>
+<body>
+<script>
+const { D, h, lineas, listo } = Base;
+const W = D.ancho || 1080, H = D.alto || 1920;
+const vertical = H / W > 1.5;
+if (D.piel) document.body.classList.add('piel-' + D.piel);
+
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const sale = (p) => 1 - Math.pow(1 - p, 3);
+
+// Las franjas: cinco tonos del acento al acento suave, escalonados desde abajo.
+const css = getComputedStyle(document.body);
+const tonos = D.tonos || [0, 25, 50, 72, 88].map((m) => `color-mix(in srgb, var(--acento-suave) ${m}%, var(--acento))`).reverse();
+// Bajas y de borde a borde: cerca del 15 % del alto (ESTILOS, «Editorial», lo afinado).
+const altoFranjas = D.alto_franjas || (vertical ? Math.round(H * .15) : 330);
+const franjas = h('div', { id: 'franjas', style: `height:${altoFranjas}px` });
+tonos.forEach((c, i) => franjas.append(h('div', { style: `background:${c}; height:${altoFranjas * (1 - i * .17)}px` })));
+document.body.append(franjas);
+
+// La figura de puntos de la piel. En vertical, grande: cruza el centro y los bordes la
+// cortan; se ve detrás del texto, en el color de la piel.
+const figura = h('div', { id: 'figura' });
+if (D.figura) {
+  const ancho = D.figura_ancho || (vertical ? W * 2 : W * .9);
+  const img = h('img', { src: D.figura, style: `width:${ancho}px; max-width:none; flex:none; filter:${D.figura_filtro || 'none'}; opacity:${D.figura_opacidad ?? 1}` });
+  figura.append(img);
+  Object.assign(figura.style, { bottom: (D.figura_abajo ?? (vertical ? altoFranjas - 40 : 40)) + 'px' });
+  document.body.append(figura);
+}
+
+document.body.append(h('div', { id: 'arriba' }, h('span', { class: 'logotipo' }, 'nota'),
+  D.serie ? h('span', { class: 'serie' }, D.serie, D.numero ? ` · #${D.numero}` : '') : null));
+if (!vertical) Object.assign(document.getElementById('arriba').style, { top: '60px' });
+
+// Portada: una lámina fija.
+if (D.portada) {
+  const e = h('div', { class: 'escena frase', style: `opacity:1; top:${vertical ? 360 : 170}px` },
+    h('div', { class: 't' }, lineas(D.portada.texto)), D.portada.bajada ? h('div', { class: 'b' }, lineas(D.portada.bajada)) : null);
+  if (D.portada.letra) e.querySelector('.t').style.fontSize = D.portada.letra + 'px';
+  document.body.append(e);
+}
+
+const escenas = (D.escenas || []).map((s) => {
+  let el;
+  if (s.tipo === 'frase') {
+    el = h('div', { class: 'escena frase' }, h('div', { class: 't' }, lineas(s.texto)), s.bajada ? h('div', { class: 'b' }, lineas(s.bajada)) : null);
+    if (s.letra) el.querySelector('.t').style.fontSize = s.letra + 'px';
+  }
+  if (s.tipo === 'cinta') {
+    el = h('div', { class: 'escena cinta' }, h('div', { class: 't' }, lineas(s.titulo || '')));
+    s.filas = (s.renglones || []).map((r) => el.appendChild(h('div', { class: 'r' }, h('span', { class: 'n' }, r.texto), h('span', { class: 'v' }, r.valor))));
+    if (s.total) s.filas.push(el.appendChild(h('div', { class: 'r total' }, h('span', { class: 'n' }, s.total.texto), h('span', { class: 'v' }, s.total.valor))));
+    s.tiempos = (s.renglones || []).map((r) => r.en).concat(s.total ? [s.total.en] : []);
+  }
+  if (s.tipo === 'cifra') {
+    el = h('div', { class: 'escena cifra' }, s.antes ? h('div', { class: 'a' }, lineas(s.antes)) : null,
+      h('div', { class: 'v', style: `color:${s.color || 'var(--acento)'}` }, s.valor), s.despues ? h('div', { class: 'd' }, lineas(s.despues)) : null);
+  }
+  if (s.tipo === 'panel') {
+    const ancho = s.ancho || 760, k = ancho / 1170, alto = s.recorte.h * k;
+    const img = h('img', { src: s.foto, style: `top:${-s.recorte.y * k}px` });
+    el = h('div', { class: 'panel' }, img);
+    Object.assign(el.style, { left: (W - ancho) / 2 + 'px', top: (s.top || 400) + 'px', width: ancho + 'px', height: alto + 'px' });
+  }
+  document.body.append(el);
+  return { ...s, el };
+});
+
+const sub = document.body.appendChild(h('div', { id: 'sub' }));
+// Los subtítulos, justo encima de las franjas.
+if (vertical) sub.style.top = (H - altoFranjas - 200) + 'px';
+const subs = D.subtitulos || [];
+
+const pintarCierre = Cierre.crear(D.cierre, document.body, W, H);
+
+// La cifra manda: tan grande como quepa en el ancho, hasta 320 px.
+function ajustarCifras() {
+  for (const s of escenas) {
+    if (s.tipo !== 'cifra') continue;
+    const v = s.el.querySelector('.v');
+    const libre = s.el.clientWidth;
+    // Se mide el número, no su caja: un momento en línea, a 100 px.
+    Object.assign(v.style, { display: 'inline-block', fontSize: '100px' });
+    const ancho = v.getBoundingClientRect().width;
+    Object.assign(v.style, { display: 'block', fontSize: Math.min(D.cifra_max || 320, Math.floor(100 * libre / ancho)) + 'px' });
+  }
+}
+
+window.pintar = function (t) {
+  ajustarCifras();   // en cada cuadro: así se mide con las letras ya cargadas
+  for (const s of escenas) {
+    // La que abre el video ya está en el primer cuadro: es el gancho.
+    const entra = s.desde <= 0 ? 1 : sale(prog(t, s.desde, s.desde + .35));
+    const o = Math.min(entra, 1 - prog(t, s.hasta - .2, s.hasta + .1));
+    s.el.style.opacity = o;
+    s.el.style.transform = `translateY(${(1 - entra) * 34}px)`;
+    if (s.filas) s.filas.forEach((f, i) => { const q = sale(prog(t, s.tiempos[i], s.tiempos[i] + .3)); f.style.opacity = q; f.style.transform = `translateX(${(1 - q) * -24}px)`; });
+  }
+  const actual = subs.find((x) => t >= x.desde && t < x.hasta);
+  const texto = actual ? actual.texto : '';
+  if (sub.dataset.t !== texto) { sub.dataset.t = texto; sub.replaceChildren(...lineas(texto)); }
+  pintarCierre(t);
+};
+
+listo(Promise.resolve().then(() => window.pintar(D.t_inicial || 0)));
+</script>
+</body>
+</html>

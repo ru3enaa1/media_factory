@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Lámina con imagen</title>
+<!-- Una imagen (la escena del personaje, un especial), ya graduada, con el logotipo en el
+     piso de la escena y, si se pide, el nombre de la serie arriba como texto. Sin
+     pastillas ni avisos dentro de la imagen.
+
+     Con ancho × alto igual a la proporción de la imagen, la imagen va a sangre (4:5 para
+     Instagram). Con «marco»: true, va sobre el campo de la serie, con el nombre arriba y la
+     imagen debajo, dentro de la zona segura (9:16 para TikTok).
+
+     Una imagen generada ya en 9:16 va a sangre como la de 4:5: el nombre de la serie baja
+     a la zona segura («serie_arriba») y el logotipo se pone donde no lo tape la red.
+
+     DATOS: imagen, serie, numero, serie_arriba (px), marco, campo («oscuro» por defecto),
+            logotipo { tamano (px), abajo (px desde el borde de la imagen),
+                       izquierda (px; sin ella va al centro), color }
+-->
+<link rel="stylesheet" href="base.css">
+<script src="base.js"></script>
+<style>
+  #cuadro { position: absolute; overflow: hidden; }
+  #cuadro > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  /* El logotipo en el piso: un poco de sombra para que se lea sobre la mesa. */
+  #piso { position: absolute; display: flex; }
+  #piso .logotipo { filter: drop-shadow(0 1px 2px rgba(22, 24, 31, .25)) drop-shadow(0 0 14px rgba(22, 24, 31, .12)); }
+
+  /* El nombre de la serie, como texto sobre la escena: se lee por la sombra, sin caja. */
+  #serie {
+    position: absolute; z-index: 5; left: 56px; top: 50px;
+    font-family: var(--letra-datos); font-weight: 500; font-size: 24px; letter-spacing: .14em;
+    text-transform: uppercase; color: #FAF7F0;
+    text-shadow: 0 1px 3px rgba(16, 18, 24, .55), 0 0 22px rgba(16, 18, 24, .45);
+  }
+
+  /* Con marco (9:16) */
+  body.marco #titulo {
+    position: absolute; left: 70px; right: 170px; top: 250px;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  body.marco #titulo .rotulo { font-family: var(--letra-datos); font-weight: 500; font-size: 26px; letter-spacing: .14em; text-transform: uppercase; color: var(--campo-acento); }
+  body.marco #titulo .nombre { font-family: var(--letra-titulo); font-weight: 600; font-size: 64px; line-height: 1.04; letter-spacing: -.025em; color: var(--campo-texto); white-space: pre-line; }
+  body.marco #cuadro { border-radius: 40px; box-shadow: 0 30px 80px rgba(10, 12, 18, .35); }
+</style>
+</head>
+<body>
+<script>
+const { D, h, listo, campo } = Base;
+const W = D.ancho || 1080, H = D.alto || 1350;
+if (D.marco) { document.body.classList.add('marco'); campo(D.campo || 'oscuro'); }
+
+const cuadro = h('div', { id: 'cuadro' }, h('img', { src: D.imagen }));
+document.body.append(cuadro);
+
+let caja;
+if (D.marco) {
+  // El nombre de la serie arriba y la imagen debajo, todo dentro de la zona segura.
+  document.body.append(h('div', { id: 'titulo' },
+    D.numero ? h('div', { class: 'rotulo' }, `#${D.numero}`) : null,
+    h('div', { class: 'nombre' }, D.serie || '')));
+  const ancho = D.imagen_ancho || 860, alto = Math.round(ancho * 5 / 4);
+  caja = { left: (W - ancho) / 2 - 40, top: D.imagen_top || 480, width: ancho, height: alto };
+} else {
+  caja = { left: 0, top: 0, width: W, height: H };
+  if (D.serie) {
+    const sr = cuadro.appendChild(h('div', { id: 'serie' }, D.serie, D.numero ? ` · #${D.numero}` : ''));
+    if (D.serie_arriba) Object.assign(sr.style, { top: D.serie_arriba + 'px', left: '70px', fontSize: '26px' });
+  }
+}
+Object.assign(cuadro.style, Object.fromEntries(Object.entries(caja).map(([k, v]) => [k, v + 'px'])));
+
+// El logotipo en el piso de la escena.
+const lg = D.logotipo || {};
+const escala = caja.width / 1080;
+const piso = h('div', { id: 'piso' }, h('span', { class: 'logotipo' }, 'nota'));
+piso.style.bottom = Math.round((lg.abajo ?? 64) * escala) + 'px';
+if (lg.izquierda !== undefined) piso.style.left = Math.round(lg.izquierda * escala) + 'px';
+else Object.assign(piso.style, { left: 0, right: 0, justifyContent: 'center' });
+piso.firstChild.style.fontSize = Math.round((lg.tamano ?? 76) * escala) + 'px';
+if (lg.color) piso.firstChild.style.color = lg.color;
+cuadro.append(piso);
+
+listo();
+</script>
+</body>
+</html>

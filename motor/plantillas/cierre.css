@@ -1,0 +1,23 @@
+/* El cierre de los videos (cierre.js; .claude/skills/art/movimiento.md, sección 6).
+   La frase que cierra la historia y el logotipo que se arma. Lo usan lienzo, accion,
+   dentro, cuentas y cielo. */
+.cz { position: absolute; inset: 0; z-index: 60; display: none; pointer-events: none; }
+.cz-fondo { position: absolute; inset: 0; }
+.cz-velo { position: absolute; inset: 0; opacity: 0;
+  background: linear-gradient(to bottom, rgba(22, 24, 31, .78) 0%, rgba(22, 24, 31, .52) 46%, rgba(22, 24, 31, 0) 78%); }
+.cz-velo.luz { background: linear-gradient(to bottom, rgba(250, 247, 240, .9) 0%, rgba(250, 247, 240, .7) 48%, rgba(250, 247, 240, 0) 82%); }
+.cz-centro { position: absolute; left: 90px; right: 90px; display: flex; flex-direction: column;
+  align-items: center; text-align: center; transform: translateY(-50%); }
+.cz-linea { font-family: var(--letra-titulo); font-weight: 600; font-size: 80px; line-height: 1.08;
+  letter-spacing: -.03em; color: var(--cz-texto); }
+.cz-linea .cz-p { display: inline-block; will-change: transform, opacity; }
+.cz-linea .acento { color: var(--cz-acento); }
+.cz-marca { position: absolute; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; gap: 30px; }
+/* Con dos clases, para que mande sobre el color por defecto del logotipo de la marca: sobre
+   un fondo claro, el logotipo va en su color pleno, no en el claro que es para la tinta. */
+.cz .cz-logo { font-size: 150px; color: var(--cz-logo); }
+.cz-logo::before { transform: rotate(var(--cz-giro, 0deg)) scale(var(--cz-esc, 1)); opacity: var(--cz-op, 1); }
+.cz-letras { display: inline-block; overflow: hidden; white-space: nowrap; max-width: 0; padding: .06em 0 .14em; margin: -.06em 0 -.14em; }
+.cz-in { display: inline-block; }
+.cz-lema { font-family: var(--letra-titulo); font-weight: 600; font-size: 42px; letter-spacing: -.02em; color: var(--cz-lema); }
+.cz-accion { margin-top: 56px; font-family: var(--letra-texto); font-weight: 500; font-size: 40px; line-height: 1.3; color: var(--cz-texto); opacity: .9; }

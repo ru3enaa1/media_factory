@@ -1,0 +1,459 @@
+# How a script is written
+
+Reference for `/shift` (the "Write" step), for `/study` and for `/linkedin`. There is no
+data from any business here: everything about the case is read from `caso/`.
+
+The method combines what the factory already did with what a team that grew fast on
+social media explained in public about how it writes (see "Where this comes from", at the
+end). It is said in our own words. The numbered rules are working rules: they get adjusted
+with the case's data.
+
+## What rules the message
+
+A piece has two layers with the same weight:
+
+- **The message:** what is said, in what order and why someone stays. This guide
+  rules it.
+- **The art:** how the brand looks and moves. `/art` rules it
+  (`../art/matrices.md` and `../art/movimiento.md`).
+
+The art is built to fit the message, without depending on it. It has its own
+rules, its own test and its own continuity (the series, the profile), which don't change
+with each script. The two layers meet in the piece's register
+(`../art/movimiento.md`, section 1). The hook's image says the same thing as its
+text, and the art gives the brand's feel to what the message tells.
+
+In the message layer, the method was explained in public by 30X, an account that grew
+fast on social media, in its open classes and panel. It is checked against what the
+peaks of each case's competitors and neighbors do (`caso/MERCADO.md`).
+
+**The proof behind it.** The same account, the same day: one video with 1,371 views
+and another with more than a million. According to what they explained, what changed
+between the two was the topic (one had a contrarian take and a story), who it applied to
+(almost anyone), the first seconds (what people recognize, right away) and timeliness
+(something from the day before). Those are the four levers (section 4).
+
+In the message, in order of weight:
+
+1. **The three-second hook** ("The three-second hook", in section 3). That is where
+   someone decides whether to stay.
+2. **The backbone: problem, authority and solution** (section 2). Without authority, the
+   piece asks to be believed.
+3. **The four levers** (section 4).
+4. **What already worked in the niche** (section 1, second input). Each script names
+   the peak from competitors or a neighbor that it takes the form from, and why.
+5. **The four pillars** across the batch (section 5).
+6. **Test, measure and triple** (section 8).
+
+If a script fails on the hook or on the backbone, it isn't produced. If the piece fails
+the art test (`../art/matrices.md`, section 11, and `../art/movimiento.md`, sections
+7 and 8), it doesn't go out either. A piece goes out when both layers pass, whether it is
+an AI video, a carousel or a still.
+
+## 1. The three inputs
+
+A script doesn't start from a blank page. It starts from three things that already exist:
+
+| Input | What it is | Where it is read from |
+|---|---|---|
+| What people ask | Questions, doubts and objections, in their exact words | Conversations analyzed with `/feedback`, `caso/RESPUESTAS.md`, comments on our own posts, and what other accounts' audiences ask for in `caso/MERCADO.md` |
+| What already worked | Our own pieces with their numbers. If there are none yet, the standouts from `/study` | `caso/METRICAS.csv`, `caso/APRENDIDO.md`, `caso/MERCADO.md` |
+| The backbone | Problem, authority and solution, in every piece | `caso/ICP.md`, `caso/OFERTA.md` and, for authority, `persona/FUNDADOR.md` and the project sheet, or the proof of the product |
+
+If the first input is missing, the script is still written, but it is marked "no
+customer words" and the shift asks for conversations.
+
+The second input is never skipped. The script names the peak it takes, which is a row in
+`caso/BANCO.csv` for its machine: whose it is, how far it went above their account's
+usual, with what hook, and what form is taken from it without copying anything. If the
+bank has no row that works, the script is marked "no niche reference" and the shift
+proposes `/study` or `/spy`.
+
+## 2. The backbone: problem, authority, solution
+
+- **Problem.** What hurts the customer, said the way they would say it. Just one.
+- **Authority.** Why the speaker knows about this. It is something that was done or that
+  can be seen: what was built, how many people were served, the real screen. Never a
+  title, an adjective or a number that isn't in `caso/`. If there is no authority to show,
+  the proof is the product working.
+- **Solution.** One, concrete, with the next step (the action in `caso/EMBUDO.md`).
+
+The piece without authority asks to be believed. The piece with it shows it.
+
+On top of the backbone goes the usual form: hook, context, problem, solution,
+proof and action.
+
+## 3. Draft and reaction
+
+It is easier to fix a draft than to invent from scratch. So:
+
+1. With the three inputs, write three different hooks and one body.
+2. Read it as the ideal customer: at what second do they leave, and why?
+3. Pick a hook, fix the body and keep the discarded hook as a test
+   variant.
+
+Context rules. A draft without the inputs comes out generic.
+
+### The three-second hook
+
+In the first three seconds the person decides whether to stay. The hook is the first thing
+that is read and the first thing that is seen. It isn't the series name, a greeting, the
+brand, or the introduction to the topic.
+
+| Type | What it is like | The form, with no one's data |
+|---|---|---|
+| **Pain** | Names what happens to the customer, in their words and as a scene | "Sold all day. So how much is left?" |
+| **Controversy** | Contradicts a tip or a belief that the niche repeats | "Selling more isn't earning more" |
+| **Trick** | A trick question or a calculation that doesn't add up the way it seems. Leaves something open that the ending closes | "100 came in and 20 stayed. Where's the rest?" |
+| **Shocking number** | A real number with its source, or a sample number stated as a sample | "Say 100 comes in. Look how much is left" |
+
+Working rules:
+
+1. **Up to eight words on screen.** It is read in under two seconds, and the image
+   says the same thing for people watching without sound.
+2. **It goes in the first frame,** with something that is already moving (`../art/movimiento.md`,
+   section 3). The series name, if it is there, goes small.
+3. **It opens something and the piece closes it.** What the hook promises is paid off
+   before the end. If it isn't paid off, it is a deception and people don't come back.
+4. **A trick isn't a lie.** The catch is in the question, never in the data. Nothing
+   that isn't in `caso/OFERTA.md`, no promise of results and nothing that
+   `caso/REGLAS.md` forbids. If the network rejects questions that hint at the reader's
+   situation, the pain is told as a scene or as an example.
+5. **Write three, of at least two types.** Each one stays in the script with its
+   type. That way the shift can later look at which type gets more people past the
+   three seconds.
+6. **The test:** with only the first frame in view, would someone from the segment who
+   doesn't know the brand understand what it is about and want to see second 4? If not,
+   rewrite it before producing.
+
+A weak hook isn't fixed with production. If all three come out weak, one of the
+three inputs is missing: go back to what people ask.
+
+### The hook forms
+
+Each type is written with one of these forms. The number goes in the script, next to the
+type, and in `caso/METRICAS.csv`. That way the shift can count which forms get more
+people past the three seconds in the case.
+
+| # | Form | Type | What it is like, with no one's data |
+|---|---|---|---|
+| F1 | The replacement | Pain or number | Names something the customer pays for or suffers, and announces there is another way: "Still doing it by hand?" |
+| F2 | The cost that drops | Number | A known cost or time against a much smaller one, both verifiable |
+| F3 | The reversed order | Controversy | "Stop doing this" |
+| F4 | What nobody says | Trick | "What nobody tells you about this" |
+| F5 | Wrong and right | Controversy | "This is how almost everyone does it. Not like this", and then how |
+| F6 | If this happens to you, watch | Pain | "If you close up and don't know how much is left, watch this" |
+| F7 | The objection | Pain | The customer's excuse, said the way they say it |
+| F8 | The literal question | Pain | A real question from a customer, in their words and without their name |
+| F9 | The call-out | Pain | "For anyone who sells every day" |
+| F10 | The list with a favorite | Trick | "Three ways to do it. The last one is the one we use" |
+| F11 | The half sentence | Trick | Starts in the middle of a sentence or an action |
+| F12 | The contrarian | Controversy | Contradicts a niche belief: "Selling more isn't earning more" |
+| F13 | Head to head | Controversy | Two ways of doing the same thing, both on screen |
+| F14 | The fact | Number | A real number with its source |
+| F15 | The receipt | Number | The proof on screen from the first frame: the product showing the number |
+| F16 | Before and after | Number or pain | Both scenes, the before one first |
+| F17 | The cold demo | Any | The product doing the task in the first frame, with no preamble |
+| F18 | The well-known reference | Trick | Something everyone knows, named in words, against how simple it is here. Never its image, its character or its music |
+| F19 | The reveal | Trick | "Look what's inside". In a carousel, the envelope or the zoom |
+| F20 | The date | Timeliness | Something real from the season or from a date that can be verified |
+
+Not used: someone else's result ("my client made this much"), urgency that doesn't exist,
+the superlative ("the best") and "stealing" someone's idea. "What it cost me to learn this"
+and "before and after" only with a fact that is in `caso/`.
+
+The form doesn't decide on its own. In the first account studied with the median, the same
+form (F1) landed at twelve times the usual in one piece and at half in another. What
+changed was the concrete part: the object that is named and what is delivered. If
+`/study` finds a form that isn't here, it is added with the next number.
+
+### The hook review
+
+Five questions. With two "no" answers, rewrite.
+
+1. **Is it the right length?** Spoken, 5 to 12 words. On screen, up to 8.
+2. **Is it concrete?** An object, a number, a place, a time or a trade.
+3. **Is something at stake?** What is lost or gained, without promising results.
+4. **Does the important part go in the first three words?**
+5. **Does it speak to someone?** As "tú" or "usted" (informal or formal "you"), or to their trade.
+
+Discard outright the hook that greets or introduces itself, asks people not to scroll past
+("wait", "don't go"), opens with the brand, carries a hashtag or an emoji, can be answered
+with a "no" and is over, or promises a result.
+
+This review is for catching weak hooks, not for picking the winner. The
+source of these questions tested it: its score was better at discarding bad hooks
+than at guessing the best one. The winner is decided by the case's retention.
+
+### The body of the reel
+
+| Beat | Seconds | What happens |
+|---|---|---|
+| **Hook** | 0 to 3 | The above |
+| **What's at stake** | 3 to 7 | Why it matters now and to whom |
+| **The beats** | 2 to 4 each | One idea per beat, and the frame changes in each one |
+| **The answer** | Before the halfway point | What the hook promised is already visible. It isn't saved for the end |
+| **The payoff** | The last 3 | What the viewer takes away, and a single ask (section 6) |
+
+Working rules:
+
+- Three beats in a row of pure idea lose people. One of them shows the
+  product, the scene or the number.
+- The last line repeats a word from the hook. The end calls back to the beginning and the
+  reel gets watched again.
+- The voice runs at about 165 words per minute: a 30-second reel is about 80.
+- Pauses are marked in the script (`/` short, `//` long), and the voice is recorded,
+  cleaned up and reviewed with `../art/voz.md`.
+- A reel that explains runs 15 to 45 seconds. An AI one with a story, 12 to 22
+  (section 9).
+- Subtitles go inside the video, always: many people watch without sound.
+- In a reel that explains, the promise stays written at the top for the whole video
+  (`../art/movimiento.md`, section 5, "What holds attention").
+
+## 4. The four levers
+
+Before calling a script finished, check it against these four. They come from comparing
+two videos from the same account, posted on the same day, with opposite results.
+
+| Lever | Weak | Strong |
+|---|---|---|
+| **The topic** | A tip or a model, with no tension | Something in dispute: a contrarian take, a belief that is debated, a story with something at stake |
+| **Who it applies to** | Only part of the segment | Almost the whole segment, or anyone who has lived the situation |
+| **The first seconds** | Another person asks, a logo, an introduction, the series name, a static image | What people recognize comes in right away and is already moving: the product in use, the hand, the face they already know, the line that lands ("The three-second hook", above) |
+| **Timeliness** | A tip that works the same on any day | Something from right now: the season, the month-end close, a date, something that just changed and can be verified |
+
+Working rules:
+
+- With two weak levers, rewrite before producing.
+- "Who it applies to" is widened without leaving `caso/ICP.md`: go up one step (from
+  a trade to "anyone who sells every day"); don't talk to everyone.
+- Timeliness is a real fact with its source. The piece doesn't dress up as a newscast or
+  imitate a media outlet: the brand signs it and it shows the product.
+- Each lever is noted in the script (weak or strong). That way the shift can later
+  look at which one repeats in the pieces that win.
+
+## 5. The four pillars
+
+A batch can't be all of one type. Among a week's pieces, at least three must
+appear:
+
+| Pillar | The person thinks |
+|---|---|
+| **Affinity** | "This is for someone like me" |
+| **Credibility** | "I saw it work" |
+| **Status** | "People or places I respect use it, or it comes from someone serious" |
+| **Power** | "With this I can do something I couldn't do before" |
+
+The names come from the source; the definitions are the factory's. No pillar
+allows saying something that `caso/REGLAS.md` forbids: status isn't made up and
+power isn't a promise of results.
+
+## 6. How to speak
+
+- From lived experience: "this is how we did it", "this happened to us", "this is what we saw". Not "you have to"
+  or "you must". Lived experience can't be refuted; an order can.
+- Show the what and the why: the way of thinking about the problem. The full
+  step-by-step doesn't fit in a piece and isn't what people share.
+- Objections are answered before they come up. Each objection that `/feedback`
+  finds repeated is a piece.
+- The brand doesn't open the piece. The problem or the scene opens it; the brand signs.
+- The video closes with a line that pays off what it told (the corrected advice, what
+  is now known), with the brand or its slogan when it fits, and the logo. It doesn't close
+  with an order: the ask goes inside the story (the voice says it as part of the
+  explanation, or the product shows it) and in the caption. The account's username
+  doesn't go in (`../art/movimiento.md`, section 6).
+- **The ask.** One main ask: the action in `caso/EMBUDO.md`, or commenting a
+  word to receive something, if the owner approved it. The word is a single one, easy to
+  type, and it is the same in the voice, on screen and in the caption. Whoever
+  comments it receives what was promised in the first message, with no conditions; the owner
+  sends it, with the text in `caso/RESPUESTAS.md`.
+- **The send ask** can go with the main one, because it asks for nothing in return. It says
+  to whom: "Send this to someone who still does it by hand", not "share this". Sends are
+  the signal that does the most to carry a piece to people who don't follow the account (`FABRICA.md`, "What
+  counts as a winner").
+
+## 7. Formats without video
+
+Not everything is video. These are built in code and are a cheap way to test a message:
+
+| Format | What it is like |
+|---|---|
+| **Card for the segment** | A line that names who it speaks to ("For anyone who…") and, below it, "this is for you". The second slide says what |
+| **Fact and consequence** | A real fact with its source, and on the next line what changes for the customer |
+| **Contrarian idea** | A line that contradicts a common tip in the niche. The following slides back it up with something seen in the product |
+| **Backwards advice** | Numbered series: one slide with deliberately bad advice, said by a character or a seasonal object, and the next one with what you actually do. The caption repeats the bad advice, gives the good one, the why and three steps |
+| **Screenshot quote** | A short line from the founder shaped like a text post, and a word to comment |
+| **Our own meme** | A customer situation that is funny because they know it: two panels or an image with one line on top. The second slide shows what is seen in the product |
+
+### The mix: backwards advice in action
+
+If the series has a character, the backwards advice is made as a video with the character
+acting out the bad advice, watching it go wrong and then doing the right thing with the
+real product: hook, consequence, turn, the task and closing
+(`../art/movimiento.md`, section 5). The bad advice is the hook and goes in the first
+frame. The carousel of the same episode goes out the same day.
+
+### The mix: backwards advice in a single shot
+
+Without a character, or without permission to generate video, what's left is the form of a
+single-shot ad. Careful: a card that sits still for more than three seconds loses people;
+the background or the shot has to change before that. It goes like this: a fixed line at
+the top with the episode number; a hand holds a handwritten card with the bad advice; behind it, the background changes from business to business every
+two seconds; the hand flips the card and the product appears doing the right thing, with
+a line that contradicts the advice; closing with the logo. The carousel of the same
+episode goes out the same day. It brings together three things that work separately: the
+contrarian idea, the laugh of the meme and a shot that is understood without sound.
+
+A meme is made with our own images: photos taken for the brand, the brand's
+character or AI-generated images marked as such. Never a frame from a
+film, a series or a cartoon, a photo of a celebrity or a well-known meme template.
+It laughs at the situation, not at a person. It is read in one second.
+
+If the owner picks a format as their own bet, it is kept up for a month before
+judging it and it is measured by shares, saves and conversations, not by views.
+
+The backwards advice mocks the advice, never the customer. What was measured for each
+format on other accounts is in `caso/MERCADO.md`; several of these get little
+engagement even on big accounts. They are tested like any other variable.
+
+### The carousel machine
+
+A carousel is built in five passes. Each one leaves something behind, and none is skipped.
+
+1. **The hooks.** Fifteen for the cover, from six families: the four types in
+   section 3, curiosity and what it brings ("Here are five ideas"). What it brings is what
+   is in the carousel, never a result for the business. They are run through "The
+   hook review" and the best five stay, in order.
+2. **The structure, slide by slide:** title, text and what is seen. The cover
+   hooks, the middle ones hold and the last one closes with an action. No filler and
+   no empty slides.
+   - Cover: up to six words and a line with what it brings.
+   - The second says what's at stake and works as a second cover. According to
+     third-party guides, Instagram can show the carousel again from there to people who
+     didn't swipe.
+   - One idea per slide: a title of 3 to 7 words and a body of up to 25.
+   - The second to last sums up. It is the one that gets saved or sent.
+   - The last one asks for a single thing (section 6).
+   - 6 to 10 slides.
+3. **The cover, in three art versions:** the background, the text, where it goes, the contrast
+   and what it feels like at first sight. It shouldn't look like what most of the niche does
+   (`caso/BANCO.csv`). It is picked with `/art`, and the mechanic that makes people swipe comes
+   from `../art/matrices.md`, section 13.
+4. **The text, word by word.** Short sentences and common words: a fifteen-year-old
+   should understand it. No corporate phrases or clichés. It goes through
+   `../caption/humano.md`.
+5. **The spread.** If the carousel wins, it becomes three pieces with the same idea: a
+   reel, a text-only carousel and a story in sequence. The form changes, not the
+   idea, and each one opens with a different hook form.
+
+A slide can be a short video. The rest of the carousel stays the same.
+
+### The story in sequence
+
+- 3 to 7 frames. The first one is already moving or shows a hand.
+- The ask, in the fourth, with a single sticker: a poll or a question box.
+  It opens a conversation; it doesn't send people elsewhere.
+- What is read stays inside the stories' safe zone.
+- Whoever answers talks with the owner (`caso/RESPUESTAS.md`). The factory doesn't write to
+  anyone.
+
+## 8. Test, measure, triple
+
+- Each piece changes a single thing against the one it is compared with.
+- When something wins (the order is in "What counts as a winner" in `FABRICA.md`), the next
+  batch brings three variations of it: another hook, another trade, another format.
+- Consistency alone isn't enough. Repeat what worked, not what was planned.
+- Each piece is a repetition: frequency is what lets you learn. A format isn't
+  judged on a single piece.
+- **The spread across machines.** What wins in one machine is tested in the others: the
+  reel becomes a carousel and a story, and the carousel becomes a reel. The idea stays;
+  the form and the hook form change.
+- What wins goes into `caso/BANCO.csv` with `fuente` (source) set to `propio`.
+
+## 9. Equipping an AI video
+
+A video with generated clips costs credits and time. So it goes out equipped with everything
+that gives it the best chance to perform and with what is needed to learn from it.
+The technique (AI or code) doesn't decide on its own. In the message, the hook and what
+the piece solves decide; in the art, that it looks like the brand and not cheap.
+
+**Before generating:**
+
+1. **What already worked in the niche.** Read `caso/MERCADO.md`: which pieces from
+   competitors or neighbors went above their usual and with what hook. The script
+   says which one it takes (the form, not the content) and why.
+2. **Three hooks of at least two types** (section 3). The first clip is generated for the
+   chosen one. The second variant changes only the text and the first frame, so it comes out
+   almost free.
+3. **The full backbone** (section 2). The AI provides the scene and the problem; the
+   authority is the real product.
+4. **The four levers** (section 4), with "the first seconds" strong.
+5. **A different pillar** from that of the neighboring piece in the queue (section 5).
+6. **The hypothesis, written before posting:** what is expected and what data confirms or
+   kills it. For example: "the pain hook holds more people than the number hook", and what
+   percentage getting past the three seconds would show it.
+
+**What comes out of the same clips:**
+
+- The main cut, 12 to 22 seconds.
+- The hook variant, for trial reels or for the next batch
+  (`FABRICA.md`, "Trial reels").
+- A short cut, 6 to 9 seconds (hook, product and closing), ad-ready
+  if the piece wins (`FABRICA.md`, "Ad-ready from the script").
+- The cover, the caption and the hashtags for each network (`/caption`).
+
+**What is read afterwards**, and logged in `caso/METRICAS.csv`:
+
+| Data | What it says |
+|---|---|
+| Percentage that gets past 3 seconds | Whether the hook worked |
+| Retention at the turn, the second the product appears | Whether the product loses people or holds them |
+| Average watch time | Whether the story holds up |
+| Shares and saves | Whether it spread |
+| Comments that ask about the product ("which app?", "how do I download it?") | Intent |
+| Comments about the AI, counted separately | Whether the technique gets in the way |
+| The action, with the network's tracking tag | Whether it brought customers |
+
+**Which of the three forms.** The series sets it, with its register and its figure
+(`caso/ESTILOS.md`), not the machine. AI is the technique; the series stays the same
+with AI or without it, and its figure isn't lent to another series (`FABRICA.md`, "The series
+rules; the machine doesn't mix"). In cost, the animated world is the cheapest: a few
+images and the motion in code. The character in action and the cinematic scene cost
+clips and are saved for the episodes that are worth it (`../art/movimiento.md`, section
+5).
+
+**The contrast with the formats without AI.** AI videos bring people in: the hook, the
+laugh, the cinema. The ones made in code with the real product make people believe. In
+a week both go out, in the proportion the case set (`caso/ESTILOS.md`;
+`FABRICA.md`, "How much AI goes into the profile"). Every AI video ends on the
+real product, so the reach isn't left without proof. When comparing, the AI ones are
+looked at first by retention and shares, and the code ones by the action; the winner
+is decided the same way for all of them (`FABRICA.md`, "What counts as a winner").
+
+## Where this comes from
+
+- The public class "Cómo armar tu proceso de ventas con IA" (How to build your sales
+  process with AI) (30X, December 2026): the three inputs, the backbone, the four levers,
+  draft and reaction, and test, measure and triple.
+- The public panel "Lo que nadie te dice de crecer en redes" (What nobody tells you about
+  growing on social media) (30X, November 2026): the four pillars, speaking from lived
+  experience, the what before the how, and objections as content.
+
+- The competitors and neighbors of each case, in `caso/MERCADO.md` and
+  `caso/BANCO.csv`: what separates their peaks from the rest. `/study` and `/spy` study them.
+- The hook forms, their review, the body of the reel, the send ask, and the
+  structure of the carousel and of the story: from instagram-agent-skill (MIT license),
+  put in our own words and adjusted to the factory's rules. Its numbers are
+  working rules.
+- The carousel machine in five passes: from a public carousel by a creator who
+  explains how they build theirs with AI (December 2026). The order was taken, not the
+  text.
+- That the form doesn't decide on its own: from measuring 144 reels of an AI and marketing
+  account (December 2026).
+- What carries weight on Instagram: what its head said at the start of 2025, according to the
+  trade press.
+
+What 30X says are claims from someone who sells training. They carry weight because they
+showed the proof (the two videos from the same day) and because the niche's peaks point
+the same way: in the message, what decides is the hook and the topic. Even so, they are
+working hypotheses and are checked against the case's data.

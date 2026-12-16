@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Panel flotante</title>
+<!-- Un panel de la app real, sin celular ni mano, flota sobre el campo de la serie. Cada
+     plano es un recorte de una foto que grabó pantalla.mjs: se recorta, no se redibuja.
+     Entre plano y plano el panel cambia con un fundido; cada toque se marca con un
+     círculo suave. Arriba, una línea corta por paso. Al final, la línea que revela y el
+     cierre: la frase que remata y el logotipo que se arma (cierre.js). Pensado para 10 a
+     15 segundos, sin voz.
+
+     DATOS:
+       campo                  «oscuro» por defecto (lo define la marca del caso)
+       ancho_panel            px; centro_panel: la altura del centro del panel (px)
+       escala_foto            píxeles de la foto por píxel CSS de la app (3 por defecto)
+       planos[]               { foto, recorte { y, h } en px de la foto, desde, hasta,
+                                toques: [{ x, y, en }] en px de la foto y segundos }
+       lineas[]               { texto, desde, hasta } (*…* en acento, «\n» corta)
+       revela                 { texto, desde, icono: «sin-red» } la línea del final
+       cierre                 cierre.js: { desde, linea, lema, sobre, origen }. La acción
+                              no va aquí: va en la historia o en la descripción
+       duracion               segundos
+     Sin pastillas ni avisos: las cifras son las de la muestra y el guion las presenta.
+-->
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="cierre.css">
+<script src="base.js"></script>
+<script src="cierre.js"></script>
+<style>
+  .panel {
+    position: absolute; overflow: hidden; opacity: 0; will-change: transform, opacity;
+    border-radius: 40px; background: var(--superficie);
+    box-shadow: 0 40px 90px rgba(8, 10, 16, .45), 0 8px 24px rgba(8, 10, 16, .25);
+  }
+  .panel img { position: absolute; left: 0; width: 100%; display: block; }
+  .toque {
+    position: absolute; width: 130px; height: 130px; margin: -65px 0 0 -65px; border-radius: 50%;
+    background: rgba(240, 149, 124, .35); box-shadow: 0 0 0 5px rgba(240, 149, 124, .7);
+    opacity: 0; pointer-events: none;
+  }
+  .linea {
+    position: absolute; left: 70px; right: 170px; top: 250px; opacity: 0;
+    font-family: var(--letra-titulo); font-weight: 600; font-size: 66px; line-height: 1.06; letter-spacing: -.025em;
+    color: var(--campo-texto);
+  }
+  .linea .acento { color: var(--campo-acento); }
+  #revela { display: flex; flex-direction: row; align-items: center; gap: 26px; }
+  #revela svg { width: 76px; height: 76px; display: block; flex: none; }
+
+</style>
+</head>
+<body>
+<script>
+const { D, h, lineas, listo, campo } = Base;
+const W = D.ancho || 1080, H = D.alto || 1920;
+campo(D.campo || 'oscuro');
+
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const sale = (p) => 1 - Math.pow(1 - p, 3);
+
+const ANCHO = D.ancho_panel || 800, CENTRO = D.centro_panel || 1020;
+const ICONOS = {
+  // Sin red: las ondas del wifi con una raya encima.
+  'sin-red': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 8.8a15 15 0 0 1 20 0"/><path d="M5 12.6a10 10 0 0 1 14 0"/><path d="M8.5 16.4a5 5 0 0 1 7 0"/><circle cx="12" cy="20" r="1.1" fill="currentColor" stroke="none"/><path d="M3 3l18 18"/></svg>'
+};
+
+// Los planos: cada uno es un panel con su recorte.
+const planos = (D.planos || []).map((p) => {
+  const k = ANCHO / (D.ancho_foto || 1170);
+  const alto = p.recorte.h * k;
+  const img = h('img', { src: p.foto });
+  img.style.top = -p.recorte.y * k + 'px';
+  const el = h('div', { class: 'panel' }, img);
+  Object.assign(el.style, { left: (W - ANCHO) / 2 + 'px', top: CENTRO - alto / 2 + 'px', width: ANCHO + 'px', height: alto + 'px' });
+  const toques = (p.toques || []).map((tq) => {
+    const c = h('div', { class: 'toque' });
+    Object.assign(c.style, { left: tq.x * k + 'px', top: (tq.y - p.recorte.y) * k + 'px' });
+    el.append(c);
+    return { el: c, en: tq.en };
+  });
+  document.body.append(el);
+  return { ...p, el, toques };
+});
+
+const textos = (D.lineas || []).map((l) => ({ ...l, el: document.body.appendChild(h('div', { class: 'linea' }, lineas(l.texto))) }));
+let revela = null;
+if (D.revela) {
+  const el = h('div', { class: 'linea', id: 'revela' },
+    D.revela.icono ? h('div', { html: ICONOS[D.revela.icono] || '', style: 'color: var(--campo-acento)' }) : null,
+    h('div', {}, lineas(D.revela.texto)));
+  revela = { ...D.revela, el: document.body.appendChild(el) };
+}
+
+const c = D.cierre || {};
+const pintarCierre = c.desde !== undefined ? Cierre.crear(c, document.body, W, H) : () => {};
+
+const FUNDE = .3;
+window.pintar = function (t) {
+  // El panel flota: sube y baja muy poco, como si respirara.
+  const flota = Math.sin(t * 1.3) * 7;
+  for (const p of planos) {
+    const entra = sale(prog(t, p.desde, p.desde + FUNDE));
+    const va = 1 - prog(t, p.hasta - FUNDE / 2, p.hasta + FUNDE / 2);
+    const o = Math.min(entra, va);
+    p.el.style.opacity = o;
+    p.el.style.transform = `translateY(${flota + (1 - entra) * 40}px) scale(${.97 + .03 * entra})`;
+    for (const tq of p.toques) {
+      const q = prog(t, tq.en, tq.en + .5);
+      tq.el.style.opacity = q > 0 && q < 1 ? .95 * (1 - q) : 0;
+      tq.el.style.transform = `scale(${.45 + .65 * sale(q)})`;
+    }
+  }
+  for (const l of textos) {
+    const o = Math.min(sale(prog(t, l.desde, l.desde + .25)), 1 - prog(t, l.hasta - .15, l.hasta + .1));
+    l.el.style.opacity = o;
+    l.el.style.transform = `translateY(${(1 - sale(prog(t, l.desde, l.desde + .25))) * 24}px)`;
+  }
+  if (revela) {
+    const o = sale(prog(t, revela.desde, revela.desde + .35));
+    revela.el.style.opacity = c.desde ? Math.min(o, 1 - prog(t, c.desde, c.desde + .3)) : o;
+    revela.el.style.transform = `translateY(${(1 - o) * 30}px)`;
+  }
+  pintarCierre(t);
+};
+
+listo(Promise.resolve().then(() => window.pintar(0)));
+</script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Póster</title>
+<!-- Una lámina fija de marca: una sola frase grande arriba, el logotipo debajo y, al pie,
+     el dibujo de puntos de una piel. Sin bajada, sin botón ni acción.
+
+     El pie no tiene corte: todo el póster lleva una trama de puntos en la misma retícula
+     que la figura de la piel, y hacia abajo esos puntos se van convirtiendo en la figura:
+     crecen (se abultan) y toman su color donde la figura tiene dibujo, y se apagan donde no.
+     El fondo puede ser un color pleno o bandas escalonadas en pixeles, en tonos de una
+     misma paleta, como un gráfico de barras o un relieve.
+
+     DATOS:
+       piel            la clase de la marca del caso («despensa»…): da --acento y --acento-suave
+       campo           «oscuro» (por defecto), «claro» o «noche»: da los colores de partida
+       fondo           el color del fondo (por defecto, el del campo)
+       bandas          { tonos[] (de arriba abajo, sobre el fondo), desde (px: donde empieza
+                       la primera), bloque (columnas de la retícula por escalón, 5), paso
+                       (filas de la retícula por salto, 2), semilla } (opcional)
+       frase           el texto, con \n y *acento*; frase_letra (px), frase_arriba (px),
+                       frase_izquierda (px); color_frase, color_acento
+       logotipo        { tamano (px), color, arriba (px, si no va justo debajo de la frase) }
+       figura          SVG de puntos de la piel (el dibujo de su encabezado: círculos en una
+                       retícula). figura_ancho (px, por defecto el ancho), figura_abajo (px)
+       puntos          { color (el de la trama), radio (px de la trama), desde y hasta (px:
+                       dónde empieza a convertirse y dónde ya es la figura), crece (cuánto se
+                       abultan los puntos de la figura, 1.6), tope (radio máximo, en fracción
+                       de la retícula, .48), apaga (cuánto se encoge la trama donde no hay
+                       figura, .7), colores { del SVG: nuevo } (para pasar la figura a la
+                       paleta del fondo) }
+-->
+<link rel="stylesheet" href="base.css">
+<script src="base.js"></script>
+<style>
+  body { background: var(--campo); background-image: none !important; }
+  #lienzo { position: absolute; left: 0; top: 0; z-index: 0; }
+  #frase { position: absolute; z-index: 5; font-family: var(--letra-titulo); font-weight: 600;
+    line-height: 1.04; letter-spacing: -.03em; white-space: pre-line; }
+  #logo { position: absolute; z-index: 5; }
+</style>
+</head>
+<body>
+<script>
+const { D, h, lineas, listo, campo } = Base;
+const W = D.ancho || 1080, H = D.alto || 1350;
+campo(D.campo || 'oscuro');
+if (D.piel) document.body.classList.add('piel-' + D.piel);
+
+const lienzo = h('canvas', { id: 'lienzo', width: W, height: H });
+document.body.append(lienzo);
+const g = lienzo.getContext('2d');
+
+// Colores: un color de CSS a [r, g, b, a].
+const sonda = document.createElement('canvas').getContext('2d');
+function rgba(c) {
+  sonda.clearRect(0, 0, 1, 1); sonda.fillStyle = '#000'; sonda.fillStyle = c; sonda.fillRect(0, 0, 1, 1);
+  const d = sonda.getImageData(0, 0, 1, 1).data;
+  return [d[0], d[1], d[2], d[3] / 255];
+}
+const mezcla = (a, b, t) => a.map((x, i) => x + (b[i] - x) * t);
+const css = ([r, gg, b, a]) => `rgba(${Math.round(r)},${Math.round(gg)},${Math.round(b)},${a.toFixed(3)})`;
+const suave = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+function azar(semilla) { let s = semilla >>> 0; return () => { s += 0x6D2B79F5; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+
+// La figura: los círculos del SVG («M x y a r r 0 1 0 2r 0 …»), con su color.
+async function leerFigura(ruta) {
+  const txt = await (await fetch(ruta)).text();
+  const vb = (txt.match(/viewBox="([^"]+)"/) || [])[1]?.split(/\s+/).map(Number) || [0, 0, 390, 168];
+  const circulos = [];
+  for (const p of txt.matchAll(/<path[^>]*>/g)) {
+    const d = (p[0].match(/ d="([^"]*)"/) || [])[1] || '';
+    const fill = (p[0].match(/fill="([^"]*)"/) || [])[1] || '#000';
+    for (const c of d.matchAll(/M([\d.\-]+) ([\d.\-]+)a([\d.]+) /g)) {
+      const r = +c[3];
+      circulos.push({ x: +c[1] + r, y: +c[2], r, fill: fill.toUpperCase() });
+    }
+  }
+  return { vb, circulos };
+}
+
+async function dibujar() {
+  const P = D.puntos || {};
+  const fondo = rgba(D.fondo || getComputedStyle(document.body).getPropertyValue('--campo') || '#2D3142');
+  g.fillStyle = css(fondo); g.fillRect(0, 0, W, H);
+
+  // La figura y su retícula: puntos cada 6 unidades, en 3 + 6k.
+  const fig = D.figura ? await leerFigura(D.figura) : { vb: [0, 0, 390, 168], circulos: [] };
+  const ancho = D.figura_ancho || W, s = ancho / fig.vb[2], paso = 6 * s;
+  const izq = (W - ancho) / 2, arriba = H - (D.figura_abajo ?? 0) - fig.vb[3] * s;
+  const enRed = new Map(), sueltos = [];
+  for (const c of fig.circulos) {
+    const i = Math.round((c.x - 3) / 6), j = Math.round((c.y - 3) / 6);
+    if (Math.abs(c.x - (3 + 6 * i)) < .35 && Math.abs(c.y - (3 + 6 * j)) < .35) enRed.set(i + ',' + j, c); else sueltos.push(c);
+  }
+
+  // Las bandas escalonadas en pixeles, alineadas con la retícula (los bordes caen entre puntos).
+  if (D.bandas && D.bandas.tonos?.length) {
+    const B = D.bandas, r = azar(B.semilla ?? 7);
+    const col = (B.bloque || 5) * paso, salto = (B.paso || 2) * paso;
+    const desde = B.desde ?? H * .35, n = B.tonos.length, alto = (H - desde) / n;
+    const x0 = izq - Math.ceil(izq / paso) * paso;
+    B.tonos.forEach((tono, k) => {
+      const base = desde + k * alto;
+      let y = base, dy = 0;
+      g.fillStyle = tono; g.beginPath(); g.moveTo(x0, H);
+      for (let x = x0; x < W + col; x += col) {
+        dy = Math.max(-2, Math.min(2, dy + Math.round((r() - .5) * 2.4)));
+        y = Math.max(base - 2 * salto, Math.min(base + 2 * salto, base + dy * salto));
+        const yq = arriba - Math.round((arriba - y) / paso) * paso;
+        g.lineTo(x, yq); g.lineTo(x + col, yq);
+      }
+      g.lineTo(W + col, H); g.closePath(); g.fill();
+    });
+  }
+
+  // La trama que se convierte en la figura.
+  const trama = rgba(P.color || 'rgba(240,149,124,.16)');
+  const r0 = P.radio ?? 2.2, crece = P.crece ?? 1.6, tope = (P.tope ?? .48) * paso, apaga = P.apaga ?? .7;
+  const altoFig = fig.vb[3] * s;
+  const desde = P.desde ?? arriba - altoFig * .6, hasta = P.hasta ?? arriba + altoFig * .55;
+  const recolor = Object.fromEntries(Object.entries(P.colores || {}).map(([k, v]) => [k.toUpperCase(), rgba(v)]));
+  const colorDe = (c) => recolor[c.fill] || rgba(c.fill);
+  const iMin = Math.floor((-izq / s - 3) / 6) - 1, iMax = Math.ceil(((W - izq) / s - 3) / 6) + 1;
+  const jMin = Math.floor((-arriba / s - 3) / 6) - 1, jMax = Math.ceil(((H - arriba) / s - 3) / 6) + 1;
+  for (let j = jMin; j <= jMax; j++) {
+    const y = arriba + (3 + 6 * j) * s;
+    const m = suave(desde, hasta, y);
+    for (let i = iMin; i <= iMax; i++) {
+      const x = izq + (3 + 6 * i) * s;
+      const c = enRed.get(i + ',' + j);
+      let rad, col;
+      if (c) { rad = r0 + (Math.min(c.r * s * crece, tope) - r0) * m; col = mezcla(trama, colorDe(c), m); }
+      else { rad = r0 * (1 - apaga * m); col = trama; }
+      if (rad <= .2) continue;
+      g.fillStyle = css(col); g.beginPath(); g.arc(x, y, rad, 0, Math.PI * 2); g.fill();
+    }
+  }
+  // Los puntos de la figura que no caen en la retícula (adornos): aparecen con la figura.
+  for (const c of sueltos) {
+    const x = izq + c.x * s, y = arriba + c.y * s, m = suave(desde, hasta, y);
+    if (m <= 0) continue;
+    const col = colorDe(c); col[3] *= m;
+    g.fillStyle = css(col); g.beginPath(); g.arc(x, y, Math.min(c.r * s * crece, tope) * m, 0, Math.PI * 2); g.fill();
+  }
+}
+
+// La frase y el logotipo.
+const izqTexto = D.frase_izquierda ?? 96;
+const frase = h('div', { id: 'frase' }, lineas(D.frase || ''));
+Object.assign(frase.style, {
+  left: izqTexto + 'px', right: '96px', top: (D.frase_arriba ?? 120) + 'px',
+  fontSize: (D.frase_letra || 104) + 'px',
+  color: D.color_frase || 'var(--acento-suave)',
+});
+document.body.append(frase);
+frase.querySelectorAll('.acento').forEach((a) => { a.style.color = D.color_acento || 'color-mix(in srgb, var(--acento) 45%, var(--acento-suave))'; });
+
+const lg = D.logotipo || {};
+const logo = h('div', { id: 'logo' }, h('span', { class: 'logotipo', style: `font-size:${lg.tamano || 64}px; color:${lg.color || 'var(--marca-clara)'}` }, 'nota'));
+document.body.append(logo);
+
+listo((async () => {
+  await document.fonts.ready;
+  await dibujar();
+  const r = frase.getBoundingClientRect();
+  Object.assign(logo.style, { left: izqTexto + 'px', top: (lg.arriba ?? Math.round(r.bottom + (D.frase_letra || 104) * .55)) + 'px' });
+})());
+</script>
+</body>
+</html>

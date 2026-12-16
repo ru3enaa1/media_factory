@@ -1,0 +1,32 @@
+/* Las capas del lienzo entero (lienzo.js). Las usan lienzo.html y accion.html. */
+.lz-campo { position: absolute; inset: 0; overflow: hidden; }
+.lz-puntos { position: absolute; left: 0; top: 0; height: auto; will-change: transform; }
+.lz-plano { position: absolute; inset: 0; transform-origin: 50% 50%; will-change: transform, filter; }
+.lz-camara { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+.lz-foto { position: absolute; left: 0; top: 0; display: block; }
+.lz-sobre { position: absolute; bottom: 100%; height: 9000px; overflow: hidden; }
+.lz-sobre { left: -1px; right: -1px; }
+.lz-bajo { position: absolute; left: -1px; right: -1px; height: 9000px; }
+.lz-figura { position: absolute; height: auto; will-change: transform; }
+.lz-toque {
+  position: absolute; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%;
+  background: rgba(240, 149, 124, .34); box-shadow: 0 0 0 6px rgba(240, 149, 124, .72);
+  opacity: 0; pointer-events: none; z-index: 20;
+}
+.lz-velo { position: absolute; opacity: 0; z-index: 25; pointer-events: none; }
+.lz-texto { position: absolute; z-index: 30; color: var(--tinta); opacity: 0; will-change: transform, opacity; }
+.lz-serie { font-family: var(--letra-datos); font-weight: 500; font-size: 26px; letter-spacing: .12em; text-transform: uppercase; opacity: .72; margin-bottom: 22px; }
+.lz-cuerpo { display: flex; align-items: flex-start; gap: 26px; }
+.lz-icono { width: 84px; height: 84px; flex: none; color: var(--lz-acento, var(--marca)); margin-top: 6px; }
+.lz-icono svg { width: 100%; height: 100%; display: block; }
+.lz-frase { font-family: var(--letra-titulo); font-weight: 600; font-size: 82px; line-height: 1.04; letter-spacing: -.03em; }
+.lz-p { display: inline-block; will-change: transform, opacity; }
+.lz-frase .acento { color: var(--lz-acento, var(--marca)); }
+
+/* La raya doble entre el mensaje y la app, de borde a borde: la gruesa arriba y, con
+   aire, la fina pegada a la app. Con «x» y «ancho» la gruesa se vuelve un tramo. */
+.lz-raya { position: absolute; left: 0; top: 0; width: 100%; height: 0; z-index: 2; pointer-events: none; will-change: transform; }
+.lz-raya i { position: absolute; display: block; background: var(--raya-color, var(--tinta)); }
+.lz-raya .fina { left: 0; right: 0; bottom: 0; height: var(--raya-fina, 2px); opacity: var(--raya-opacidad, 1); }
+.lz-raya .gruesa { left: var(--raya-x, 0px); width: var(--raya-ancho, 100%); height: var(--raya-grosor, 6px);
+  bottom: calc(var(--raya-fina, 2px) + var(--raya-hueco, 6px)); }

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Lámina con la pantalla real</title>
+<!-- «Lo que sí»: un titular arriba y el celular con la pantalla real de la app, grande y
+     cortado por el borde de abajo, para que se lea. Sirve en 4:5 y en 9:16.
+
+     DATOS: antetitulo, titular (*…* en acento, «\n» corta), pantalla (foto de la app),
+            campo («claro» por defecto, «oscuro»…: lo define la marca del caso; con el
+            oscuro va la foto de la app en su modo oscuro), firma { linea } (el logotipo y
+            una línea), cel { ancho, top } en píxeles. Sin pastillas ni avisos: las cifras
+            de la demostración las presenta el guion.
+-->
+<link rel="stylesheet" href="base.css">
+<script src="base.js"></script>
+<style>
+  /* Un círculo suave de color de la marca detrás del celular, como en la app. */
+  #halo { position: absolute; border-radius: 50%; background: radial-gradient(circle, var(--halo, rgba(240, 149, 124, .28)), rgba(240, 149, 124, 0) 68%); }
+  body.campo-oscuro { --halo: rgba(240, 149, 124, .16); }
+  body.campo-oscuro .cel { box-shadow: 0 30px 90px rgba(0, 0, 0, .45), inset 0 0 0 2px #3a3f4c; }
+  #arriba { position: absolute; left: 70px; right: 70px; display: flex; flex-direction: column; gap: 18px; }
+  #antetitulo { font-family: var(--letra-datos); font-weight: 500; font-size: 26px; letter-spacing: .12em; text-transform: uppercase; color: var(--campo-acento); }
+  #titular { font-family: var(--letra-titulo); font-weight: 600; letter-spacing: -.028em; line-height: 1.04; color: var(--campo-texto); }
+  #firma { position: absolute; display: flex; flex-direction: column; gap: 10px; }
+  #firma .logotipo { color: var(--campo-acento); font-size: 52px; }
+  #firma .linea { font-family: var(--letra-texto); font-weight: 500; font-size: 24px; color: var(--campo-texto-2); line-height: 1.3; max-width: 180px; }
+  .cel { --bisel: 16px; --radio-cel: 70px; }
+</style>
+</head>
+<body>
+<script>
+const { D, h, lineas, listo, campo } = Base;
+const W = D.ancho || 1080, H = D.alto || 1350;
+const vertical = H / W > 1.5;
+campo(D.campo || 'claro', D.firma_campo ?? true);
+
+const halo = document.body.appendChild(h('div', { id: 'halo' }));
+const arriba = document.body.appendChild(h('div', { id: 'arriba' },
+  D.antetitulo ? h('div', { id: 'antetitulo' }, D.antetitulo) : null,
+  h('div', { id: 'titular' }, lineas(D.titular || ''))));
+arriba.style.top = (vertical ? 240 : 76) + 'px';
+arriba.querySelector('#titular').style.fontSize = (D.letra_titular || (vertical ? 76 : 66)) + 'px';
+
+const c = D.cel || {};
+const anchoCel = c.ancho || (vertical ? 700 : 560);
+const bisel = 16;
+const altoCel = (anchoCel - 2 * bisel) * (2532 / 1170) + 2 * bisel;
+const topCel = c.top || (vertical ? 640 : 400);
+const cel = document.body.appendChild(h('div', { class: 'cel' }, h('div', { class: 'vidrio' }, h('img', { src: D.pantalla }))));
+Object.assign(cel.style, { left: (W - anchoCel) / 2 + 'px', top: topCel + 'px', width: anchoCel + 'px', height: altoCel + 'px' });
+Object.assign(halo.style, { width: anchoCel * 2 + 'px', height: anchoCel * 2 + 'px', left: W / 2 - anchoCel + 'px', top: topCel - anchoCel * .4 + 'px' });
+
+if (D.firma) {
+  // La firma al lado del celular, abajo a la izquierda (en vertical, fuera del texto de la red).
+  const f = document.body.appendChild(h('div', { id: 'firma' }, h('span', { class: 'logotipo' }, 'nota'), D.firma.linea ? h('div', { class: 'linea' }, D.firma.linea) : null));
+  // En 9:16 va arriba a la derecha (abajo la tapa el texto de la red); en 4:5, abajo a la izquierda.
+  if (vertical) { Object.assign(f.style, { right: '170px', top: '236px', alignItems: 'flex-end' }); f.querySelector('.linea')?.remove(); }
+  else Object.assign(f.style, { left: '44px', bottom: '48px' });
+}
+listo();
+</script>
+</body>
+</html>

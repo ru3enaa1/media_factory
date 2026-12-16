@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Lámina con figura recortada</title>
+<!-- La figura de la serie, grande y recortada (sin borde de calcomanía), entra por una
+     esquina y la cortan los bordes. Detrás, el fondo de la serie de borde a borde (una
+     textura generada o el campo de la marca). Arriba, el nombre de la serie como texto y la
+     frase. El logotipo, pequeño, en el piso. Sirve en 4:5 y en 9:16.
+
+     DATOS:
+       fondo                  imagen de borde a borde (ya graduada); sin ella, el campo
+       campo                  «claro», «oscuro»… (lo define la marca del caso)
+       figura                 PNG con transparencia (ya graduado)
+       figura_caja            { ancho, derecha, abajo, gira } en px: cuánto mide y cuánto se
+                              sale por la derecha y por abajo (negativo = se corta)
+       serie, numero          el nombre de la serie, como texto
+       titular                la frase; «\n» corta, *…* va en acento
+       letra_titular, arriba  tamaño de la frase y dónde empieza el texto (px)
+       ancho_texto, izquierda_texto   ancho de la columna del texto y su borde izquierdo (px)
+       logotipo               { tamano, izquierda, abajo } en px
+-->
+<link rel="stylesheet" href="base.css">
+<script src="base.js"></script>
+<style>
+  body { background: var(--campo); }
+  #fondo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #texto { position: absolute; display: flex; flex-direction: column; gap: 26px; z-index: 3; }
+  #serie {
+    font-family: var(--letra-datos); font-weight: 500; font-size: 26px; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--campo-acento);
+    text-shadow: 0 1px 10px rgba(16, 18, 24, .35);
+  }
+  #titular {
+    font-family: var(--letra-titulo); font-weight: 600; letter-spacing: -.03em; line-height: 1.02;
+    color: var(--campo-texto);
+    text-shadow: 0 2px 22px rgba(16, 18, 24, .35);
+  }
+  #titular .acento { color: var(--campo-acento); }
+  #figura { position: absolute; z-index: 2; filter: drop-shadow(-18px 14px 34px rgba(12, 14, 20, .42)); }
+  #piso { position: absolute; z-index: 4; }
+  #piso .logotipo { filter: drop-shadow(0 2px 10px rgba(16, 18, 24, .35)); }
+</style>
+</head>
+<body>
+<script>
+const { D, h, lineas, listo, campo } = Base;
+const W = D.ancho || 1080, H = D.alto || 1350;
+const vertical = H / W > 1.5;
+campo(D.campo || 'oscuro', !D.fondo);
+
+if (D.fondo) document.body.append(h('img', { id: 'fondo', src: D.fondo }));
+
+const fc = Object.assign({ ancho: Math.round(W * .74), derecha: -Math.round(W * .06), abajo: -10, gira: 0 }, D.figura_caja || {});
+const fig = h('img', { id: 'figura', src: D.figura });
+Object.assign(fig.style, { width: fc.ancho + 'px', right: fc.derecha + 'px', bottom: fc.abajo + 'px', transform: `rotate(${fc.gira}deg)` });
+document.body.append(fig);
+
+const texto = h('div', { id: 'texto' },
+  D.serie ? h('div', { id: 'serie' }, D.serie, D.numero ? ` · #${D.numero}` : '') : null,
+  h('div', { id: 'titular' }, lineas(D.titular || '')));
+// En 9:16 el texto empieza por debajo de las barras de la red y no llega a los botones.
+const izq = D.izquierda_texto || (vertical ? 70 : 72);
+Object.assign(texto.style, {
+  left: izq + 'px', top: (D.arriba || (vertical ? 250 : 84)) + 'px',
+  width: (D.ancho_texto || (vertical ? W - izq - 170 : W - izq * 2)) + 'px'
+});
+texto.querySelector('#titular').style.fontSize = (D.letra_titular || (vertical ? 100 : 96)) + 'px';
+document.body.append(texto);
+
+const lg = Object.assign({ tamano: 60, izquierda: izq, abajo: vertical ? 470 : 64 }, D.logotipo || {});
+const piso = h('div', { id: 'piso' }, h('span', { class: 'logotipo' }, 'nota'));
+Object.assign(piso.style, { left: lg.izquierda + 'px', bottom: lg.abajo + 'px' });
+piso.firstChild.style.fontSize = lg.tamano + 'px';
+document.body.append(piso);
+
+listo();
+</script>
+</body>
+</html>

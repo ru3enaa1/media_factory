@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Boleto dorado · Media Factory</title>
+<link rel="stylesheet" href="casa.css">
+<style>
+  /* El boleto es de oro de verdad: lámina con brillo, grano cepillado y tinta en bajo
+     relieve. Poco texto: el letrero, el nombre del boleto y cómo se instala. Fondo
+     transparente, para que sirva en el tema claro y en el oscuro de GitHub. */
+  body { width: 1280px; height: 560px; overflow: hidden; position: relative; background: transparent; }
+  .escena { position: absolute; inset: 0; perspective: 1600px; }
+  .sombra {
+    position: absolute; left: 170px; top: 120px; width: 940px; height: 350px; border-radius: 20px;
+    background: rgba(20, 8, 2, .42); filter: blur(30px); transform: rotate(-2.5deg) translate(14px, 30px);
+  }
+  .boleto {
+    position: absolute; left: 140px; top: 78px; width: 1000px; height: 400px;
+    transform: rotateX(6deg) rotateY(-7deg) rotateZ(-2.5deg);
+  }
+  /* la lámina, con los bordes picados */
+  .oro, .grano {
+    position: absolute; inset: 0;
+    -webkit-mask:
+      conic-gradient(from 45deg at left, #0000, #000 1deg 89deg, #0000 90deg) left / 51% 26px repeat-y,
+      conic-gradient(from -135deg at right, #0000, #000 1deg 89deg, #0000 90deg) right / 51% 26px repeat-y;
+  }
+  .oro {
+    background:
+      radial-gradient(60% 80% at 30% 12%, rgba(255, 251, 225, .6), transparent 62%),
+      linear-gradient(104deg, transparent 16%, rgba(255, 248, 212, .75) 28%, transparent 38%, transparent 58%, rgba(255, 244, 200, .42) 68%, transparent 78%),
+      linear-gradient(180deg, #f7df8c 0%, #e4b647 22%, #c38d24 48%, #e3b850 70%, #a46c10 100%);
+  }
+  .grano { mix-blend-mode: soft-light; opacity: .5; }
+  .roseta { position: absolute; left: 230px; top: 0; width: 770px; height: 400px; opacity: .16; }
+
+  .tinta { position: absolute; color: #1d1305; }
+  /* en bajo relieve: luz debajo del trazo y sombra encima */
+  .relieve { text-shadow: 0 1.5px 0 rgba(255, 238, 170, .7), 0 -1px 0 rgba(70, 40, 0, .5); }
+  .marco { position: absolute; inset: 20px 38px; border: 3px solid rgba(40, 24, 2, .85); border-radius: 6px;
+    box-shadow: 0 1.5px 0 rgba(255, 238, 170, .55), inset 0 0 0 8px transparent, inset 0 0 0 10px rgba(40, 24, 2, .5); }
+  .picado { position: absolute; left: 230px; top: 34px; bottom: 34px; border-left: 4px dotted rgba(40, 24, 2, .7);
+    filter: drop-shadow(0 1.5px 0 rgba(255, 238, 170, .6)); }
+
+  .talon { position: absolute; left: 38px; top: 0; width: 192px; height: 400px; display: grid; place-items: center; }
+  .sello { width: 150px; height: 150px; }
+
+  .cuerpo { position: absolute; left: 230px; right: 38px; top: 0; bottom: 0; }
+  .logo { left: 0; right: 0; top: 46px; text-align: center; font: 62px/1 'Rochester', cursive; }
+  .logo .sombrero { position: absolute; }
+  .titulo { left: 0; right: 0; top: 112px; text-align: center; font: 700 112px/1 'Oswald', sans-serif; letter-spacing: .03em; white-space: nowrap; }
+  .linea { left: 64px; right: 64px; top: 240px; height: 0; border-top: 2.5px solid rgba(40, 24, 2, .75); box-shadow: 0 1.5px 0 rgba(255, 238, 170, .55); }
+  .campos { left: 64px; right: 64px; top: 262px; display: grid; grid-template-columns: 112px 1fr; row-gap: 16px; align-items: baseline; }
+  .campos small { font: 500 15px/1 'Oswald', sans-serif; letter-spacing: .32em; opacity: .85; }
+  .campos code { font: 22px/1 'DM Mono', monospace; letter-spacing: -.01em; white-space: nowrap; }
+</style>
+<body>
+  <div class="sombra"></div>
+  <div class="escena">
+    <div class="boleto" id="boleto">
+      <div class="oro" id="oro"></div>
+      <svg class="roseta" id="roseta" viewBox="0 0 770 400" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div class="marco"></div>
+      <div class="picado"></div>
+      <div class="talon">
+        <svg class="sello" id="sello" viewBox="0 0 132 132" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="relieve" x="-10%" y="-10%" width="120%" height="120%">
+              <feGaussianBlur in="SourceAlpha" stdDeviation="1.3" result="b"/>
+              <feSpecularLighting in="b" surfaceScale="2.6" specularConstant=".9" specularExponent="16" lighting-color="#fff4c8" result="brillo">
+                <feDistantLight azimuth="225" elevation="38"/>
+              </feSpecularLighting>
+              <feComposite in="brillo" in2="SourceAlpha" operator="in" result="brillo2"/>
+              <feDiffuseLighting in="b" surfaceScale="2.6" diffuseConstant="1.05" lighting-color="#ffffff" result="luz">
+                <feDistantLight azimuth="225" elevation="48"/>
+              </feDiffuseLighting>
+              <feComposite in="luz" in2="SourceAlpha" operator="in" result="luz2"/>
+              <feBlend in="SourceGraphic" in2="luz2" mode="multiply" result="tono"/>
+              <feComposite in="brillo2" in2="tono" operator="arithmetic" k2=".8" k3="1"/>
+            </filter>
+            <path id="aro" d="M66 66 m-49 0 a49 49 0 1 1 98 0 a49 49 0 1 1 -98 0"/>
+          </defs>
+          <g filter="url(#relieve)" fill="#d6a23a" id="relieve-sello">
+            <circle cx="66" cy="66" r="63" fill="none" stroke="#d6a23a" stroke-width="3.5"/>
+            <circle cx="66" cy="66" r="57" fill="none" stroke="#d6a23a" stroke-width="1.6"/>
+            <text font-family="Oswald" font-weight="500" font-size="11" letter-spacing="2.9"><textPath href="#aro">MEDIA FACTORY ✦ ADMIT ONE ✦ ONE SHIFT ✦</textPath></text>
+          </g>
+        </svg>
+      </div>
+      <div class="cuerpo">
+        <div class="tinta relieve logo" id="logo"><span id="logotexto">Media Factory</span></div>
+        <div class="tinta relieve titulo">GOLDEN TICKET</div>
+        <div class="tinta linea"></div>
+        <div class="tinta relieve campos">
+          <small>INSTALL</small><code id="repo"></code>
+          <small>RUN</small><code>/media-factory</code>
+        </div>
+      </div>
+      <canvas class="grano" id="grano" width="1000" height="400"></canvas>
+    </div>
+  </div>
+<script type="module">
+  import { personaje, gorroLetra } from './personaje.js';
+  // El repositorio todavía no existe: cuando esté, se cambia aquí y se vuelve a fotografiar.
+  const REPO = 'github.com/ru3enaa1/media_factory';
+  document.getElementById('repo').textContent = `git clone ${REPO}`;
+
+  // El personaje del sello, en relieve: el mismo de la portada, de un solo oro.
+  const p = personaje({ gorro: 'fedora', gafas: 'cuadradas', sombrero: '#d6a23a', banda: '#b98a2c', marco: '#d6a23a', lente: 'none', pelo: '#d6a23a' })
+    .replace('<svg viewBox="0 0 400 420"', '<svg x="30" y="26" width="72" height="76" viewBox="0 0 400 420"');
+  document.getElementById('relieve-sello').insertAdjacentHTML('beforeend', p);
+
+  // La roseta de guilloché detrás del nombre, como en los billetes.
+  const ros = document.getElementById('roseta');
+  let trazos = '';
+  for (let i = 0; i < 48; i++) trazos += `<ellipse cx="385" cy="168" rx="300" ry="104" transform="rotate(${i * 3.75} 385 168)"/>`;
+  ros.innerHTML = `<g fill="none" stroke="#3a2504" stroke-width=".9">${trazos}</g>`;
+
+  // El grano cepillado del metal: rayas finas a lo largo del boleto.
+  const g = document.getElementById('grano'), x = g.getContext('2d');
+  const im = x.createImageData(g.width, g.height);
+  let s = 9; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const fila = new Float32Array(g.height).map(() => r());
+  for (let py = 0; py < g.height; py++) for (let px = 0; px < g.width; px++) {
+    const v = 128 + (fila[py] - .5) * 70 + (r() - .5) * 40;
+    const o = (py * g.width + px) * 4; im.data[o] = im.data[o + 1] = im.data[o + 2] = v; im.data[o + 3] = 255;
+  }
+  x.putImageData(im, 0, 0);
+
+  await document.fonts.ready;
+  // Cada texto cabe en su ancho: el nombre del boleto y la línea de instalación se
+  // achican si hace falta, sin partirse.
+  const cabe = (el, ancho) => { const w = el.scrollWidth; if (w > ancho) el.style.fontSize = parseFloat(getComputedStyle(el).fontSize) * ancho / w + 'px'; };
+  const cuerpo = document.querySelector('.cuerpo').clientWidth;
+  const titulo = document.querySelector('.titulo');
+  titulo.style.display = 'inline-block'; titulo.style.right = 'auto';
+  cabe(titulo, cuerpo - 128);
+  titulo.style.left = (cuerpo - titulo.offsetWidth) / 2 + 'px';
+  const codigos = [...document.querySelectorAll('.campos code')];
+  const anchoCodigo = cuerpo - 128 - 112;
+  codigos.forEach((c) => { c.style.display = 'inline-block'; cabe(c, anchoCodigo); });
+  const menor = Math.min(...codigos.map((c) => parseFloat(c.style.fontSize || getComputedStyle(c).fontSize)));
+  codigos.forEach((c) => (c.style.fontSize = menor + 'px'));
+  // El fedora sobre la M, en tinta, con las mismas medidas que en la portada.
+  // El boleto está girado: se mide sin el giro.
+  const bol = document.getElementById('boleto'); bol.style.transform = 'none';
+  const rango = document.createRange(), nodo = document.getElementById('logotexto').firstChild;
+  rango.setStart(nodo, 0); rango.setEnd(nodo, 1);
+  const m = rango.getBoundingClientRect(), base = document.getElementById('logo').getBoundingClientRect();
+  const tam = parseFloat(getComputedStyle(document.getElementById('logo')).fontSize);
+  const b = document.createElement('div'); b.className = 'sombrero';
+  b.innerHTML = gorroLetra('fedora', '#1d1305');
+  Object.assign(b.style, {
+    width: tam * 118 / 172 + 'px',
+    left: (m.left - base.left + m.width * 0.16) + 'px',
+    top: (m.top - base.top - m.height * 0.01) + 'px',
+    transform: 'rotate(-4deg)'
+  });
+  document.getElementById('logo').appendChild(b);
+  bol.style.transform = '';
+  document.body.dataset.listo = '1';
+</script>
+</body>
+</html>

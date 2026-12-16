@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<title>Portada · Media Factory</title>
+<link rel="stylesheet" href="casa.css">
+<style>
+  body { width: 1280px; height: 420px; overflow: hidden; position: relative; background: transparent; }
+  .figura { position: absolute; left: 60px; top: 40px; width: 330px; height: 347px; }
+  .figura svg, .icono svg { width: 100%; height: 100%; display: block; }
+  .icono { position: absolute; }
+  .marca { position: absolute; left: 500px; top: 120px; }
+  .marca .texto { font: 172px/1 'Rochester', cursive; color: var(--letra); white-space: nowrap; }
+  .marca .sombrero { position: absolute; }
+</style>
+<body>
+  <div class="figura" id="figura"></div>
+  <div class="marca" id="marca"><div class="texto" id="texto">Media Factory</div><div class="sombrero" id="sombrero"></div></div>
+<script type="module">
+  import { personaje, gorroLetra, ICONOS } from './personaje.js';
+  // ?tema=claro|oscuro &gorro=fedora|boina|plana|pescador|gorra|lana &gafas=cuadradas|redondas|3d
+  const q = new URLSearchParams(location.search);
+  const tema = q.get('tema') || 'claro';
+  const gorro = q.get('gorro') || 'fedora';
+  const gafas = q.get('gafas') || 'cuadradas';
+  document.documentElement.dataset.tema = tema;
+  // cualquier otro parámetro cambia un color de la casa: ?pelo=8a4b6f
+  for (const [k, v] of q) if (!['tema', 'gorro', 'gafas'].includes(k)) document.documentElement.style.setProperty('--' + k, '#' + v);
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue('--' + n).trim();
+
+  document.getElementById('figura').innerHTML = personaje({
+    gorro, gafas, sombrero: css('sombrero'), banda: css('banda'), marco: css('marco'), lente: css('lente'), pelo: css('pelo'), contorno: css('contorno')
+  });
+
+  const icono = (svg, x, y, tam, giro = 0, opacidad = 1) => {
+    const d = document.createElement('div');
+    d.className = 'icono';
+    d.innerHTML = svg;
+    Object.assign(d.style, { left: x - tam / 2 + 'px', top: y - tam / 2 + 'px', width: tam + 'px', height: tam + 'px', transform: `rotate(${giro}deg)`, opacity: opacidad });
+    document.body.appendChild(d);
+  };
+
+  await document.fonts.ready;
+
+  // El letrero llena el espacio a la derecha del personaje y queda centrado en alto.
+  const texto = document.getElementById('texto');
+  const marcaEl = document.getElementById('marca');
+  const IZQ = 492, DER = 1250, BASE = 172;
+  const escala = Math.min(1, (DER - IZQ) / texto.getBoundingClientRect().width);
+  texto.style.fontSize = BASE * escala + 'px';
+  marcaEl.style.left = IZQ + 'px';
+  marcaEl.style.top = (236 - texto.getBoundingClientRect().height / 2) + 'px';
+
+  // El gorro de la M, de la tinta de la letra: un trazo más del letrero.
+  const rango = document.createRange();
+  const nodo = texto.firstChild;
+  rango.setStart(nodo, 0); rango.setEnd(nodo, 1);
+  const m = rango.getBoundingClientRect();
+  const marca = marcaEl.getBoundingClientRect();
+  // [dónde empieza en el ancho de la M, dónde en su alto, ancho, giro]
+  const AJUSTE = {
+    boina: [0.30, 0.04, 110, -10], gorra: [0.30, -0.01, 104, -8], lana: [0.31, -0.03, 96, -6],
+    plana: [0.28, 0.02, 104, -9], fedora: [0.16, -0.01, 118, -4], pescador: [0.29, -0.02, 100, -8]
+  }[gorro];
+  const s = document.getElementById('sombrero');
+  s.innerHTML = gorroLetra(gorro, css('letra'));
+  s.style.width = AJUSTE[2] * escala + 'px';
+  s.style.left = (m.left - marca.left + m.width * AJUSTE[0]) + 'px';
+  s.style.top = (m.top - marca.top + m.height * AJUSTE[1]) + 'px';
+  s.style.transform = `rotate(${AJUSTE[3]}deg)`;
+
+  // El gorro es la brújula: los iconos van alrededor de su centro y cada uno apunta
+  // hacia él. Se ubican por ángulo (0° = derecha, 90° = abajo) y distancia.
+  const fig = document.getElementById('figura').getBoundingClientRect();
+  const k = fig.width / 400;
+  const brujula = [fig.left + 200 * k, fig.top + 150 * k];
+  const PUNTA = { corazon: 90, globo: 134, avion: -45 };   // hacia dónde apunta cada dibujo sin girar
+  const alrededor = (svg, cual, angulo, dist, tam, centro = brujula) => {
+    const r = angulo * Math.PI / 180;
+    icono(svg, centro[0] + Math.cos(r) * dist, centro[1] + Math.sin(r) * dist, tam, angulo + 180 - PUNTA[cual]);
+  };
+  alrededor(ICONOS.corazon(css('corazon')), 'corazon', -138, 140, 50);
+  alrededor(ICONOS.globo(css('globo'), '#ffffff'), 'globo', -40, 140, 60);
+
+  // El avión de enviar va arriba, en la mitad entre el corazón y el globo, y apunta
+  // al gorro de la M: viene de lejos y se acerca al letrero.
+  const g = s.getBoundingClientRect();
+  const destino = [g.left + g.width / 2, g.top + g.height / 2];
+  const [ax, ay] = [brujula[0], brujula[1] - 112];
+  const rumbo = Math.atan2(destino[1] - ay, destino[0] - ax) * 180 / Math.PI;
+  icono(ICONOS.avion(css('avion'), css('pliegue')), ax, ay, 46, rumbo - PUNTA.avion);
+
+  document.body.dataset.listo = '1';
+</script>
+</body>
+</html>

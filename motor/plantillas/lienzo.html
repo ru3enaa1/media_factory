@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Lienzo entero</title>
+<!-- La app real a lienzo entero (.claude/skills/art/movimiento.md, sección 2): la
+     grabación de pantalla.mjs llena los 1.080 px de ancho y una cámara viaja sobre ella,
+     un movimiento por plano. Donde la app termina, el lienzo la continúa con su mismo
+     color; la figura de puntos de la piel cruza el video y se desplaza despacio. El texto
+     va en la capa de la app, alineado a su margen. Ningún panel ni recuadro.
+
+     DATOS:
+       foto_ancho            px de la grabación (si falta, el de la primera foto)
+       fondo                 el fondo de la app (si falta, se toma de la grabación)
+       margen                px de la foto entre su borde y el contenido de la app: el
+                             acercamiento nunca corta más que eso (ninguna letra cortada)
+       llave                 { tol } vuelve transparente el fondo de la app, para que la
+                             figura de «puntos» pase por detrás de su contenido
+       puntos                { src, ancho, x, y, deriva: [dx, dy] px por segundo, opacidad }
+                             la figura en el lienzo (detrás de la app)
+       figura                { src, ancho, x, y, deriva, opacidad } la figura en la franja
+                             que continúa la app hacia arriba (px de la foto)
+       raya                  { color, fina, grosor, hueco, opacidad_fina, x, ancho } la raya
+                             doble entre el mensaje y la app, en el borde de arriba de la
+                             grabación: gruesa arriba, fina abajo y el hueco entre las dos,
+                             las dos de borde a borde. Con x y ancho, la gruesa es un tramo
+                             (px del lienzo)
+       planos[]              { desde, hasta,
+                               fotos: [{ foto, en }]    la app se actualiza en su lugar
+                               camara: [{ en, x, y, z, ax, ay }]  (x, y) de la foto cae en
+                                        (ax, ay) del lienzo; z = 1, la foto al ancho
+                               toques: [{ x, y, en }]   px de la foto
+                               entra: { tipo: corte | barrido | toque, dir, dur,
+                                        rect { x, y, w, h } (lo tocado, px de la foto
+                                        anterior), color, radio } }
+       textos[]              { texto, desde, hasta, y, x, tam, color, entra: sube |
+                               palabras | barre | corte, icono: «sin-red», serie }
+       cierre                cierre.js: { desde, linea, lema, sobre, origen, y }
+       duracion              segundos
+-->
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="lienzo.css">
+<link rel="stylesheet" href="cierre.css">
+<script src="base.js"></script>
+<script src="cierre.js"></script>
+<script src="lienzo.js"></script>
+</head>
+<body>
+<script>
+const { D, listo } = Base;
+const W = D.ancho || 1080, H = D.alto || 1920;
+
+listo((async () => {
+  const lz = await Lienzo.crear(D, document.body, W, H);
+  const pintarTextos = Lienzo.textos(D.textos, document.body);
+  const pintarCierre = Lienzo.cierre(D.cierre, document.body, W, H);
+  window.pintar = (t) => { lz.pintar(t); pintarTextos(t); pintarCierre(t); };
+  window.pintar(D.tiempo || 0);
+})());
+</script>
+</body>
+</html>

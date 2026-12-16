@@ -1,0 +1,40 @@
+/* La casa de Media Factory: plana y sobria, sobre fondo transparente como las
+   portadas de GitHub. La letra es morada; el personaje lleva un color por elemento
+   (el gorro, las gafas y el pelo). Los acentos son los de las redes: el rojo del
+   corazón y el cian del globo. Ningún logotipo de red.
+   Dos temas, para el <picture> del README: claro (fondo blanco) y oscuro. */
+
+/* Letras libres, sin modificar; sus licencias están en fonts/. */
+@font-face { font-family: 'Rochester'; src: url('fonts/Rochester-Regular.ttf') format('truetype'); }
+@font-face { font-family: 'Oswald'; src: url('fonts/Oswald-Variable.ttf') format('truetype'); font-weight: 200 700; }
+@font-face { font-family: 'Fredoka'; src: url('fonts/Fredoka-Variable.ttf') format('truetype'); font-weight: 300 700; }
+@font-face { font-family: 'DM Mono'; src: url('fonts/DMMono-Regular.ttf') format('truetype'); }
+
+:root {
+  --letra: #5c1f55;      /* el morado de la letra */
+  --sombrero: #e8a72e;   /* el gorro de cine */
+  --banda: #b97c0e;
+  --marco: #e1306c;      /* las gafas */
+  --lente: #2a1027;
+  --pelo: #2a1027;       /* el pelo y la barba */
+  --contorno: none;      /* el borde del pelo: solo en el tema oscuro */
+  --corazon: #fe2c55;
+  --globo: #25c6e8;
+  --avion: #5c1f55;
+  --pliegue: #a35f9b;
+  --estela: #5c1f55;
+}
+:root[data-tema="oscuro"] {
+  --letra: #d9a8d4;
+  --marco: #ff5c8a;
+  --lente: #3a1a36;
+  --pelo: #2a1027;
+  --contorno: #d9a8d4;
+  --avion: #d9a8d4;
+  --pliegue: #8f5a8b;
+  --estela: #d9a8d4;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { -webkit-font-smoothing: antialiased; }

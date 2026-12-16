@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>El consejo al revés, en un plano</title>
+<!-- Video de un plano (guion.md, «La mezcla»): una frase fija arriba con el número del
+     episodio; una mano sostiene una tarjeta con el consejo malo; detrás, el fondo cambia de
+     negocio en negocio; la mano voltea la tarjeta y aparece el celular con la app real
+     haciendo lo correcto; una línea contradice el consejo; cierre con la frase que remata
+     y el logotipo que se arma (cierre.js).
+
+     La mano tiene que agarrar de verdad: la tarjeta es la de la imagen, con el pulgar
+     encima. El código solo la aclara (si es de cartón y se pide «blanquear») y le imprime
+     el texto. El fondo va desenfocado, como si la cámara enfocara la mano.
+
+     DATOS:
+       serie, numero              el nombre de la serie y el número del episodio
+       consejo                    el consejo malo; «\n» corta la línea; *…* va en acento
+       fondos[]                   imágenes 9:16 de negocios; cambio: segundos por fondo
+       mano                       imagen con fondo transparente: la mano con la tarjeta
+       tarjeta {x,y,w,h}          la tarjeta en esa imagen, en fracciones
+       pulgar [[x,y]…]            el contorno de lo que tapa la tarjeta (el pulgar), en fracciones
+       texto {arriba, abajo}      dónde va el texto, en fracciones del alto de la tarjeta
+       blanquear                  true: la tarjeta pasa a papel blanco (solo para salir del
+                                  paso: la tarjeta buena ya viene blanca en la imagen)
+       mano_cel, pantalla_rect    (opcional) la misma mano con un celular, y dónde está su
+                                  pantalla; sin eso, el volteo pasa directo al celular grande
+       pantallas[]                fotos de la app (pantalla completa); cambian en orden
+       contrario                  la línea que contradice; *…* va en acento
+       cierre                     cierre.js: { linea, lema, sobre, origen }; empieza en
+                                  tiempos.cierre. La acción no va aquí: va en la historia
+                                  o en la descripción
+     Sin pastillas, cajas ni avisos: el texto va directo sobre la imagen, y donde no se
+     leería, se oscurece esa zona.
+       tiempos {voltea, cierre}   en segundos; duracion: el total
+-->
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="cierre.css">
+<script src="base.js"></script>
+<script src="cierre.js"></script>
+<style>
+  #escena { position: absolute; inset: 0; overflow: hidden; background: #111; }
+  .fondo { position: absolute; inset: -30px; width: calc(100% + 60px); height: calc(100% + 60px); object-fit: cover; opacity: 0; will-change: transform, opacity; }
+  #velo { position: absolute; inset: 0; background: var(--noche); opacity: 0; }
+
+  /* Arriba se oscurece la imagen para que el nombre de la serie se lea sin caja. */
+  #sombra { position: absolute; z-index: 19; left: 0; right: 0; top: 0; height: 560px; background: linear-gradient(to bottom, rgba(16, 18, 24, .62), rgba(16, 18, 24, .28) 55%, rgba(16, 18, 24, 0)); }
+  #serie {
+    position: absolute; z-index: 20; left: 50%; top: 226px; transform: translateX(-50%);
+    white-space: nowrap; color: #FAF7F0; text-align: center;
+    font-family: var(--letra-titulo); font-weight: 600; font-size: 46px; letter-spacing: -.015em;
+    text-shadow: 0 2px 18px rgba(16, 18, 24, .45);
+  }
+  #serie .num { color: var(--marca-clara); margin-left: .25em; }
+
+  #mano { position: absolute; will-change: transform, filter; transform-origin: 50% 40%; }
+  #mano img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  /* La tarjeta aclarada: la misma imagen, recortada a la tarjeta sin el pulgar. */
+  #mano img.papel { filter: grayscale(1) contrast(.5) brightness(1.76) blur(.4px); }
+  #mano .impreso {
+    position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; color: var(--tinta); mix-blend-mode: multiply;
+    font-family: var(--letra-titulo); font-weight: 600; letter-spacing: -.025em; line-height: 1.05;
+  }
+
+  #celgrande { opacity: 0; will-change: transform, opacity; }
+
+  #contrario {
+    position: absolute; z-index: 25; left: 50%; top: 318px; width: 900px; transform: translateX(-50%);
+    color: #FAF7F0; text-align: center; opacity: 0;
+    font-family: var(--letra-titulo); font-weight: 600; font-size: 64px; line-height: 1.06; letter-spacing: -.025em;
+    text-shadow: 0 2px 22px rgba(16, 18, 24, .5);
+  }
+  #contrario .acento { color: var(--marca-clara); }
+
+</style>
+</head>
+<body>
+<div id="escena"></div>
+<script>
+const { D, h, lineas, listo } = Base;
+const W = D.ancho || 1080, H = D.alto || 1920;
+const T = Object.assign({ voltea: 7, cierre: 11.4 }, D.tiempos || {});
+const escena = document.getElementById('escena');
+
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const suave = (p) => (p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+const sale = (p) => 1 - Math.pow(1 - p, 3);
+
+// Fondo desenfocado: la cámara enfoca la mano.
+const desenfoque = D.desenfoque ?? 7;
+const fondos = (D.fondos || []).map((src) => escena.appendChild(h('img', { class: 'fondo', src, style: `filter: blur(${desenfoque}px) brightness(.86) saturate(.95)` })));
+const velo = escena.appendChild(h('div', { id: 'velo' }));
+escena.appendChild(h('div', { id: 'sombra' }));
+escena.appendChild(h('div', { id: 'serie' }, D.serie || '', D.numero ? h('span', { class: 'num' }, `· #${D.numero}`) : null));
+
+const mano = escena.appendChild(h('div', { id: 'mano' }, h('img', { src: D.mano, class: 'base' })));
+const manoCel = D.mano_cel ? escena.appendChild(h('div', { id: 'mano', class: 'cel-mano', style: 'opacity:0' }, h('img', { src: D.mano_cel }))) : null;
+
+// El celular grande (lo que se ve al final del volteo).
+const vidrio = h('div', { class: 'vidrio' }, (D.pantallas || []).map((src) => h('img', { src })));
+const celAlto = D.cel_alto_final || 1440, bisel = 16;
+const celAncho = (celAlto - 2 * bisel) * (1170 / 2532) + 2 * bisel;
+const celTop = (D.cel_centro_final || 1250) - celAlto / 2;
+const celgrande = escena.appendChild(h('div', { class: 'cel', id: 'celgrande', style: `--bisel:${bisel}px;--radio-cel:70px;left:${(W - celAncho) / 2}px;top:${celTop}px;width:${celAncho}px;height:${celAlto}px` }, vidrio));
+
+const contrario = escena.appendChild(h('div', { id: 'contrario' }, lineas(D.contrario || '')));
+
+const pintarCierre = Cierre.crear({ desde: T.cierre, ...(D.cierre || {}) }, document.body, W, H);
+
+function armarMano() {
+  const img = mano.querySelector('img');
+  const nw = img.naturalWidth, nh = img.naturalHeight;
+  const ancho = D.mano_ancho || 972, alto = ancho * nh / nw, k = ancho / nw;
+  const tj = D.tarjeta || { x: .024, y: .197, w: .951, h: .395 };
+  const left = W / 2 - ancho / 2;
+  const top = (D.tarjeta_centro_y || 880) - (tj.y + tj.h / 2) * alto;
+  Object.assign(mano.style, { left: left + 'px', top: top + 'px', width: ancho + 'px', height: alto + 'px' });
+  if (manoCel) Object.assign(manoCel.style, { left: left + 'px', top: top + 'px', width: ancho + 'px', height: alto + 'px' });
+
+  const r = { x: tj.x * ancho, y: tj.y * alto, w: tj.w * ancho, h: tj.h * alto };
+  // La tarjeta sin el pulgar: un trazo con hueco (evenodd).
+  const pulgar = (D.pulgar || []).map(([x, y]) => [x * ancho, y * alto]);
+  const recorte = `M${r.x} ${r.y}H${r.x + r.w}V${r.y + r.h}H${r.x}Z` + (pulgar.length ? 'M' + pulgar.map((p) => p.join(' ')).join('L') + 'Z' : '');
+  if (D.blanquear) {
+    mano.appendChild(h('img', { src: D.mano, class: 'papel', style: `clip-path: path(evenodd, '${recorte}')` }));
+  }
+  // El texto impreso en la tarjeta, por encima del pulgar.
+  const tx = D.texto || { arriba: .07, abajo: .8 };
+  const impreso = h('div', { class: 'impreso' }, h('div', {}, lineas(D.consejo || '')));
+  Object.assign(impreso.style, {
+    left: r.x + r.w * .07 + 'px', width: r.w * .86 + 'px',
+    top: r.y + r.h * tx.arriba + 'px', height: r.h * (tx.abajo - tx.arriba) + 'px',
+    fontSize: (D.letra_tarjeta || 84) + 'px'
+  });
+  mano.appendChild(impreso);
+}
+
+window.pintar = function (t) {
+  const tv = t - T.voltea;
+
+  const n = fondos.length, cambio = D.cambio || 1.4;
+  fondos.forEach((f, i) => {
+    const ini = i * cambio;
+    const visible = i === n - 1 ? t >= ini : t >= ini && t < ini + cambio + .12;
+    f.style.opacity = visible ? (i === 0 ? 1 : prog(t, ini, ini + .12)) : 0;
+    f.style.transform = `scale(${1.06 - .06 * prog(t, ini, ini + cambio + 1)})`;
+  });
+
+  // La mano respira un poco: se ve sostenida, no pegada.
+  const vaiven = `translateY(${Math.sin(t * 2.1) * 6}px) rotate(${Math.sin(t * 1.6) * .6}deg)`;
+
+  // Volteo: la mano gira la tarjeta (se aplasta con desenfoque de movimiento) y la cámara
+  // llega al celular.
+  const gira = prog(tv, 0, .24);
+  mano.style.transform = `${vaiven} scaleX(${Math.max(.001, 1 - suave(gira))})`;
+  mano.style.filter = gira > 0 && gira < 1 ? `blur(${Math.sin(gira * Math.PI) * 10}px)` : 'none';
+  mano.style.opacity = tv < .24 ? 1 : 0;
+
+  const llega = sale(prog(tv, .2, .75));
+  celgrande.style.opacity = llega;
+  celgrande.style.transform = `translateY(${(1 - llega) * 260}px) scale(${.82 + .18 * llega})`;
+  velo.style.opacity = .55 * llega;
+
+  const p0 = D.cambio_pantalla ?? 2.6;
+  [...vidrio.querySelectorAll('img')].forEach((p, i) => { p.style.opacity = i === 0 ? 1 : prog(tv, p0 + (i - 1) * 1.2, p0 + (i - 1) * 1.2 + .12); });
+
+  const ct = sale(prog(tv, .9, 1.3));
+  contrario.style.opacity = ct;
+  contrario.style.transform = `translateX(-50%) translateY(${(1 - ct) * 30}px)`;
+
+  pintarCierre(t);
+};
+
+listo(mano.querySelector('img').decode().then(armarMano).then(() => window.pintar(0)));
+</script>
+</body>
+</html>

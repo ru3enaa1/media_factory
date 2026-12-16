@@ -1,0 +1,71 @@
+/* Lo común de las plantillas. Los colores y letras vienen de la marca del caso. */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  width: var(--ancho, 1080px);
+  height: var(--alto, 1920px);
+  overflow: hidden;
+  background: var(--fondo, #fff);
+  color: var(--tinta, #222);
+  font-family: var(--letra-texto, sans-serif);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+.acento { color: var(--marca); }
+
+/* Zona segura de un video vertical de 1080 × 1920 (TikTok y Reels): lejos de las barras
+   de arriba, del texto de abajo y de los botones de la derecha. Regla de trabajo:
+   arriba 220, abajo 450, izquierda 60, derecha 150. */
+:root { --seg-arriba: 220px; --seg-abajo: 450px; --seg-izq: 60px; --seg-der: 150px; }
+
+/* El campo: el fondo de borde a borde de una serie. La marca del caso define cada campo
+   (.campo-claro, .campo-oscuro…) con estas variables, y su firma en .con-firma (una trama,
+   una textura). Sin la marca, el campo es el fondo liso. */
+:root {
+  --campo: var(--fondo, #fff);
+  --campo-texto: var(--tinta, #222);
+  --campo-texto-2: var(--tinta-2, #555);
+  --campo-acento: var(--marca, #c00);
+}
+.con-campo { background-color: var(--campo); color: var(--campo-texto); }
+.con-campo .acento { color: var(--campo-acento); }
+
+/* Dentro de la imagen no van avisos ni pastillas: lo hecho con IA se declara con el ajuste
+   de cada red al publicar, y las cifras de una demostración las presenta el guion. */
+
+/* Un celular dibujado en código, con la pantalla real adentro. */
+.cel {
+  position: absolute;
+  padding: var(--bisel, 14px);
+  border-radius: var(--radio-cel, 64px);
+  background: #15171d;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .35), inset 0 0 0 2px #2b2f3a;
+}
+.cel .vidrio {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: calc(var(--radio-cel, 64px) - var(--bisel, 14px));
+  overflow: hidden;
+  background: var(--fondo);
+}
+.cel .vidrio img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* El círculo de cada toque: se ve dónde se tocó, sin dedo. */
+.toque {
+  position: absolute;
+  width: 120px; height: 120px;
+  margin: -60px 0 0 -60px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .45);
+  box-shadow: 0 0 0 6px rgba(45, 49, 66, .35);
+  opacity: 0;
+  transform: scale(.4);
+  pointer-events: none;
+}

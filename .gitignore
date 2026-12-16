@@ -1,0 +1,15 @@
+# Real conversations and produced pieces: never versioned
+caso/conversaciones/*
+!caso/conversaciones/.gitkeep
+caso/salida/*
+!caso/salida/.gitkeep
+persona/salida/*
+!persona/salida/.gitkeep
+
+# Never a secret in the repository
+.env
+.env.*
+*.token
+
+node_modules/
+.claude/settings.local.json

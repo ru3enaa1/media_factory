@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>La app por dentro</title>
+<!-- La app por dentro (.claude/skills/art/movimiento.md, sección 2, «La app por dentro»):
+     el video vive dentro del producto. El campo es el ambiente de la propia app (su color
+     y un brillo que respira y se mueve despacio, con su figura y un grano fino), y la
+     historia la cuentan las piezas reales de la app, una a la vez: cada «momento» es un
+     recorte de la grabación real (pantalla.mjs), con su fondo vuelto transparente para que
+     sus botones, cifras y tarjetas floten sobre el campo. Entran de abajo, se apilan como
+     una conversación y suben cuando no caben. Ningún celular dibujado, ningún subtítulo:
+     el texto grande es el gancho y lo demás lo dice la app.
+
+     DATOS:
+       campo      { color, brillos: [{ color, x, y, r, deriva: [dx, dy], pulso, opacidad }],
+                    grano (0 a 1, por defecto .05) }
+       puntos     { src, ancho, x, y, deriva: [dx, dy], opacidad } la figura de la piel
+       zona       { x, ancho, arriba, abajo, hueco, alinea: centro | arriba } donde viven
+                  los momentos (px del lienzo); por defecto, dentro de la zona segura
+       momentos[] { foto, recorte { x, y, w, h } (px de la foto), en, hasta, ancho,
+                    lado: centro | izq | der, llave (true por defecto: el color de su
+                    esquina se vuelve transparente), tol,
+                    cambia: [{ foto, en }]   la misma zona en otra foto: la app se
+                                             actualiza en su lugar
+                    toques: [{ x, y, en }]   px de la foto }
+       textos[]   lo de lienzo.html (lienzo.js)
+       cierre     cierre.js
+       duracion   segundos
+-->
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="lienzo.css">
+<link rel="stylesheet" href="cierre.css">
+<style>
+  body { overflow: hidden; }
+  .dn-campo { position: absolute; inset: 0; overflow: hidden; }
+  .dn-brillo { position: absolute; border-radius: 50%; will-change: transform; }
+  .dn-grano { position: absolute; inset: -50px; pointer-events: none; }
+  .dn-puntos { position: absolute; left: 0; top: 0; height: auto; will-change: transform; }
+  .dn-m { position: absolute; will-change: transform, opacity; filter: drop-shadow(0 20px 32px rgba(45, 49, 66, .12)); }
+  .dn-m canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+</style>
+<script src="base.js"></script>
+<script src="cierre.js"></script>
+<script src="lienzo.js"></script>
+</head>
+<body>
+<script>
+const { D, h, listo } = Base;
+const W = D.ancho || 1080, H = D.alto || 1920;
+const { cargar, colorEn, prog, clamp, llega } = Lienzo;
+
+/** El recorte de una foto, con el color de su esquina vuelto transparente. */
+function recortar(img, r, llave, tol = 7) {
+  const c = document.createElement('canvas');
+  c.width = r.w; c.height = r.h;
+  const k = c.getContext('2d');
+  k.drawImage(img, r.x, r.y, r.w, r.h, 0, 0, r.w, r.h);
+  if (!llave) return c;
+  const [r0, g0, b0] = colorEn(img, r.x + 3, r.y + 3);
+  const d = k.getImageData(0, 0, r.w, r.h), p = d.data, t1 = tol * 3;
+  for (let i = 0; i < p.length; i += 4) {
+    const dist = Math.hypot(p[i] - r0, p[i + 1] - g0, p[i + 2] - b0);
+    if (dist < tol) p[i + 3] = 0;
+    else if (dist < t1) p[i + 3] = Math.round(255 * (dist - tol) / (t1 - tol));
+  }
+  k.putImageData(d, 0, 0);
+  return c;
+}
+
+const GRANO = "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .18  0 0 0 0 .19  0 0 0 0 .26  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>\")";
+
+listo((async () => {
+  const C = D.campo || {};
+  document.body.style.background = C.color || 'var(--fondo, #FAF7F0)';
+
+  // El campo: el color de la app, sus brillos, su figura y el grano.
+  const campo = document.body.appendChild(h('div', { class: 'dn-campo' }));
+  const brillos = (C.brillos || []).map((b) => {
+    const el = campo.appendChild(h('div', { class: 'dn-brillo', style:
+      `left:${b.x - b.r}px;top:${b.y - b.r}px;width:${2 * b.r}px;height:${2 * b.r}px;opacity:${b.opacidad ?? 1};` +
+      `background:radial-gradient(circle, ${b.color} 0%, ${b.color} 22%, transparent 70%)` }));
+    return { ...b, el };
+  });
+  const P = D.puntos;
+  const puntos = P ? campo.appendChild(h('img', { class: 'dn-puntos', src: P.src, style: `width:${P.ancho}px;opacity:${P.opacidad ?? .2}` })) : null;
+  campo.appendChild(h('div', { class: 'dn-grano', style: `background-image:${GRANO};opacity:${C.grano ?? .05}` }));
+
+  // Los momentos: recortes reales de la app.
+  const Z = { x: 60, ancho: 870, arriba: 640, abajo: 1470, hueco: 34, alinea: 'centro', ...(D.zona || {}) };
+  const fotos = {};
+  const foto = (src) => (fotos[src] ||= cargar(src));
+  const capa = document.body.appendChild(h('div', { class: 'dn-capa' }));
+  const momentos = [];
+  for (const m of D.momentos || []) {
+    const r = m.recorte;
+    const ancho = m.ancho || Z.ancho;
+    const s = ancho / r.w, alto = r.h * s;
+    const x = m.lado === 'izq' ? Z.x : m.lado === 'der' ? Z.x + Z.ancho - ancho : Z.x + (Z.ancho - ancho) / 2;
+    const el = capa.appendChild(h('div', { class: 'dn-m', style: `left:${x}px;width:${ancho}px;height:${alto}px` }));
+    const vistas = [];
+    for (const v of [{ foto: m.foto, en: -1 }, ...(m.cambia || [])]) {
+      const cv = recortar(await foto(v.foto), r, m.llave !== false, m.tol);
+      el.appendChild(cv);
+      vistas.push({ en: v.en, el: cv });
+    }
+    const toques = (m.toques || []).map((tq) => {
+      const t = el.appendChild(h('div', { class: 'lz-toque', style: `left:${(tq.x - r.x) * s}px;top:${(tq.y - r.y) * s}px` }));
+      return { ...tq, el: t };
+    });
+    momentos.push({ ...m, el, alto, vistas, toques, hasta: m.hasta ?? Infinity });
+  }
+
+  const pintarTextos = Lienzo.textos(D.textos, document.body);
+  const pintarCierre = Cierre.crear(D.cierre, document.body, W, H);
+  const alturaZona = Z.abajo - Z.arriba;
+
+  window.pintar = (t) => {
+    for (const b of brillos) {
+      const [dx, dy] = b.deriva || [0, 0];
+      const k = 1 + (b.pulso ?? .05) * Math.sin(t * 0.9 + b.x * 0.01);
+      b.el.style.transform = `translate(${dx * t}px, ${dy * t}px) scale(${k})`;
+    }
+    if (puntos) { const [dx, dy] = P.deriva || [0, 0]; puntos.style.transform = `translate(${P.x + dx * t}px, ${P.y + dy * t}px)`; }
+
+    // Cuánto ocupa cada momento ahora: entra creciendo y se va encogiendo.
+    const q = momentos.map((m) => {
+      const entra = m.en <= 0 ? 1 : llega(prog(t, m.en, m.en + 0.5));
+      const sale = llega(prog(t, m.hasta, m.hasta + 0.4));
+      return { entra, sale, peso: entra * (1 - sale) };
+    });
+    const total = momentos.reduce((a, m, i) => a + (m.alto + Z.hueco) * q[i].peso, 0) - Z.hueco;
+    const sobra = alturaZona - total;
+    const y0 = Z.arriba + (sobra > 0 ? (Z.alinea === 'centro' ? sobra / 2 : 0) : sobra);
+    let y = y0;
+    momentos.forEach((m, i) => {
+      const { entra, sale, peso } = q[i];
+      const fuera = clamp((Z.arriba - 20 - y) / (m.alto * 0.5));     // lo que sube y no cabe
+      m.el.style.top = y + 'px';
+      m.el.style.opacity = Math.min(entra, 1 - sale) * (1 - fuera);
+      m.el.style.transform = `translateY(${(1 - entra) * 70 - sale * 24}px) scale(${0.97 + 0.03 * entra})`;
+      m.el.style.display = peso <= 0.001 && t > m.en ? 'none' : 'block';
+      // La app se actualiza en su lugar.
+      // (lo de antes se apaga mientras lo nuevo entra: sus fondos son transparentes)
+      const o = m.vistas.map((v, k) => (k === 0 ? 1 : prog(t, v.en, v.en + 0.18)));
+      m.vistas.forEach((v, k) => { v.el.style.opacity = o[k] * (1 - (o[k + 1] ?? 0)); });
+      for (const tq of m.toques) {
+        const p = prog(t, tq.en - 0.12, tq.en + 0.42);
+        tq.el.style.opacity = p <= 0 || p >= 1 ? 0 : Math.sin(Math.PI * p) * 0.95;
+        tq.el.style.transform = `scale(${0.55 + 0.6 * llega(p)})`;
+      }
+      y += (m.alto + Z.hueco) * peso;
+    });
+    pintarTextos(t);
+    pintarCierre(t);
+  };
+  window.pintar(D.tiempo || 0);
+})());
+</script>
+</body>
+</html>

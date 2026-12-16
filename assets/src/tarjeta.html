@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Card · Media Factory</title>
+<link rel="stylesheet" href="casa.css">
+<style>
+  /* Una tarjeta por estación de la fábrica, con el personaje que se
+     asoma por el borde de arriba y la tarjeta trae un mensaje corto en su voz. El borde
+     es una tira de película, con las perforaciones caladas (se ve el fondo a través). */
+  :root { --tarjeta: #fff8ef; --texto: #2a1027; --fuerte: #5c1f55; --pelicula: #2a1027; --chip: #5c1f55; --chip-letra: #fff8ef; }
+  :root[data-tema="oscuro"] { --tarjeta: #22172a; --texto: #f1e4ec; --fuerte: #e9b8e3; --pelicula: #4a2d47; --chip: #d9a8d4; --chip-letra: #22172a; }
+  body { width: 1200px; height: 390px; overflow: hidden; position: relative; background: transparent; }
+  .figura { position: absolute; width: 240px; height: 252px; }
+  .figura svg, .icono svg { width: 100%; height: 100%; display: block; }
+  .icono { position: absolute; }
+  .tarjeta { position: absolute; left: 20px; right: 20px; top: 172px; height: 200px; }
+  .tarjeta svg.fondo { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .mensaje { position: absolute; left: 56px; right: 56px; top: 44px; bottom: 40px; display: flex; align-items: center;
+    font: 400 30px/1.38 'Fredoka', sans-serif; color: var(--texto); letter-spacing: .002em; }
+  .mensaje p { margin: 0; }
+  .mensaje b { font-weight: 600; color: var(--fuerte); }
+  .chips { position: absolute; top: 92px; display: flex; gap: 10px; }
+  .chips code { font: 19px/1 'DM Mono', monospace; background: var(--chip); color: var(--chip-letra); padding: 10px 16px 9px; border-radius: 999px; }
+</style>
+<body>
+  <div class="figura" id="figura"></div>
+  <div class="tarjeta" id="tarjeta">
+    <svg class="fondo" id="fondo" xmlns="http://www.w3.org/2000/svg"></svg>
+    <div class="mensaje" id="mensaje"></div>
+  </div>
+  <div class="chips" id="chips"></div>
+<script type="module">
+  import { personaje, ICONOS } from './personaje.js';
+  // ?n=1..6&tema=claro|oscuro
+  const ESTACIONES = [
+    { lado: 'izq', icono: 'globo',
+      texto: 'I study the creators in your niche and keep <b>only what beat their own usual</b>. Paid posts don’t count.',
+      chips: ['/study', '/spy'] },
+    { lado: 'der', icono: 'corazon',
+      texto: 'Your look comes from <b>your own product</b>: its logo, its app, its package. One style per series, same house everywhere.',
+      chips: ['/art'] },
+    { lado: 'izq', icono: 'avion',
+      texto: 'One session, <b>one shift</b>. I measure what you posted, learn from it and build the next batch from what worked.',
+      chips: ['/shift'] },
+    { lado: 'der', icono: 'globo',
+      texto: 'Pieces come out of <b>HTML templates</b> shot in headless Chrome, PNG and MP4, frame by frame. Your app is always the real one.',
+      chips: ['motor/'] },
+    { lado: 'izq', icono: 'corazon',
+      texto: '<b>You post and you talk.</b> I write the captions, coach your chats and prep a paid test without spending a cent.',
+      chips: ['/caption', '/feedback', '/ads'] },
+    { lado: 'der', icono: 'avion',
+      texto: 'Plug in <b>POURSA</b>, the first-clients system, and your numbers cross both ways. Optional, and stronger with it.',
+      chips: ['/bridge'] }
+  ];
+  const q = new URLSearchParams(location.search);
+  const e = ESTACIONES[(Number(q.get('n')) || 1) - 1];
+  document.documentElement.dataset.tema = q.get('tema') || 'claro';
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue('--' + n).trim();
+
+  // La tarjeta: la tira de película arriba y abajo, con las perforaciones caladas.
+  const t = document.getElementById('tarjeta');
+  const W = t.clientWidth, H = t.clientHeight, BANDA = 26, R = 18;
+  let huecos = '';
+  for (let x = 30; x < W - 30; x += 36) {
+    huecos += `<rect x="${x}" y="7" width="20" height="12" rx="3"/><rect x="${x}" y="${H - 19}" width="20" height="12" rx="3"/>`;
+  }
+  document.getElementById('fondo').innerHTML = `
+    <defs><mask id="calado" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}">
+      <rect width="${W}" height="${H}" fill="#fff"/><g fill="#000">${huecos}</g>
+    </mask></defs>
+    <g mask="url(#calado)">
+      <rect width="${W}" height="${H}" rx="${R}" fill="${css('pelicula')}"/>
+      <rect x="0" y="${BANDA}" width="${W}" height="${H - 2 * BANDA}" fill="${css('tarjeta')}"/>
+    </g>`;
+  document.getElementById('mensaje').innerHTML = `<p>${e.texto}</p>`;
+
+  // El personaje se asoma: el borde de la tarjeta lo corta justo debajo de las gafas.
+  const fig = document.getElementById('figura');
+  fig.innerHTML = personaje({
+    sombrero: css('sombrero'), banda: css('banda'), marco: css('marco'), lente: css('lente'), pelo: css('pelo'), contorno: css('contorno')
+  });
+  // Se recorta al borde de la tarjeta: por las perforaciones no se ve lo que queda detrás.
+  const ARRIBA = t.offsetTop, ANCHO = 240, k = ANCHO / 400, top = ARRIBA - 270 * k;
+  const x0 = e.lado === 'izq' ? 60 : 1200 - 60 - ANCHO;
+  Object.assign(fig.style, { left: x0 + 'px', top: top + 'px', clipPath: `inset(-40px -40px ${fig.offsetHeight - (ARRIBA + 3 - top)}px -40px)` });
+
+  // Un gesto de las redes junto al gorro, apuntándole, del lado de afuera.
+  const centro = [x0 + 200 * k, top + 150 * k];
+  const PUNTA = { corazon: 90, globo: 134, avion: -45 };
+  const ang = e.lado === 'izq' ? -150 : -30;
+  const svg = e.icono === 'corazon' ? ICONOS.corazon(css('corazon'))
+    : e.icono === 'globo' ? ICONOS.globo(css('globo'), '#ffffff') : ICONOS.avion(css('avion'), css('pliegue'));
+  const tam = e.icono === 'globo' ? 46 : 40;
+  const d = document.createElement('div');
+  d.className = 'icono'; d.innerHTML = svg;
+  const r = ang * Math.PI / 180;
+  // El globo no se gira (los puntos quedarían de pie): se refleja para que la cola
+  // mire al gorro y se inclina apenas.
+  const giro = e.icono !== 'globo' ? `rotate(${ang + 180 - PUNTA[e.icono]}deg)`
+    : e.lado === 'izq' ? 'scaleX(-1) rotate(16deg)' : 'rotate(16deg)';
+  Object.assign(d.style, {
+    left: centro[0] + Math.cos(r) * 108 - tam / 2 + 'px', top: centro[1] + Math.sin(r) * 108 - tam / 2 + 'px',
+    width: tam + 'px', height: tam + 'px', transform: giro
+  });
+  document.body.appendChild(d);
+
+  // Los comandos van sentados en el borde de arriba, del otro lado del personaje.
+  const chips = document.getElementById('chips');
+  chips.innerHTML = e.chips.map((c) => `<code>${c}</code>`).join('');
+  await document.fonts.ready;
+  const cw = chips.offsetWidth;
+  chips.style.left = (e.lado === 'izq' ? 1200 - 60 - cw : 60) + 'px';
+  chips.style.top = ARRIBA - chips.offsetHeight / 2 + 'px';
+  document.body.dataset.listo = '1';
+</script>
+</body>
+</html>

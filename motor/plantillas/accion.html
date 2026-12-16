@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Personaje en acción</title>
+<!-- El personaje en acción (.claude/skills/art/movimiento.md, sección 5): clips
+     generados y ya graduados (motor/gradar.mjs los deja como cuadros), y después el
+     producto real a lienzo entero (lienzo.js). El paso de uno a otro es el giro: la
+     pantalla del objeto se enciende con la grabación real y se vuelve el mundo. El
+     producto nunca se genera: lo que se ve en la pantalla es la grabación.
+
+     DATOS:
+       clips[]      { cuadros   ruta del primer cuadro (…/0001.jpg); los demás se cuentan
+                                desde ese número
+                      total     cuántos cuadros hay
+                      fps       los del clip graduado (30)
+                      desde, hasta     segundos del video
+                      inicio    segundo del clip en «desde»
+                      velocidad 1 = tiempo real
+                      fin       segundo del clip donde se detiene (lo que viene después
+                                no sirve: una cara rota, un giro de más)
+                      encuadre  { escala, x, y }  px del lienzo; si el cuadro no llega a un
+                                borde, sus últimas filas se estiran hasta él
+                      sombra    { desde, hasta, color, opacidad }  la luz cae hacia abajo
+                                desde «desde» (px del lienzo) hasta «hasta»: deja leer
+                                el texto sobre una parte clara del clip, sin recuadro
+                      entra     { tipo: corte | barrido, dir: izquierda | derecha, dur }
+                      marco     { x, y, w, h, radio, fondo, abre: [de, a], mueve: { x, y } }
+                                el clip empieza en una ventana sobre un campo liso y se
+                                abre a sangre entre «abre[0]» y «abre[1]» (segundos del
+                                video). «mueve» corre la escena dentro de la ventana, para
+                                que lo que importa quede en su centro; al abrirse vuelve a 0
+                      pantalla  { en, x, y, w, h, radio, enciende, dur, tapa }  solo el
+                                último clip: el rectángulo de la pantalla del objeto (px del
+                                cuadro donde se detiene). En «en» se enciende con la app;
+                                después crece hasta ser el lienzo.
+                                tapa { color, umbral, llaves: [[segundo del clip, x, y, w, h]…],
+                                radio }: si el clip pinta algo en la pantalla (un reflejo,
+                                una cara), una tapa oscura la sigue cuadro a cuadro. Solo
+                                tapa lo oscuro: los dedos y el filo que brilla (más claros
+                                que «umbral») se quedan }
+       despues[]    clips que vienen después de la app (el remate), encima de ella:
+                    lo mismo que clips[], con entra { tipo: corte | funde, dur }
+       app          lo de lienzo.html (fondo, llave, puntos, figura, planos). Su primer
+                    plano empieza en «pantalla.en» y su primera llave de cámara es lo que
+                    se ve dentro de la pantalla
+       textos[]     lo de lienzo.html (color por texto: sobre el clip y sobre la app no
+                    se lee igual)
+       cierre       cierre.js: { desde, linea, lema, sobre, origen, y }
+       duracion     segundos
+-->
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="lienzo.css">
+<link rel="stylesheet" href="cierre.css">
+<script src="base.js"></script>
+<script src="cierre.js"></script>
+<script src="lienzo.js"></script>
+<style>
+  #clip { position: absolute; left: 0; top: 0; z-index: 1; }
+  #tras { position: absolute; left: 0; top: 0; z-index: 6; display: none; }
+  #app {
+    position: absolute; left: 0; top: 0; width: var(--ancho); height: var(--alto);
+    overflow: hidden; z-index: 5; transform-origin: 0 0; display: none; will-change: transform, clip-path;
+  }
+</style>
+</head>
+<body>
+<script>
+const { D, listo, h } = Base;
+const W = D.ancho || 1080, H = D.alto || 1920;
+const { prog, llega, sale, viaja, cargar } = Lienzo;
+
+const lienzoClip = document.body.appendChild(h('canvas', { id: 'clip', width: W, height: H }));
+const ctx = lienzoClip.getContext('2d');
+const capaApp = document.body.appendChild(h('div', { id: 'app' }));
+const lienzoTras = document.body.appendChild(h('canvas', { id: 'tras', width: W, height: H }));
+const ctxTras = lienzoTras.getContext('2d');
+
+// Los cuadros se cargan cuando se necesitan; se guardan pocos (cada uno pesa).
+const cache = new Map();
+function cuadro(src) {
+  if (!cache.has(src)) {
+    cache.set(src, cargar(src));
+    if (cache.size > 8) cache.delete(cache.keys().next().value);
+  }
+  return cache.get(src);
+}
+const rutaCuadro = (primero, n) => primero.replace(/(\d+)(\.\w+)$/, (m, d, ext) => String(n).padStart(d.length, '0') + ext);
+
+const clips = (D.clips || []).map((c) => ({ fps: 30, inicio: 0, velocidad: 1, ...c }));
+const despues = (D.despues || []).map((c) => ({ fps: 30, inicio: 0, velocidad: 1, ...c }));
+const ultimo = clips.at(-1);
+const P = ultimo?.pantalla;
+const tEnciende = P ? P.en : Infinity;
+const tCrece = P ? P.en + (P.enciende ?? 0.15) : Infinity;
+const tMundo = P ? tCrece + (P.dur ?? 0.65) : Infinity;
+
+/** El segundo del clip en t, y el cuadro que le toca. */
+function numeroCuadro(c, t) {
+  let s = c.inicio + (t - c.desde) * c.velocidad;
+  if (c.fin !== undefined) s = Math.min(s, c.fin);
+  return Math.min(c.total, Math.max(1, Math.floor(s * c.fps + 1e-6) + 1));
+}
+
+/** Dónde cae el cuadro en el lienzo: escala y esquina. */
+function base(c, img) {
+  const e = c.encuadre || {};
+  const sc = (e.escala || 1) * W / img.naturalWidth;
+  return { sc, x: (W - img.naturalWidth * sc) / 2 + (e.x || 0), y: e.y || 0 };
+}
+
+/** Pinta un cuadro con su transformación; las filas del borde se estiran hacia afuera,
+ *  así el clip llena el lienzo aunque se haya subido o bajado. */
+function dibujar(img, k, x, y, dx = 0, desenfoque = 0, g = ctx) {
+  const w = img.naturalWidth, hh = img.naturalHeight, f = 40, E = 4000;
+  g.setTransform(k, 0, 0, k, x + dx, y);
+  g.filter = desenfoque > 0.3 ? `blur(${desenfoque.toFixed(1)}px)` : 'none';
+  g.drawImage(img, 0, 0);
+  g.drawImage(img, 0, 0, w, f, 0, -E, w, E);
+  g.drawImage(img, 0, hh - f, w, f, 0, hh, w, E);
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.filter = 'none';
+}
+
+/** El segundo del clip en t (el que decide el cuadro), sin pasar de «fin». */
+function segundoClip(c, t) {
+  const s = c.inicio + (t - c.desde) * c.velocidad;
+  return c.fin !== undefined ? Math.min(s, c.fin) : s;
+}
+
+/** La tapa de la pantalla: sigue sus llaves (segundo del clip) y oscurece solo lo que ya
+ *  es oscuro, con el borde suave. Lo claro (dedos, el filo que brilla) se queda. */
+function tapar(c, b, t) {
+  const T = c.pantalla?.tapa;
+  if (!T?.llaves?.length) return;
+  const s = segundoClip(c, t), L = T.llaves;
+  let r = L[0];
+  if (s >= L.at(-1)[0]) r = L.at(-1);
+  else for (let i = 1; i < L.length; i++) if (s < L[i][0]) {
+    const a = L[i - 1], z = L[i], p = (s - a[0]) / (z[0] - a[0]);
+    r = a.map((v, j) => v + (z[j] - v) * p);
+    break;
+  }
+  const X = Math.floor(b.x + r[1] * b.sc), Y = Math.floor(b.y + r[2] * b.sc);
+  const RW = Math.ceil(r[3] * b.sc), RH = Math.ceil(r[4] * b.sc);
+  if (RW < 2 || RH < 2) return;
+  const [cr, cg, cb] = Lienzo.rgb(T.color || '#0F1117');
+  const um = T.umbral ?? 70, rad = (T.radio ?? 10) * b.sc, suave = 2.5;
+  const d = ctx.getImageData(X, Y, RW, RH), px = d.data;
+  for (let y = 0; y < RH; y++) for (let x = 0; x < RW; x++) {
+    // Distancia al borde del rectángulo redondeado (positiva adentro).
+    const qx = Math.max(rad - x, x - (RW - 1 - rad), 0), qy = Math.max(rad - y, y - (RH - 1 - rad), 0);
+    const dentro = (qx || qy) ? rad - Math.hypot(qx, qy) : Math.min(x, y, RW - 1 - x, RH - 1 - y) + rad;
+    const aBorde = clampT(dentro / suave);
+    if (aBorde <= 0) continue;
+    const k = (y * RW + x) * 4;
+    const lum = 0.299 * px[k] + 0.587 * px[k + 1] + 0.114 * px[k + 2];
+    const a = aBorde * clampT((um + 12 - lum) / 24);
+    px[k] += (cr - px[k]) * a; px[k + 1] += (cg - px[k + 1]) * a; px[k + 2] += (cb - px[k + 2]) * a;
+  }
+  ctx.putImageData(d, X, Y);
+}
+const clampT = (v) => Math.min(1, Math.max(0, v));
+
+/** La ventana del comienzo: el clip dentro de un recuadro sobre un campo liso, que se
+ *  abre hasta el lienzo. Devuelve si hay que restaurar el recorte. */
+function ventana(c, t) {
+  const M = c.marco;
+  if (!M || t >= M.abre[1]) return { dx: 0, dy: 0, abierta: true };
+  const v = viaja(prog(t, M.abre[0], M.abre[1]));
+  const x = M.x * (1 - v), y = M.y * (1 - v);
+  const w = M.w + (W - M.w) * v, hh = M.h + (H - M.h) * v;
+  ctx.fillStyle = M.fondo || '#FAF7F0';
+  ctx.fillRect(0, 0, W, H);
+  ctx.save();
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, hh, (M.radio ?? 28) * (1 - v));
+  ctx.clip();
+  return { dx: (M.mueve?.x || 0) * (1 - v), dy: (M.mueve?.y || 0) * (1 - v), abierta: false };
+}
+
+/** El giro: cuánto creció la pantalla en t (0 a 1), con la cámara que acelera y frena. */
+function giro(img, t) {
+  const b = base(ultimo, img);
+  const C = { x: P.x + P.w / 2, y: P.y + P.h / 2 };
+  const BC = { x: b.x + C.x * b.sc, y: b.y + C.y * b.sc };
+  // La pantalla llena el ancho del lienzo; arriba y abajo la app se recorta lo que sobre.
+  const K = Math.min(W / (P.w * b.sc), H / (P.h * b.sc));
+  const v = viaja(prog(t, tCrece, tMundo));
+  const k = Math.exp(Math.log(K) * v);
+  const Pt = { x: BC.x + (W / 2 - BC.x) * v, y: BC.y + (H / 2 - BC.y) * v };
+  return { b, C, K, v, k, Pt };
+}
+
+async function pintarClips(t) {
+  ctx.clearRect(0, 0, W, H);
+  if (t >= tMundo) { lienzoClip.style.display = 'none'; return; }
+  lienzoClip.style.display = 'block';
+  for (let i = 0; i < clips.length; i++) {
+    const c = clips[i], sig = clips[i + 1];
+    const e = c.entra || { tipo: 'corte' };
+    const eS = sig?.entra || { tipo: 'corte' };
+    const durS = eS.dur ?? 0.22;
+    const fin = sig ? (eS.tipo === 'barrido' ? sig.desde + durS * 0.6 : sig.desde) : tMundo;
+    if (t < c.desde || t >= fin) continue;
+    const img = await cuadro(rutaCuadro(c.cuadros, numeroCuadro(c, t)));
+    const b = base(c, img);
+    let dx = 0, blur = 0;
+    if (e.tipo === 'barrido') {
+      const q = llega(prog(t, c.desde, c.desde + (e.dur ?? 0.22)));
+      dx = (1 - q) * W * 0.6 * (e.dir === 'derecha' ? -1 : 1);
+      blur = (1 - q) * 24;
+    }
+    if (sig && eS.tipo === 'barrido' && t >= sig.desde) {
+      const q = sale(prog(t, sig.desde, sig.desde + durS * 0.6));
+      dx = -q * W * 0.6 * (eS.dir === 'derecha' ? -1 : 1);
+      blur = q * 24;
+    }
+    if (c === ultimo && P && t >= tCrece) {
+      const g = giro(img, t);
+      dibujar(img, b.sc * g.k, g.Pt.x - g.C.x * b.sc * g.k, g.Pt.y - g.C.y * b.sc * g.k);
+    } else {
+      const vn = ventana(c, t);
+      dibujar(img, b.sc, b.x + vn.dx, b.y + vn.dy, dx, blur);
+      if (!vn.abierta) ctx.restore();
+      if (c === ultimo && !dx) tapar(c, b, t);
+    }
+    if (c.sombra) {
+      const S = c.sombra;
+      const g = ctx.createLinearGradient(0, S.desde, 0, S.hasta);
+      const [r, gg, bb] = [1, 3, 5].map((j) => parseInt((S.color || '#16181F').slice(j, j + 2), 16));
+      g.addColorStop(0, `rgba(${r},${gg},${bb},0)`);
+      g.addColorStop(1, `rgba(${r},${gg},${bb},${S.opacidad ?? 0.8})`);
+      ctx.fillStyle = g;
+      ctx.fillRect(dx, S.desde, W, H - S.desde);
+    }
+  }
+}
+
+/** Lo que viene después de la app (el remate): encima de ella, con corte o fundido. */
+async function pintarDespues(t) {
+  ctxTras.clearRect(0, 0, W, H);
+  let alguno = false;
+  for (let i = 0; i < despues.length; i++) {
+    const c = despues[i], sig = despues[i + 1];
+    const eS = sig?.entra || { tipo: 'corte' };
+    if (t < c.desde || (sig && t >= sig.desde + (eS.tipo === 'funde' ? (eS.dur ?? 0.5) : 0))) continue;
+    const img = await cuadro(rutaCuadro(c.cuadros, numeroCuadro(c, t)));
+    const b = base(c, img);
+    const e = c.entra || { tipo: 'corte' };
+    ctxTras.globalAlpha = e.tipo === 'funde' ? llega(prog(t, c.desde, c.desde + (e.dur ?? 0.5))) : 1;
+    dibujar(img, b.sc, b.x, b.y, 0, 0, ctxTras);
+    ctxTras.globalAlpha = 1;
+    alguno = true;
+  }
+  lienzoTras.style.display = alguno ? 'block' : 'none';
+}
+
+/** La app vive dentro de la pantalla hasta que la pantalla es el lienzo. */
+async function pintarApp(t, lz) {
+  if (!lz || !P || t < tEnciende) { capaApp.style.display = 'none'; return; }
+  capaApp.style.display = 'block';
+  lz.pintar(t);
+  if (t >= tMundo) {
+    Object.assign(capaApp.style, { transform: 'none', clipPath: 'none', opacity: 1 });
+    return;
+  }
+  const img = await cuadro(rutaCuadro(ultimo.cuadros, numeroCuadro(ultimo, t)));
+  const g = giro(img, t);
+  const r = g.k / g.K;
+  // El rectángulo de la pantalla cuando ya es el lienzo, en px de la capa.
+  const s = g.b.sc * g.K;
+  const L = W / 2 + (P.x - g.C.x) * s, T = H / 2 + (P.y - g.C.y) * s;
+  const R = W - (W / 2 + (P.x + P.w - g.C.x) * s), B = H - (H / 2 + (P.y + P.h - g.C.y) * s);
+  const q = 1 - g.v;
+  const radio = (P.radio ?? 24) * s * q;
+  Object.assign(capaApp.style, {
+    transform: `translate(${g.Pt.x - W / 2 * r}px, ${g.Pt.y - H / 2 * r}px) scale(${r})`,
+    clipPath: `inset(${Math.max(0, T) * q}px ${Math.max(0, R) * q}px ${Math.max(0, B) * q}px ${Math.max(0, L) * q}px round ${radio}px)`,
+    opacity: llega(prog(t, tEnciende, tCrece))
+  });
+}
+
+listo((async () => {
+  // Sin app (una prueba del primer plano, por ejemplo), solo los clips.
+  const lz = D.app ? await Lienzo.crear(D.app, capaApp, W, H) : null;
+  const pintarTextos = Lienzo.textos(D.textos, document.body);
+  const pintarCierre = Lienzo.cierre(D.cierre, document.body, W, H);
+  window.pintar = async (t) => {
+    await pintarClips(t);
+    await pintarApp(t, lz);
+    await pintarDespues(t);
+    pintarTextos(t);
+    pintarCierre(t);
+  };
+  await window.pintar(D.tiempo || 0);
+})());
+</script>
+</body>
+</html>

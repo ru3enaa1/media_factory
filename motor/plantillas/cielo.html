@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>El lanzamiento en el cielo</title>
+<!-- El lanzamiento en el cielo (.claude/skills/art/movimiento.md, secciones 2 y 4): el
+     video de una función como el de un lanzamiento. La cámara sube por un cielo claro sin
+     detenerse; las nubes, a distintas profundidades, pasan a distintas velocidades. La
+     cámara cruza una nube (sigue en la misma dirección, más rápido) y aparece la vida del
+     negocio en cuadros redondeados; sobre su esquina, la app real como vidrio que entra
+     inclinado y gira hasta quedar de frente, y ahí se queda. Un titular por función, que se
+     va armando como una sola frase. Ningún celular dibujado y ninguna burbuja de
+     conversación: llegan los registros reales de la app.
+
+     Todo baja por la pantalla porque la cámara sube: lo que entra viene de arriba y frena;
+     lo que sale sigue hacia abajo y acelera. Nada vuelve atrás.
+
+     DATOS:
+       cielo      el cielo por capas:
+                  { degradado: [[0, color], …, [1, color]]   de arriba abajo, en el mundo
+                    alto_degradado (px, por defecto 2,4 × el alto), p_degradado (.3)
+                    camara: [{ en, v }]                    velocidad de subida en px/s; entre
+                                                           llaves cambia poco a poco (nunca
+                                                           frena de golpe ni se devuelve)
+                    capas: [{ src, recorte { x, y, w, h }, llave { color } (el fondo liso
+                              de la imagen, que se descuenta), ancho, x, y (px en la pantalla
+                              al empezar), p (cuánto sigue a la cámara: .2 lejos, 1 cerca,
+                              más de 1 delante), deriva (px/s, el viento), opacidad, b
+                              (desenfoque px), frente (true: delante de los cuadros),
+                              llaves: [{ en, x, y, e, b, o }]  un paso propio, en línea recta
+                                                               (para la nube que se cruza) }] }
+       cielos[]   un cielo de una sola foto: { src, desde, hasta, funde,
+                    camara: [{ en, z, x, y, b }] }  z = 1 cubre el lienzo; (x, y) de 0 a 1
+       velos[]    { en, sube, baja, color, max }   la nube que se cruza: se aclara todo hasta
+                                                   «en» y se abre después
+       cuadros[]  { desde, hasta, x, y, w, h, radio,
+                    src                               una imagen, o un clip en cuadros:
+                    cuadros, total, inicio, velocidad, fin, fps,
+                    foco: [fx, fy], zoom: [z0, z1],   dónde mira y cuánto se acerca
+                    filtro                            CSS (por ejemplo, para aclarar un clip)
+                    entra: { tipo: baja | sube | aclara, dur }, sale: { tipo: baja | sube | funde, dur },
+                    deriva: [dx, dy] }                px por segundo
+       vidrios[]  { desde, hasta, foto, recorte { x, y, w, h } (px de la foto), ancho, x, y,
+                    llave (true por defecto: el color de su esquina se vuelve transparente),
+                    tol, relleno, radio, panel (true: el vidrio esmerilado detrás),
+                    giro: { desde: [rx, ry, rz], dur }, entra (s), sale (s),
+                    viene (-1 de arriba, por defecto; 1 de abajo) }
+       textos[]   lo de lienzo.html (lienzo.js)
+       cierre     cierre.js («luz» va bien sobre un cielo claro)
+       grano      0 a 1 (por defecto .04)
+       duracion   segundos
+-->
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="lienzo.css">
+<link rel="stylesheet" href="cierre.css">
+<style>
+  body { overflow: hidden; background: #CFE8E6; }
+  .cl-cielo { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform, opacity, filter; }
+  .cl-fondo { position: absolute; left: 0; top: 0; }
+  .cl-nube { position: absolute; left: 0; top: 0; transform-origin: 50% 50%; will-change: transform, opacity, filter; }
+  .cl-nube.frente { z-index: 22; }
+  .cl-escena { position: absolute; inset: 0; perspective: 1900px; perspective-origin: 50% 45%; }
+  .cl-cuadro { position: absolute; overflow: hidden; z-index: 10; will-change: transform, opacity;
+    box-shadow: 0 46px 90px rgba(45, 49, 66, .18), 0 8px 22px rgba(45, 49, 66, .08); }
+  .cl-cuadro canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .cl-vidrio { position: absolute; z-index: 20; transform-style: preserve-3d; will-change: transform, opacity; }
+  .cl-panel { position: absolute; inset: 0; border-radius: var(--r);
+    background: linear-gradient(150deg, rgba(255, 255, 255, .80), rgba(255, 255, 255, .55));
+    -webkit-backdrop-filter: blur(26px) saturate(1.15); backdrop-filter: blur(26px) saturate(1.15);
+    border: 1.5px solid rgba(255, 255, 255, .85);
+    box-shadow: 0 34px 70px rgba(45, 49, 66, .16), 0 6px 16px rgba(45, 49, 66, .07), inset 0 1px 0 rgba(255, 255, 255, .95); }
+  .cl-vidrio canvas { position: absolute; }
+  .cl-brillo { position: absolute; inset: 0; border-radius: var(--r); overflow: hidden; pointer-events: none; }
+  .cl-brillo i { position: absolute; top: -20%; bottom: -20%; width: 38%; left: 0;
+    background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .55), rgba(255, 255, 255, 0)); }
+  .cl-velo { position: absolute; inset: 0; z-index: 25; opacity: 0; pointer-events: none; }
+  .cl-grano { position: absolute; inset: -50px; z-index: 26; pointer-events: none; }
+</style>
+<script src="base.js"></script>
+<script src="cierre.js"></script>
+<script src="lienzo.js"></script>
+</head>
+<body>
+<script>
+const { D, h, listo } = Base;
+const W = D.ancho || 1080, H = D.alto || 1920;
+const { cargar, colorEn, prog, clamp, llega } = Lienzo;
+const viaja = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+const sale = (p) => p * p * p;
+const rgb = (s) => [1, 3, 5].map((i) => parseInt(s.slice(i, i + 2), 16));
+
+/** Llaves { en, … }: entre una y otra, acelera y frena (o en línea recta, si «recta»);
+ *  antes de la primera y después de la última, se queda. */
+function enLlaves(L, t, recta = false) {
+  if (!L?.length) return {};
+  if (t <= L[0].en) return L[0];
+  for (let i = 1; i < L.length; i++) {
+    if (t > L[i].en) continue;
+    const a = L[i - 1], b = L[i], q = prog(t, a.en, b.en), p = recta ? q : viaja(q);
+    const out = {};
+    for (const k of Object.keys(b)) {
+      if (k === 'en') continue;
+      const va = a[k] ?? b[k], vb = b[k];
+      out[k] = k === 'z' ? Math.exp(Math.log(va) + (Math.log(vb) - Math.log(va)) * p) : va + (vb - va) * p;
+    }
+    return out;
+  }
+  return L[L.length - 1];
+}
+
+/** Cuánto ha subido la cámara en t: la integral de su velocidad, que cambia en línea recta
+ *  entre llaves. Sin frenazos: la posición nunca se devuelve. */
+function subida(L, t) {
+  if (!L?.length) return 0;
+  let c = 0, ta = 0, va = L[0].v;
+  for (const k of L) {
+    const tb = Math.min(t, k.en);
+    if (tb > ta) {
+      const vb = k.en > ta ? va + (k.v - va) * (tb - ta) / (k.en - ta) : k.v;
+      c += (va + vb) / 2 * (tb - ta);
+    }
+    if (t <= k.en) return c;
+    ta = k.en; va = k.v;
+  }
+  return c + va * (t - ta);
+}
+
+/** El recorte de una foto, con el color de su esquina vuelto transparente. */
+function recortar(img, r, llave, tol = 7) {
+  const c = document.createElement('canvas');
+  c.width = r.w; c.height = r.h;
+  const k = c.getContext('2d');
+  k.drawImage(img, r.x, r.y, r.w, r.h, 0, 0, r.w, r.h);
+  if (!llave) return c;
+  const [r0, g0, b0] = colorEn(img, r.x + 3, r.y + 3);
+  const d = k.getImageData(0, 0, r.w, r.h), p = d.data, t1 = tol * 3;
+  for (let i = 0; i < p.length; i += 4) {
+    const dist = Math.hypot(p[i] - r0, p[i + 1] - g0, p[i + 2] - b0);
+    if (dist < tol) p[i + 3] = 0;
+    else if (dist < t1) p[i + 3] = Math.round(255 * (dist - tol) / (t1 - tol));
+  }
+  k.putImageData(d, 0, 0);
+  return c;
+}
+
+/** Una nube sobre un fondo liso: se descuenta el fondo. La transparencia sale del canal
+ *  donde el fondo es más oscuro (donde la nube más se separa) y el color se despeja. */
+function despejar(img, r, fondo) {
+  const c = document.createElement('canvas');
+  c.width = r.w; c.height = r.h;
+  const k = c.getContext('2d');
+  k.drawImage(img, r.x, r.y, r.w, r.h, 0, 0, r.w, r.h);
+  if (!fondo) return c;
+  const f = rgb(fondo), ch = f.indexOf(Math.min(...f));
+  const d = k.getImageData(0, 0, r.w, r.h), p = d.data;
+  for (let i = 0; i < p.length; i += 4) {
+    const a = clamp((p[i + ch] - f[ch]) / (255 - f[ch]) * 1.08 - 0.03);
+    if (a <= 0.002) { p[i + 3] = 0; continue; }
+    for (let j = 0; j < 3; j++) p[i + j] = clamp((p[i + j] - (1 - a) * f[j]) / a, 0, 255);
+    p[i + 3] = Math.round(a * 255);
+  }
+  k.putImageData(d, 0, 0);
+  return c;
+}
+
+// Los cuadros de un clip se cargan cuando se necesitan; se guardan pocos.
+const cache = new Map();
+const fijas = new Set();
+function imagen(src, guarda = false) {
+  if (guarda) fijas.add(src);
+  if (!cache.has(src)) {
+    cache.set(src, cargar(src));
+    if (cache.size > 24 + fijas.size) {
+      for (const k of cache.keys()) { if (!fijas.has(k)) { cache.delete(k); break; } }
+    }
+  }
+  return cache.get(src);
+}
+const rutaCuadro = (primero, n) => primero.replace(/(\d+)(\.\w+)$/, (m, d, ext) => String(n).padStart(d.length, '0') + ext);
+function numeroCuadro(c, t) {
+  let s = (c.inicio || 0) + (t - c.desde) * (c.velocidad ?? 1);
+  if (c.fin !== undefined) s = Math.min(s, c.fin);
+  return Math.min(c.total, Math.max(1, Math.floor(s * (c.fps || 30) + 1e-6) + 1));
+}
+
+const GRANO = "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .18  0 0 0 0 .19  0 0 0 0 .26  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>\")";
+
+listo((async () => {
+  // El cielo por capas: el degradado y las nubes.
+  const C = D.cielo;
+  let fondo = null;
+  const nubes = [];
+  if (C) {
+    const AD = C.alto_degradado || H * 2.4;
+    fondo = document.body.appendChild(h('canvas', { class: 'cl-fondo', width: W, height: AD }));
+    const k = fondo.getContext('2d'), g = k.createLinearGradient(0, 0, 0, AD);
+    for (const [s, col] of C.degradado || [[0, '#8EC9E6'], [1, '#F6F3EC']]) g.addColorStop(s, col);
+    k.fillStyle = g;
+    k.fillRect(0, 0, W, AD);
+    fondo.dataset.alto = AD;
+    for (const n of C.capas || []) {
+      const img = await imagen(n.src, true);
+      const r = n.recorte || { x: 0, y: 0, w: img.naturalWidth, h: img.naturalHeight };
+      const cv = despejar(img, r, n.llave?.color);
+      cv.classList.add('cl-nube');
+      if (n.frente) cv.classList.add('frente');
+      const ancho = n.ancho || r.w, alto = r.h * ancho / r.w;
+      Object.assign(cv.style, { width: ancho + 'px', height: alto + 'px' });
+      if (!n.frente) document.body.appendChild(cv);   // las de delante van después de la escena
+      nubes.push({ ...n, el: cv, ancho, alto });
+    }
+  }
+
+  // El cielo de una sola foto.
+  const cielos = [];
+  for (const c of D.cielos || []) {
+    const img = await imagen(c.src, true);
+    const el = document.body.appendChild(h('img', { class: 'cl-cielo', src: c.src }));
+    cielos.push({ ...c, el, iw: img.naturalWidth, ih: img.naturalHeight });
+  }
+
+  const escena = document.body.appendChild(h('div', { class: 'cl-escena' }));
+  for (const n of nubes) if (n.frente) document.body.appendChild(n.el);
+
+  // Los cuadros del negocio.
+  const cuadros = [];
+  for (const c of D.cuadros || []) {
+    const el = escena.appendChild(h('div', { class: 'cl-cuadro', style:
+      `left:${c.x}px;top:${c.y}px;width:${c.w}px;height:${c.h}px;border-radius:${c.radio ?? 36}px;` + (c.filtro ? `filter:${c.filtro};` : '') }));
+    const cv = el.appendChild(h('canvas', { width: c.w, height: c.h }));
+    if (c.src) await imagen(c.src, true);
+    cuadros.push({ ...c, el, k: cv.getContext('2d'), hasta: c.hasta ?? Infinity });
+  }
+
+  // La app como vidrio.
+  const vidrios = [];
+  for (const v of D.vidrios || []) {
+    const r = v.recorte, s = v.ancho / r.w, alto = r.h * s, pad = v.relleno ?? 30, radio = v.radio ?? 34;
+    const el = escena.appendChild(h('div', { class: 'cl-vidrio', style:
+      `left:${v.x}px;top:${v.y}px;width:${v.ancho + 2 * pad}px;height:${alto + 2 * pad}px;--r:${radio}px` }));
+    if (v.panel !== false) el.appendChild(h('div', { class: 'cl-panel' }));
+    const cv = recortar(await imagen(v.foto, true), r, v.llave !== false, v.tol);
+    Object.assign(cv.style, { left: pad + 'px', top: pad + 'px', width: v.ancho + 'px', height: alto + 'px' });
+    el.appendChild(cv);
+    const brillo = el.appendChild(h('div', { class: 'cl-brillo' }, h('i')));
+    vidrios.push({ ...v, el, brillo: brillo.firstChild, ancho2: v.ancho + 2 * pad, hasta: v.hasta ?? Infinity });
+  }
+
+  const velos = (D.velos || []).map((v) => ({ ...v, el: document.body.appendChild(h('div', { class: 'cl-velo', style:
+    `background:radial-gradient(ellipse 80% 60% at 50% 55%, #FFFFFF 0%, ${v.color || '#F7F4EE'} 70%)` })) }));
+  document.body.appendChild(h('div', { class: 'cl-grano', style: `background-image:${GRANO};opacity:${D.grano ?? .04}` }));
+
+  const pintarTextos = Lienzo.textos(D.textos, document.body);
+  const pintarCierre = Cierre.crear(D.cierre, document.body, W, H);
+
+  /** Una imagen dentro de un cuadro: lo cubre, con su foco y su acercamiento. */
+  function cubrir(k, img, w, hh, foco = [0.5, 0.5], z = 1) {
+    const iw = img.naturalWidth, ih = img.naturalHeight;
+    const s = Math.max(w / iw, hh / ih) * z;
+    const dw = iw * s, dh = ih * s;
+    const x = clamp(w / 2 - foco[0] * dw, w - dw, 0), y = clamp(hh / 2 - foco[1] * dh, hh - dh, 0);
+    k.clearRect(0, 0, w, hh);
+    k.drawImage(img, x, y, dw, dh);
+  }
+
+  window.pintar = async (t) => {
+    // El cielo por capas: todo baja porque la cámara sube.
+    if (C) {
+      const c = subida(C.camara, t);
+      const AD = +fondo.dataset.alto;
+      const yf = clamp(-(AD - H) + c * (C.p_degradado ?? 0.3), -(AD - H), 0);
+      fondo.style.transform = `translateY(${yf}px)`;
+      for (const n of nubes) {
+        const L = n.llaves ? enLlaves(n.llaves, t, true) : {};
+        const x = (L.x ?? n.x ?? 0) + (n.deriva || 0) * t;
+        const y = (L.y ?? n.y ?? 0) + c * (n.p ?? 0.5);
+        const e = L.e ?? n.e ?? 1, b = L.b ?? n.b ?? 0, o = L.o ?? n.opacidad ?? 1;
+        const fuera = y > H + 40 || y + n.alto * e < -40 || o <= 0.002;
+        n.el.style.display = fuera ? 'none' : 'block';
+        if (fuera) continue;
+        n.el.style.transform = `translate(${x}px, ${y}px) scale(${e})`;
+        n.el.style.opacity = o;
+        n.el.style.filter = b > 0.3 ? `blur(${b.toFixed(1)}px)` : 'none';
+      }
+    }
+
+    // El cielo de una sola foto.
+    for (const c of cielos) {
+      const de = c.desde ?? 0, ha = c.hasta ?? Infinity;
+      const vis = t >= de && t < ha;
+      c.el.style.display = vis ? 'block' : 'none';
+      if (!vis) continue;
+      const cam = { z: 1, x: 0.5, y: 0.5, b: 0, ...enLlaves(c.camara, t) };
+      const s = Math.max(W / c.iw, H / c.ih) * cam.z;
+      const tx = clamp(W / 2 - cam.x * c.iw * s, W - c.iw * s, 0);
+      const ty = clamp(H / 2 - cam.y * c.ih * s, H - c.ih * s, 0);
+      c.el.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`;
+      c.el.style.filter = cam.b > 0.3 ? `blur(${(cam.b / s).toFixed(2)}px)` : 'none';
+      c.el.style.opacity = c.funde ? llega(prog(t, de, de + c.funde)) : 1;
+    }
+
+    // Los cuadros: llegan frenando y se van acelerando, en la dirección del cielo.
+    for (const c of cuadros) {
+      const vis = t >= c.desde && t < c.hasta;
+      c.el.style.display = vis ? 'block' : 'none';
+      if (!vis) continue;
+      const e = c.entra || { tipo: 'baja', dur: 0.55 };
+      const sa = c.sale || { tipo: 'baja', dur: 0.35 };
+      const qe = llega(prog(t, c.desde, c.desde + (e.dur ?? 0.55)));
+      const qs = c.hasta === Infinity ? 0 : sale(prog(t, c.hasta - (sa.dur ?? 0.35), c.hasta));
+      let dy = 0, k = 1, op = 1;
+      if (e.tipo === 'aclara') k *= 1.07 - 0.07 * qe;
+      else if (e.tipo === 'sube') { dy += (1 - qe) * 150; k *= 0.94 + 0.06 * qe; op *= qe; }
+      else { dy -= (1 - qe) * 170; op *= Math.min(1, qe * 1.6); }
+      if (sa.tipo === 'funde') op *= 1 - qs;
+      else if (sa.tipo === 'sube') { dy -= qs * 170; op *= 1 - qs; }
+      else { dy += qs * 220; op *= 1 - qs; }
+      const [ddx, ddy] = c.deriva || [0, 0];
+      const u = t - c.desde;
+      c.el.style.opacity = op;
+      c.el.style.transform = `translate(${ddx * u}px, ${dy + ddy * u}px) scale(${k})`;
+      const z = c.zoom ? c.zoom[0] + (c.zoom[1] - c.zoom[0]) * prog(t, c.desde, c.hasta === Infinity ? c.desde + 4 : c.hasta) : 1;
+      const img = c.src ? await imagen(c.src, true) : await imagen(rutaCuadro(c.cuadros, numeroCuadro(c, t)));
+      cubrir(c.k, img, c.w, c.h, c.foco, z);
+    }
+
+    // Los vidrios: entran inclinados y giran hasta quedar de frente; ahí se quedan.
+    for (const v of vidrios) {
+      const vis = t >= v.desde && t < v.hasta;
+      v.el.style.display = vis ? 'block' : 'none';
+      if (!vis) continue;
+      const G = v.giro || { desde: [24, -16, -4], dur: 0.9 };
+      const qg = viaja(prog(t, v.desde, v.desde + (G.dur ?? 0.9)));
+      const qe = llega(prog(t, v.desde, v.desde + (v.entra ?? 0.5)));
+      const qs = v.hasta === Infinity ? 0 : sale(prog(t, v.hasta - (v.sale ?? 0.3), v.hasta));
+      const [rx, ry, rz] = G.desde.map((a) => a * (1 - qg));
+      const viene = v.viene ?? -1;
+      const dz = -260 * (1 - qg);
+      v.el.style.opacity = qe * (1 - qs);
+      v.el.style.transform = `translate3d(0, ${viene * (1 - qe) * 90 + qs * 160}px, ${dz}px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg)`;
+      // Un brillo cruza el vidrio cuando termina de girar.
+      const qb = prog(t, v.desde + (G.dur ?? 0.9) * 0.55, v.desde + (G.dur ?? 0.9) * 0.55 + 0.75);
+      v.brillo.style.opacity = qb > 0 && qb < 1 ? Math.sin(Math.PI * qb) : 0;
+      v.brillo.style.transform = `translateX(${-0.5 * v.ancho2 + qb * 1.9 * v.ancho2}px) skewX(-12deg)`;
+    }
+
+    // La nube que se cruza.
+    for (const v of velos) {
+      const sube = llega(prog(t, v.en - (v.sube ?? 0.45), v.en));
+      const baja = prog(t, v.en, v.en + (v.baja ?? 0.5));
+      v.el.style.opacity = (v.max ?? 1) * (t < v.en ? sube : 1 - llega(baja));
+    }
+
+    pintarTextos(t);
+    pintarCierre(t);
+  };
+  await window.pintar(D.tiempo || 0);
+})());
+</script>
+</body>
+</html>
