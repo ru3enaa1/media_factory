@@ -296,7 +296,7 @@ Facebook page.
 | **First line of the bio** | What it does and for whom, in the customer's words | 12 |
 | **The rest of the bio** | A proof that exists in `caso/OFERTA.md`, and the action | 8 |
 | **The three pinned** | One of proof, one of the offer and one that introduces (section 12) | 10 |
-| **The link** | One or two, with the network's tag (`caso/ACCESO.md`) | 8 |
+| **The link** | One to the channel, two at most. A network's tag in the prefilled text says where each chat came from, but the profile shows the whole link and a long, encoded one looks suspicious; a plain link looks familiar, and the source is asked in the conversation. The case decides (`caso/ACCESO.md`) | 8 |
 | **The highlights** | 4 to 6, named with the buyer's questions: "How much does it cost?", "How does it work?" | 8 |
 | **The grid** | The mockup in section 12 | 8 |
 | **The photo** | The logo or the character, and readable when small | 6 |

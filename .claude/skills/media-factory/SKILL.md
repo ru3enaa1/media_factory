@@ -31,8 +31,9 @@ doesn't measure or learn: what it makes is measured only if it goes into
    `MARCA.md` and `ESTILOS.md` (how it looks), `REGLAS.md` (what not), `EMBUDO.md` (the
    channel, the steps and what counts as validation). Every claim with its origin.
    `MARCA.md` carries "Perception", which `/art` builds (step 4).
-2. **Connect.** `caso/ACCESO.md`: the accounts, the links to the channel with each
-   network's tag and, if there is one, read-only access to the stats.
+2. **Connect.** `caso/ACCESO.md`: the accounts, the links to the channel (with each
+   network's tag, or one plain link if the source is asked in the conversation) and, if
+   there is one, read-only access to the stats.
 3. **Study.** `/spy` (competitors, neighbors and format references) and `/study`
    (the videos that stand out in the niche). They leave `caso/MERCADO.md` and
    `caso/IDEAS.md`.
