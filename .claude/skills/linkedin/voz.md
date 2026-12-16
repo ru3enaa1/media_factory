@@ -105,7 +105,7 @@ It's a public add-on for Claude (github.com/blader/humanizer, MIT license). If i
 appears in the list of skills, the draft goes through it with these conditions, which go
 in the same instruction:
 
-- The text is in Spanish and stays in Spanish.
+- The text stays in the language it was written in.
 - It's given the "The voice" block from `persona/FUNDADOR.md` as a sample.
 - It doesn't add facts. The skill allows adding true details; here nothing is added that
   isn't in `persona/FUNDADOR.md`, in the project sheet or in the source noted in the

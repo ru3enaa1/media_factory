@@ -17,6 +17,9 @@ usage guide, in order, is the `/media-factory` skill.
 If a skill needs a piece of business data, it reads it from `caso/`. It is never written
 inside the skill.
 
+The engine is in English. The factory answers the owner in the language they write in,
+and every piece comes out in the case's language (`FABRICA.md`, "What it's for").
+
 ## What is non-negotiable
 
 1. **Nothing made up.** No figures, no testimonials, no features the product doesn't

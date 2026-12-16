@@ -25,6 +25,15 @@ An idea is not validated by signals 1 and 2. What number for signals 3 to 5, and
 date, counts as validating or discarding is decided by the owner before starting and is
 written down in `caso/EMBUDO.md`. Without that cutoff, any result can be read as a win.
 
+**Language.** The engine is written in English, but it isn't tied to it. The factory
+answers the owner in the language the owner writes in, and every piece (scripts,
+on-screen text, captions, replies, posts) comes out in the case's language: the one its
+customer speaks, with the tone in `caso/MARCA.md`. The examples in the skills only
+illustrate; a piece's words come from the case (`caso/ICP.md`, the conversations), never
+from translating an example. What the case and the persona write (`caso/`, `persona/`)
+stays in their language too; when they cite a section of the engine, they cite it by its
+title in English.
+
 ## The way in: the stage and the pain
 
 Before producing, you know what stage the project is in and what hurts the owner. The
