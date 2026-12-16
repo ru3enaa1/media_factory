@@ -144,8 +144,8 @@ Each skill also works alone. It still reads your case, so fill in first what it 
 | A paid test | `/ads` | Its four gates: a cutoff, someone replying in minutes, a profile that explains and sells, and a written cap | The plan, the ads, the replies and the dashboard; with a gate closed, the list of what's missing |
 | Your LinkedIn | `/linkedin` | Only `persona/`: no case needed | The post, ready to publish |
 | One piece of a format: a carousel, a code-built video, a story | Ask for it by its machine: *"a carousel about…"* | `caso/REGLAS.md`, `OFERTA.md`, and `MARCA.md` with its perception (if it's missing, `/art` goes first) | The piece, its cover and its caption, through the same machine as in a shift |
-| A still or a video from a piece file | `node motor/armar.mjs <pieza.json>` | A template from `motor/plantillas/` and your brand | The PNG or the MP4 ([how](motor/README.md)) |
-| Your real app's screens, step by step | `node motor/pantalla.mjs <recorrido.json> <carpeta>` | Your built app | One screenshot per step |
+| A still or a video from a piece file | `armar.mjs` | `node motor/armar.mjs <pieza.json>`, with a template from `motor/plantillas/` and your brand | The PNG or the MP4 ([how](motor/README.md)) |
+| Your real app's screens, step by step | `pantalla.mjs` | `node motor/pantalla.mjs <recorrido.json> <carpeta>`, with your built app | One screenshot per step |
 
 ## A shift
 
