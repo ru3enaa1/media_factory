@@ -127,8 +127,12 @@ the roles, the six forms and the test.
    a pill are fine if they are a series' signature: the same one, in the same place,
    always. Never as a stand-alone label. If the case forbids them, the word is marked
    with color or weight.
-4. **No notices inside the image.** What is made with AI is declared with each
-   network's setting when posting. The figures in a demo are the sample's: the script
+4. **No notices inside the piece.** What is made with AI is declared only with each
+   network's setting when posting, never in the image, the video, the audio or the
+   caption. It is declared for the piece whose images, scenes or main character are
+   mostly generated; a real recording that AI only edited or touched with a minor detail
+   (a transition) is not declared for that alone. The network's own rule and
+   `caso/REGLAS.md` decide the rest. The figures in a demo are the sample's: the script
    presents them as an example ("let's say...") and they carry no label. If the law
    requires fine print (a credit offer, a contest), it goes small and on an edge.
 5. **Well-made materials** for the niche (section 7). In no niche: cardboard, sticky

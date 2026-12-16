@@ -369,7 +369,9 @@ factory works without it.
 9. **Upscale only what passed.** Generate at 720p, review, and only the approved clip is
    upscaled to 1080p; then it is graded and gets the grain. When upscaling, check that
    no plastic skin or halos on the edges are left.
-10. It is declared as made with AI the way the case asks (`caso/REGLAS.md`).
+10. It is declared as made with AI the way the case asks (`caso/REGLAS.md`): the
+    character or the scene generated is labeled; an AI touch on a real recording, by
+    itself, is not (`matrices.md`, section 8, rule 4).
 
 **What each take asks for.** The generator is chosen for what it can do, not for its
 brand:

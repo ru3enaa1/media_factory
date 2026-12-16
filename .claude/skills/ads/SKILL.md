@@ -69,7 +69,8 @@ it you can still run ads, and then the ad tests a hypothesis, it doesn't scale a
      gets a letter, its own tag in the link and its own prefilled text ("Hi, I saw
      ad B"), so you know which one brought each person.
    - They follow `caso/REGLAS.md` and the network's ad policies: no promised results,
-     no commercial music, and labeled if they use a generated voice or image.
+     no commercial music, and labeled if they are mostly generated or use a
+     generated voice (`caso/REGLAS.md`), or whenever the network's policy asks.
 6. **After the click.** Three messages, ready before launch and within the rules of
    the case's channel:
    - The immediate reply, with what the ad promised.

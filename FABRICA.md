@@ -372,7 +372,10 @@ Instagram and Facebook show less of what is not original.
 - **Realistic AI is disclosed.** Meta asks for its AI label when you post a video that
   looks real, or audio that sounds real, made or altered with AI. Animated or cartoon
   content does not need it. The cinematic scene carries it; for the rest,
-  `caso/REGLAS.md` rules.
+  `caso/REGLAS.md` rules. A sensible line for the case to draw: label the piece whose
+  images, scenes or main character are mostly generated, or whose voice is synthetic;
+  not a real recording that AI only edited, retouched or touched with a minor generated
+  detail, such as a transition.
 
 Work rules:
 

@@ -12,6 +12,8 @@
      DATOS:
        clips[]      { cuadros   ruta del primer cuadro (…/0001.jpg); los demás se cuentan
                                 desde ese número
+                      imagen    en vez de «cuadros»: una imagen quieta (ya graduada). Se
+                                mueve en código con «encuadre.a»
                       total     cuántos cuadros hay
                       fps       los del clip graduado (30)
                       desde, hasta     segundos del video
@@ -19,11 +21,15 @@
                       velocidad 1 = tiempo real
                       fin       segundo del clip donde se detiene (lo que viene después
                                 no sirve: una cara rota, un giro de más)
-                      encuadre  { escala, x, y }  px del lienzo; si el cuadro no llega a un
-                                borde, sus últimas filas se estiran hasta él
+                      encuadre  { escala, x, y, a }  px del lienzo; si el cuadro no llega a
+                                un borde, sus últimas filas se estiran hasta él. Con
+                                a: { escala, x, y }, el encuadre avanza en línea recta hasta
+                                «a» entre «desde» y el fin del clip («hasta», el clip que
+                                sigue o el encendido de la pantalla): un acercamiento lento
                       sombra    { desde, hasta, color, opacidad }  la luz cae hacia abajo
                                 desde «desde» (px del lienzo) hasta «hasta»: deja leer
-                                el texto sobre una parte clara del clip, sin recuadro
+                                el texto sobre una parte clara del clip, sin recuadro. Con
+                                «hasta» menor que «desde», cae hacia arriba
                       entra     { tipo: corte | barrido, dir: izquierda | derecha, dur }
                       marco     { x, y, w, h, radio, fondo, abre: [de, a], mueve: { x, y } }
                                 el clip empieza en una ventana sobre un campo liso y se
@@ -92,6 +98,9 @@ const despues = (D.despues || []).map((c) => ({ fps: 30, inicio: 0, velocidad: 1
 const ultimo = clips.at(-1);
 const P = ultimo?.pantalla;
 const tEnciende = P ? P.en : Infinity;
+// Hasta dónde avanza el encuadre de cada clip (solo cuenta si lleva «encuadre.a»).
+clips.forEach((c, i) => { c.tope = c.hasta ?? clips[i + 1]?.desde ?? (c === ultimo && P ? P.en : D.duracion); });
+despues.forEach((c, i) => { c.tope = c.hasta ?? despues[i + 1]?.desde ?? D.duracion; });
 const tCrece = P ? P.en + (P.enciende ?? 0.15) : Infinity;
 const tMundo = P ? tCrece + (P.dur ?? 0.65) : Infinity;
 
@@ -102,11 +111,17 @@ function numeroCuadro(c, t) {
   return Math.min(c.total, Math.max(1, Math.floor(s * c.fps + 1e-6) + 1));
 }
 
-/** Dónde cae el cuadro en el lienzo: escala y esquina. */
-function base(c, img) {
-  const e = c.encuadre || {};
-  const sc = (e.escala || 1) * W / img.naturalWidth;
-  return { sc, x: (W - img.naturalWidth * sc) / 2 + (e.x || 0), y: e.y || 0 };
+/** El cuadro del clip en t: la imagen quieta o el que le toca de la secuencia. */
+const fuente = (c, t) => cuadro(c.imagen || rutaCuadro(c.cuadros, numeroCuadro(c, t)));
+
+/** Dónde cae el cuadro en el lienzo en t: escala y esquina. Con «encuadre.a», avanza en
+ *  línea recta (es un avance: no frena) desde «desde» hasta el tope del clip. */
+function base(c, img, t = c.desde) {
+  const e0 = c.encuadre || {}, A = e0.a;
+  const q = A ? prog(Math.min(t, c.tope), c.desde, c.tope) : 0;
+  const m = (k, d) => (e0[k] ?? d) + (((A || {})[k] ?? (e0[k] ?? d)) - (e0[k] ?? d)) * q;
+  const sc = m('escala', 1) * W / img.naturalWidth;
+  return { sc, x: (W - img.naturalWidth * sc) / 2 + m('x', 0), y: m('y', 0) };
 }
 
 /** Pinta un cuadro con su transformación; las filas del borde se estiran hacia afuera,
@@ -181,7 +196,7 @@ function ventana(c, t) {
 
 /** El giro: cuánto creció la pantalla en t (0 a 1), con la cámara que acelera y frena. */
 function giro(img, t) {
-  const b = base(ultimo, img);
+  const b = base(ultimo, img, tEnciende);
   const C = { x: P.x + P.w / 2, y: P.y + P.h / 2 };
   const BC = { x: b.x + C.x * b.sc, y: b.y + C.y * b.sc };
   // La pantalla llena el ancho del lienzo; arriba y abajo la app se recorta lo que sobre.
@@ -203,8 +218,8 @@ async function pintarClips(t) {
     const durS = eS.dur ?? 0.22;
     const fin = sig ? (eS.tipo === 'barrido' ? sig.desde + durS * 0.6 : sig.desde) : tMundo;
     if (t < c.desde || t >= fin) continue;
-    const img = await cuadro(rutaCuadro(c.cuadros, numeroCuadro(c, t)));
-    const b = base(c, img);
+    const img = await fuente(c, t);
+    const b = base(c, img, t);
     let dx = 0, blur = 0;
     if (e.tipo === 'barrido') {
       const q = llega(prog(t, c.desde, c.desde + (e.dur ?? 0.22)));
@@ -232,7 +247,9 @@ async function pintarClips(t) {
       g.addColorStop(0, `rgba(${r},${gg},${bb},0)`);
       g.addColorStop(1, `rgba(${r},${gg},${bb},${S.opacidad ?? 0.8})`);
       ctx.fillStyle = g;
-      ctx.fillRect(dx, S.desde, W, H - S.desde);
+      // El degradado se queda en sus extremos: con «hasta» menor que «desde», la sombra
+      // cae hacia arriba (texto arriba sobre una parte clara del cuadro).
+      ctx.fillRect(dx, 0, W, H);
     }
   }
 }
@@ -245,8 +262,8 @@ async function pintarDespues(t) {
     const c = despues[i], sig = despues[i + 1];
     const eS = sig?.entra || { tipo: 'corte' };
     if (t < c.desde || (sig && t >= sig.desde + (eS.tipo === 'funde' ? (eS.dur ?? 0.5) : 0))) continue;
-    const img = await cuadro(rutaCuadro(c.cuadros, numeroCuadro(c, t)));
-    const b = base(c, img);
+    const img = await fuente(c, t);
+    const b = base(c, img, t);
     const e = c.entra || { tipo: 'corte' };
     ctxTras.globalAlpha = e.tipo === 'funde' ? llega(prog(t, c.desde, c.desde + (e.dur ?? 0.5))) : 1;
     dibujar(img, b.sc, b.x, b.y, 0, 0, ctxTras);
@@ -265,7 +282,7 @@ async function pintarApp(t, lz) {
     Object.assign(capaApp.style, { transform: 'none', clipPath: 'none', opacity: 1 });
     return;
   }
-  const img = await cuadro(rutaCuadro(ultimo.cuadros, numeroCuadro(ultimo, t)));
+  const img = await fuente(ultimo, t);
   const g = giro(img, t);
   const r = g.k / g.K;
   // El rectángulo de la pantalla cuando ya es el lienzo, en px de la capa.

@@ -125,8 +125,9 @@ Before delivering, run the text through [humano.md](humano.md).
   instruction.
 - Does it fit the network's limit? Instagram: 2,200 characters, and better around 600 or
   fewer. TikTok: whatever the app shows when posting.
-- If the piece uses a synthetic voice or a generated image, it carries the label that
-  `caso/REGLAS.md` asks for.
+- If the piece is mostly generated (its images, scenes or main character) or uses a
+  synthetic voice, it carries the label that `caso/REGLAS.md` asks for. A real
+  recording that AI only edited doesn't carry it for that alone.
 
 ## Deliverable
 
