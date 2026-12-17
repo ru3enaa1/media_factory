@@ -65,7 +65,9 @@ from `caso/`; nothing about a specific case is written here.
    `caso/BANCO.csv`, propose them.
 5. **Ideate.** Add ideas to `caso/IDEAS.md` with their source. The batch starts from the
    winners: three variations of each one (another hook, another audience, another format).
-   A week's batch touches at least three of the four pillars in `guion.md`, and
+   A week's batch carries the three stages (TOFU, MOFU, BOFU) in the split that
+   `caso/EMBUDO.md` sets (`guion.md`, section 5, "The stage"), touches at least three
+   of the four pillars in `guion.md`, and
    it can include pieces without video (the formats in `guion.md`, point 7). It also fills
    what the profile puzzle is missing (`../art/matrices.md`, section 12).
    The order of the batch follows "What gets tested first" in `FABRICA.md`.
@@ -97,12 +99,13 @@ from `caso/`; nothing about a specific case is written here.
      payoff line and the logo (`movimiento.md`, section 6).
    - On-screen text for each scene, style (`caso/ESTILOS.md`), the register (meme,
      direct or serious: `../art/movimiento.md`, section 1), the pillar, how much the viewer
-     already knows (`guion.md`, section 5), and the single variable that changes
-     against the piece it is compared with.
+     already knows and the stage, TOFU, MOFU or BOFU (`guion.md`, section 5), and the
+     single variable that changes against the piece it is compared with.
    - The four levers (topic, who it applies to, first seconds, timeliness), each
      one marked weak or strong. With two weak ones, rewrite.
    Then critique it as the ideal customer: at what second would they stop watching, and why?
-   Rewrite to fix that. If the video uses generated clips, it gets equipped with
+   Rewrite to fix that, and run it through "The HRST pass" (`guion.md`, section 3): its
+   four answers go in the script. If the video uses generated clips, it gets equipped with
    `guion.md`, section 9, before producing.
 7. **Caption.** For each script, run the steps in "Writing" of `/caption`: the
    caption for each network and its hashtag set.

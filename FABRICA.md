@@ -323,12 +323,20 @@ message"). In short:
   (how many people in the segment?), the first seconds (does something recognizable come
   in right away?) and timeliness (is it current and can it be checked?). With two weak
   ones, rewrite.
+- **The HRST pass** before producing: hook, relatable, show, and a takeaway the viewer
+  can use today.
 - **Four pillars** spread across the batch: affinity, credibility, status and power.
+- **The stage** of each piece: TOFU (top), MOFU (middle) or BOFU (bottom). It sets what
+  the piece asks for and what judges it. Every batch carries the three, in the split the
+  case writes in `caso/EMBUDO.md`.
 - **From lived experience.** "Así lo hicimos" (this is how we did it), not "debes" (you
   must).
 - **Pieces without video** to test a message cheaply: a card for the segment, a fact and
   its consequence, a contrary idea, the advice in reverse.
 - **Test, measure, triple.** Each winner yields three variations.
+- **Modeling a reference.** When the owner brings a piece or a profile they liked, the
+  form is taken and everything else is filled in with the case, and a distance test
+  checks that nobody would think it's a copy (`guion.md`, section 10).
 
 References are brands and products that show themselves. A news outlet is not a
 reference: a brand dressed up as a newscast deceives.
@@ -409,6 +417,12 @@ In this order:
 3. **It spread:** shares and saves.
 4. Views. With new accounts they are noise; they do not decide on their own.
 
+**By stage.** That order holds for BOFU pieces and for pieces with no stage marked. A TOFU
+or MOFU piece is compared with the pieces of its own stage, by the signal its stage asks
+for (`guion.md`, section 5, "The stage"): TOFU by past 3 seconds, sends per reach and
+followers per reach; MOFU by saves, comments with substance and profile visits. A TOFU
+piece that brought no action didn't fail: it wasn't asked to.
+
 **How each number is read.** The head of Instagram said in early 2025 that the three
 signals that weigh most are watch time, likes and sends, and that they should be looked
 at relative to reach. Likes weigh a little more with followers; sends, with people who do
@@ -430,8 +444,10 @@ not follow the account. That is why they are recorded like this in `caso/METRICA
 - They get past 3 seconds and leave before the halfway point: the body; the promise pays
   off too late ("The body of the reel").
 - They stay but do not send it: the piece does not say who it is for.
-- Views without followers: the profile (`matrices.md`, section 14).
-- Followers without action: the funnel (`caso/EMBUDO.md`).
+- Views without followers: the profile (`matrices.md`, section 14), or TOFU pieces that
+  leave no door.
+- Followers without action: too few MOFU and BOFU pieces in the batches, or the funnel
+  (`caso/EMBUDO.md`).
 
 **When there is a pattern.** With fewer than about 30 of the case's own pieces, what you
 see are hints. From there, patterns are looked for in this order: those that get past 3

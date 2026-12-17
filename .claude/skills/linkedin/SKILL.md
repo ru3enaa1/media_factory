@@ -93,6 +93,13 @@ Besides the layer, each post goes on a shelf:
   brings conversations. It usually gets fewer reactions, and that's no reason to drop it.
 - **Lab:** what's being tested or learned this week.
 
+The shelves are the stages of `../shift/guion.md` (section 5, "The stage"), for a person:
+broad works the top (TOFU), narrow and lab the middle (MOFU), and the profile with its
+next step does the bottom (BOFU). A post that offers something head-on (a service, the
+owner's availability) is BOFU: it's rare, and it goes out only when the owner asks for it.
+The story posts go through "The HRST pass" (`../shift/guion.md`, section 3) before the
+three passes of `voz.md`.
+
 ## The thread
 
 Only when the owner asks for it (`/linkedin thread <project>`): the posts tell, in

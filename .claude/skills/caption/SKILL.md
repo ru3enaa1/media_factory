@@ -62,7 +62,7 @@ the caption is also content: it tells what the image can't.
 | First line | It's the only thing seen before "more". It has to make sense on its own | Name the customer or their situation in their words. Don't repeat the video's hook: complete it. What matters goes in the first 125 characters. Never start with a greeting, a hashtag or an emoji |
 | Body | Says what the video didn't get to say | Two to four short sentences. A real scene or a fact from `OFERTA.md`. Here, inside normal sentences, go two or three words the customer would search for this with |
 | Question | Invites a reply | Just one, answerable with a word or a number and from the reader's own experience |
-| Action | Leads to the funnel | The one in `caso/EMBUDO.md`, just one, with that network's link or instruction. It can come with a send request that says whom to send it to (`../shift/guion.md`, section 6) |
+| Action | Leads to the funnel | Sized to the piece's stage (`../shift/guion.md`, section 5, "The stage"). TOFU: the send request leads, saying whom to send it to, and the action goes last, quietly. MOFU: save it, or the comment word if the owner approved it. BOFU: the one in `caso/EMBUDO.md`, just one, with that network's link or instruction. In every stage, a single main ask (`../shift/guion.md`, section 6) |
 | Hashtags | Classify the piece | Up to five, at the end. See [hashtags.md](hashtags.md) |
 
 ### 2. The tools

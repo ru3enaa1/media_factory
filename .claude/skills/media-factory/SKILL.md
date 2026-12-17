@@ -105,6 +105,7 @@ Each skill also works alone. It still reads the case: fill in first what it read
 | A paid test | `/ads` | Its four gates: the cutoff in `caso/EMBUDO.md`, someone replying with `caso/RESPUESTAS.md`, a profile that explains and sells, and a written cap | The plan, the ads, the replies and the dashboard; with a gate closed, the list of what's missing |
 | A LinkedIn post | `/linkedin` | Only `persona/`: no case needed | The post, ready, in `persona/salida/entregas/linkedin/` |
 | One piece of a format (a carousel, a code-built video, a story) | Ask for it by its machine: "a carousel about…" | `caso/REGLAS.md`, `OFERTA.md` and `MARCA.md` with "Perception" | The piece, its cover and its caption |
+| Something like a piece or a profile they liked, made for their brand | Ask for it with the link: "model this" (`shift/guion.md`, section 10) | The reference, and the whole case: `ICP.md`, `OFERTA.md`, `REGLAS.md`, `MARCA.md`, `ESTILOS.md` and `EMBUDO.md` | The breakdown, what was taken and what changed, and the piece through its machine |
 | A still or a video from a piece file, straight from the engine | `node motor/armar.mjs <pieza.json>` | A template from `motor/plantillas/` and the case's brand | The PNG or the MP4 (`motor/README.md`) |
 | The real app's screens, step by step | `node motor/pantalla.mjs <recorrido.json> <carpeta>` | The built app | One screenshot per step |
 

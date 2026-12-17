@@ -103,6 +103,7 @@ It is easier to fix a draft than to invent from scratch. So:
 2. Read it as the ideal customer: at what second do they leave, and why?
 3. Pick a hook, fix the body and keep the discarded hook as a test
    variant.
+4. Before producing, run it through "The HRST pass" (at the end of this section).
 
 Context rules. A draft without the inputs comes out generic.
 
@@ -231,6 +232,30 @@ Working rules:
 - In a reel that explains, the promise stays written at the top for the whole video
   (`../art/movimiento.md`, section 5, "What holds attention").
 
+### The HRST pass
+
+The last read of the whole script before producing: four questions, one for each letter
+of a storytelling formula (hook, relatable, show, takeaway). Most of what they ask is
+already ruled above. The pass checks that the script really does it, and adds what
+isn't asked anywhere else.
+
+| Letter | The question | Already ruled in | What it adds |
+|---|---|---|---|
+| **H · Hook** | In the first three seconds, is it bold, surprising or impossible to ignore for someone from the segment? | "The three-second hook" and "The hook review" | Nothing: it's ruled there |
+| **R · Relatable** | Does the viewer see themselves in it: a struggle, a wish or something from their day? | The three inputs (section 1), "who it applies to" (section 4), the affinity pillar (section 5) | The wish, besides the pain: what the customer wants to have or to stop worrying about, in their words. It's said as their wish, never as a promised result |
+| **S · Show** | Is it seen, or only told? | "The body of the reel": no three beats of pure idea in a row | A small detail from the customer's real day (an object, a place, a time, an exact figure) and one moment of an emotion customers named: the worry, the relief, the embarrassment of asking. It comes from what customers said; without their words, it's marked as assumed, like the pain |
+| **T · Takeaway** | What can the viewer use today, even if they never download, buy or write? | "The payoff" in "The body of the reel", and section 6 | The payoff isn't the slogan or the logo alone: it's a rule, a calculation, a step or a question they can apply today with what they have. The ask goes after it, never instead of it |
+
+- With a "no" in R, S or T, fix it before producing. With two, go back to the three
+  inputs.
+- The four answers go in the script, one line each, next to the levers. That way the
+  shift can see whether the pieces that win had them.
+- The emotion doesn't turn into drama: the customer isn't shown poorer, sadder or more
+  desperate than what they said. How far it goes is set by `caso/REGLAS.md` and
+  `caso/ESTILOS.md`.
+- In a carousel: R on the second slide, S in the middle ones, T on the second to last.
+  In a LinkedIn post: H in the first two lines and T in the closing (`/linkedin`).
+
 ## 4. The four levers
 
 Before calling a script finished, check it against these four. They come from comparing
@@ -276,6 +301,57 @@ problem gets it as a scene and a light ask (save it, send it); whoever knows the
 gets the proof and the action in `caso/EMBUDO.md`. The evidence goes by kind too: a
 customer's complaint backs the pain; only a figure that is in `caso/` backs a number.
 
+### The stage: TOFU, MOFU, BOFU
+
+How much the viewer already knows says who the piece speaks to. The stage says what the
+piece is for, and with that, what it asks for and how it is judged. The names come from
+marketing: top, middle and bottom of the funnel. It isn't `caso/EMBUDO.md`: that file is
+the path after the piece (the chat, the download, the payment); the stage is where the
+piece meets the viewer, before that path.
+
+| Stage | What it's for | What they already know | What fits, with no one's data | The ask | What judges it |
+|---|---|---|---|---|---|
+| **TOFU** (top) | That someone who doesn't know the brand stops, stays and passes it on | They don't see the problem, or they know it | The contrarian idea, the trade's own meme, the bad advice corrected, a quick tip, a story with something at stake, the date | Light: send it to someone (section 6), follow the series, or nothing. Never buying or downloading as the main ask | Past 3 seconds, sends per reach, non-follower reach, followers per reach |
+| **MOFU** (middle) | That someone who already saw something trusts: understands how it works and that it's for them | They know there are ways to solve it | A function step by step, behind the scenes, the answer to a real question, two ways of doing the same thing, the objection answered, a case with permission | Save it, comment the word (section 6), ask a question, visit the profile | Saves, comments with substance, average time, profile visits, the word commented |
+| **BOFU** (bottom) | That someone who is ready takes the first step | They know the product | The real product working, "how much does it cost" and "where is it" answered, what the first step is like, a review with written permission, why it was built. The offer is told, not shouted: the problem, the wish, the proof and the step, without "buy now", "don't miss it" or "last spots" | The action in `caso/EMBUDO.md`, just one, with real urgency or none | The action, counted the way `caso/EMBUDO.md` says |
+
+Working rules:
+
+- **Each script notes its stage,** next to how much the viewer already knows. One follows
+  from the other: they don't see the problem or they know it, TOFU; they know there are
+  ways, MOFU; they know the product, BOFU.
+- **Every batch carries the three stages.** How much of each is the case's decision,
+  written in `caso/EMBUDO.md` and adjusted with its data. The sources don't agree (some
+  start with six pieces in ten at the top, others with six in ten in the middle) and none
+  shows data for social posts, so the split is a working hypothesis. To start: a new
+  account, with almost nobody following it, leans to TOFU, because there's nobody to warm
+  up yet; an account whose followers don't act leans to MOFU; BOFU grows when the MOFU
+  pieces already bring questions.
+- **TOFU always leaves a door.** A piece at the top that leads nowhere brings views and no
+  customers. The door is the series (the next episode), the profile, whose pinned pieces
+  explain and sell (`../art/matrices.md`, section 14), or the comment word.
+- **Don't sell cold.** A direct ask in a TOFU piece pushes away whoever didn't know the
+  brand, and a basic piece bores whoever is ready to buy. In TOFU the caption can still
+  carry the action as its last line, quietly: it's there for whoever is already ready,
+  not as the piece's ask.
+- **Urgency only if it's real:** a date, a limit or a quota that exists (section 3, "The
+  hook forms").
+- **Each piece is judged by its stage** (`FABRICA.md`, "What counts as a winner"). A TOFU
+  piece that brought no action didn't fail: it wasn't asked to.
+- **The diagnosis by stage.** Views without follows: TOFU without a door, or the profile.
+  Follows without saves or questions: too little MOFU. Questions without action: BOFU is
+  missing or the funnel doesn't answer (`caso/EMBUDO.md`, `/feedback`).
+
+**When the case is a person.** Someone who runs their own brand (a creator, a
+consultant, a professional, a founder) is a case like any other: `caso/OFERTA.md` holds
+what they offer (a service, a course, their availability for work), `caso/ICP.md` whom
+they want to reach, and `caso/EMBUDO.md` the first step (a message, a call, a form). The
+stages hold. TOFU is their opinion with an argument, a story from their trade, a
+contrarian take. MOFU is how they work: a process step by step, a case with permission,
+what they learned. BOFU is the offer said plainly: what it is, who it's for and how to
+start. The proof is their work, never an income figure or a result that isn't in `caso/`.
+On LinkedIn, `/linkedin` applies this with its shelves.
+
 ## 6. How to speak
 
 - From lived experience: "this is how we did it", "this happened to us", "this is what we saw". Not "you have to"
@@ -290,7 +366,8 @@ customer's complaint backs the pain; only a figure that is in `caso/` backs a nu
   with an order: the ask goes inside the story (the voice says it as part of the
   explanation, or the product shows it) and in the caption. The account's username
   doesn't go in (`../art/movimiento.md`, section 6).
-- **The ask.** One main ask: the action in `caso/EMBUDO.md`, or commenting a
+- **The ask.** One main ask, sized to the piece's stage (section 5, "The stage"): the
+  action in `caso/EMBUDO.md`, or commenting a
   word to receive something, if the owner approved it. The word is a single one, easy to
   type, and it is the same in the voice, on screen and in the caption. Whoever
   comments it receives what was promised in the first message, with no conditions; the owner
@@ -369,6 +446,8 @@ A carousel is built in five passes. Each one leaves something behind, and none i
      third-party guides, Instagram can show the carousel again from there to people who
      didn't swipe.
    - One idea per slide: a title of 3 to 7 words and a body of up to 25.
+   - Before the summary, one slide can turn it: what the reader didn't expect (a
+     belief reversed, the catch, the exception). It keeps them swiping to the end.
    - The second to last sums up. It is the one that gets saved or sent.
    - The last one asks for a single thing (section 6).
    - 6 to 10 slides.
@@ -468,6 +547,49 @@ real product, so the reach isn't left without proof. When comparing, the AI ones
 looked at first by retention and shares, and the code ones by the action; the winner
 is decided the same way for all of them (`FABRICA.md`, "What counts as a winner").
 
+## 10. Modeling a reference
+
+When the owner brings a single piece or a whole profile and says "I want something like
+this, but ours". The reference gives the form; the case gives everything else: the
+brand, the product or service, the message and the customer's language.
+
+1. **Break it down,** in both layers, in the browser and only looking.
+   - The message: the hook with its type and form (section 3), the beats or slides one
+     by one, where the promise pays off, what holds attention (the promise fixed on
+     screen, the change of frame, the open loop), the ask and its stage (section 5) and
+     the four HRST answers.
+   - The art: with the sheet in `../art/matrices.md`, section 9.
+   - Its numbers, if they can be seen, against its account's usual (`/study`, "Measure
+     the usual"). Without that median it's a reference for its form, not proof that
+     the form works.
+   - If it's a profile: the series it repeats, the grid's rhythm, the bio, the pinned
+     pieces (`../art/matrices.md`, section 14) and its three pieces with the highest
+     multiple.
+2. **Separate the form from what's theirs.** The form is taken: the order of the beats,
+   the hook form, the length, the number of slides, the mechanic that makes people swipe,
+   the kind of ask. What's theirs is never taken: their words, images, audio,
+   characters, face, palette and type, their data and results, their topic said their
+   way.
+3. **Fill it with the case,** beat by beat: the problem and the words from `caso/ICP.md`
+   and the conversations, what can be said from `caso/OFERTA.md`, the limits from
+   `caso/REGLAS.md`, the look from `caso/MARCA.md` and the series' style in
+   `caso/ESTILOS.md`, the step from `caso/EMBUDO.md`. A beat the case has no material for
+   is dropped or marked, never invented. A form that only works with something the case
+   can't say (an income figure, a result, urgency that doesn't exist) isn't modeled.
+4. **The distance test,** side by side with the reference, before producing. Would
+   someone who saw both think one copies the other? Is any sentence, image, sound or
+   character recognizable? Change it until the answer is no. The script notes what was
+   taken and what changed, for example: "taken: cover with a challenge, numbered list,
+   one slide that turns it, the follow ask; changed: everything else".
+5. **Produce it** through its machine (`SKILL.md`, step 8), with the full script: three
+   hooks, the levers, the HRST pass and the stage. The reference is named as the peak the
+   script takes (section 1, second input), and if the form wins in the case it goes into
+   `caso/BANCO.csv` like any row.
+
+The same works for a person's brand (section 5, "When the case is a person"): the
+reference is another professional's profile, and what is filled in is their own work,
+their offer and their way of speaking.
+
 ## Where this comes from
 
 - The public class "Cómo armar tu proceso de ventas con IA" (How to build your sales
@@ -495,6 +617,18 @@ is decided the same way for all of them (`FABRICA.md`, "What counts as a winner"
   carousel and what is sent for the word: from marketingskills (Corey Haines, MIT
   license), its copywriting, ad-creative, social and lead-magnets skills, read in
   December 2026 and put in our own words.
+- The HRST pass: a storytelling formula (hook, relatable, show, takeaway) seen on
+  Instagram in December 2026, author not identified. Put in our own words and tied to the
+  rules it already had here.
+- The stage (TOFU, MOFU, BOFU): marketing guides read in December 2026 (Semrush, Buffer,
+  Socialync, Write With AI and Giraffe Social). They agree on what each stage is for, what
+  it asks for and what measures it; they disagree on the split, which none of them backs
+  with data for social posts. One of them, written for LinkedIn, rejects any fixed split.
+- Modeling a reference (section 10), the slide that turns a carousel and the offer told
+  without shouting: from a public Instagram carousel (December 2026) that presents four
+  prompts for a chatbot (model a piece that worked, script a reel, build a carousel, sell
+  without selling). The order was taken, not the text. Here they don't need a prompt:
+  the skills already read the case.
 
 What 30X says are claims from someone who sells training. They carry weight because they
 showed the proof (the two videos from the same day) and because the niche's peaks point
