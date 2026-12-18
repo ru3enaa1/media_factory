@@ -466,12 +466,59 @@ A slide can be a short video. The rest of the carousel stays the same.
 
 ### The story in sequence
 
+**What a story can do.** Instagram shows stories to the people who follow the account
+(its own ranking explainer). A story doesn't bring strangers: reels and Explore do. It
+keeps the ones who already came, sends them to the new post and opens conversations.
+So a story is judged against the followers, never against a reel's views, and an
+account with few followers gets few story views however good the story is. Before
+planning stories, check that the reels are bringing people in. Facebook and TikTok
+also have stories: check how each one shows them before assuming the same.
+
 - 3 to 7 frames. The first one is already moving or shows a hand.
+- **The first frame is the hook.** Most people leave there: in a 2025 benchmark of
+  brand accounts, about one in four left on the first story, and fewer on each frame
+  after it. It follows "The three-second hook": one idea, read at a glance, and a
+  reason to tap to the next frame.
 - The ask, in the fourth, with a single sticker: a poll or a question box.
-  It opens a conversation; it doesn't send people elsewhere.
+  It opens a conversation; it doesn't send people elsewhere. If the case's action is a
+  link (`caso/EMBUDO.md`), the link goes alone on the last frame, after the
+  conversation.
+- In the same benchmark, people tapped past still frames faster than past video, and
+  video frames reached a little more. Video for the first frame, stills for what is
+  read.
 - What is read stays inside the stories' safe zone.
 - Whoever answers talks with the owner (`caso/RESPUESTAS.md`). The factory doesn't write to
   anyone.
+
+**The story types.** Each sequence is one type. The type says what it is for and which
+sticker it carries:
+
+| Type | What it is for | Frames | Sticker |
+|---|---|---|---|
+| **The new post** | Sends followers to the day's post in its first hour, when the network judges it | 2 or 3: the problem the post solves, then the post shared with part of the cover hidden, so they tap through | None, or a poll on the problem |
+| **The poll on a pain** | Finds out who has the problem, with one tap | 3 or 4: the situation, the question, and the next day the result | A poll with two answers in the customer's words |
+| **The question box** | Collects questions in the customer's words. One that repeats is a piece (`caso/IDEAS.md`, `fuente` set to `cliente`) | 2: the context and the box | Question box |
+| **The answer** | Answers a question that came in (box, comment or chat), without the name, with the product on screen | 3 to 5: the question as it came in, the answer, the screen | None, or the link on the last frame |
+| **The quiz** | Tests a belief that a series fights. The wrong answer most people pick is a hook for a post | 2: the question and the result | Quiz |
+| **The slider** | Measures how much something hurts, with a swipe | 1 or 2 | Emoji slider |
+| **Behind the scenes** | Shows who is behind the product and what gets built this week | 3 to 5, with the owner's hands or voice | Question box |
+| **The countdown** | Announces the next episode of a series or a launch. Whoever taps "remind me" gets a notice when it ends | 1 | Countdown |
+| **Add yours** | The only sticker whose prompt travels: when someone answers with a story of their own, their followers see the prompt | 1: the prompt and the case's own answer | Add yours |
+
+**The highlights.** What answers a buyer's question stays on the profile as a
+highlight, named with that question (`../art/matrices.md`, the profile review). A
+sequence that wins goes into its highlight.
+
+**What is measured** (one row per sequence in `caso/METRICAS.csv`, with `maquina` set
+to `historia`): the views of the first frame against the followers, how many leave on
+the first frame, how many get to the last one, the replies and sticker answers, and
+the profile visits and link taps. A sequence wins by the conversations it opens, not by
+its views.
+
+**How many.** Small accounts post few. In that benchmark, accounts with 1,000 to 5,000
+followers posted about 12 stories a month. The accounts that posted longer sequences
+reached more people, but they were also the bigger accounts, so that isn't a rule. The
+case sets its rhythm in its plan.
 
 ## 8. Test, measure, triple
 
@@ -617,6 +664,13 @@ their offer and their way of speaking.
   carousel and what is sent for the word: from marketingskills (Corey Haines, MIT
   license), its copywriting, ad-creative, social and lead-magnets skills, read in
   December 2026 and put in our own words.
+- What a story can do, its types and what it measures: "Instagram Ranking Explained"
+  (Instagram, May 2023) says who sees stories, and that reels and Explore show mostly
+  accounts people don't follow. The 2025 Instagram Stories benchmark by Socialinsider
+  (brand accounts of 1,000 to 1 million followers, January to May 2025) gives the exits
+  by frame, stills against video and how many small accounts post. It is a vendor's
+  data: a reference, not a target. The types come from the stickers Instagram offers,
+  put in our own words.
 - The HRST pass: a storytelling formula (hook, relatable, show, takeaway) seen on
   Instagram in December 2026, author not identified. Put in our own words and tied to the
   rules it already had here.

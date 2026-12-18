@@ -68,7 +68,9 @@ from `caso/`; nothing about a specific case is written here.
    A week's batch carries the three stages (TOFU, MOFU, BOFU) in the split that
    `caso/EMBUDO.md` sets (`guion.md`, section 5, "The stage"), touches at least three
    of the four pillars in `guion.md`, and
-   it can include pieces without video (the formats in `guion.md`, point 7). It also fills
+   it can include pieces without video (the formats in `guion.md`, point 7). If the case
+   uses stories, the batch carries its sequences too, each with its type ("The story in
+   sequence"): at least one for each post worth sending followers to. It also fills
    what the profile puzzle is missing (`../art/matrices.md`, section 12).
    The order of the batch follows "What gets tested first" in `FABRICA.md`.
    Each piece in the batch states its series first and then its machine (`FABRICA.md`,
