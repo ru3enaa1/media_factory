@@ -9,8 +9,8 @@ The owner brings their product, their references and their tastes. The factory t
 into a system that fits their niche and what the brand is. The base is the matrices in
 [matrices.md](matrices.md): read them before starting. For everything that moves, and so
 a still doesn't look like a template, [movimiento.md](movimiento.md): the register, the
-full canvas, the first three seconds, the rules of motion, the video with a character,
-the closing and the finish without a generator. For the recorded voice, from the take to
+full canvas, the first three seconds, the rules of motion, the video with a character
+(generated or drawn in code), the closing and the finish without a generator. For the recorded voice, from the take to
 the video, [voz.md](voz.md).
 
 ## What the owner brings

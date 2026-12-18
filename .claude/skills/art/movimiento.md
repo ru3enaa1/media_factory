@@ -178,7 +178,9 @@ image, nor a good script by a cheap image.
 
 For the brand direct, or for the meme that ends in the product, when the case has a
 character, and only in the series that has it. The character doesn't pose or point:
-**it does the customer's task from start to finish**. The journey is the service.
+**it does the customer's task from start to finish**. The journey is the service. A
+character that comes out of the product's own shapes can be drawn in code instead,
+with no clips: section 8, "A character drawn in code".
 
 | Shot | Seconds | What happens |
 |---|---|---|
@@ -597,6 +599,46 @@ the idea, in one line. No bullets, no icons in circles and not the whole drawing
   touching the animation. Typefaces are loaded from a file of the case, not by name.
 - The canvas background, always opaque: otherwise a cut shows a white flash.
 
+**A character drawn in code.** A series with a character doesn't need a generator if
+the character comes out of the product's own shapes: the face the app already shows, the
+body of the logo, the dot pattern of the signature. It costs nothing per episode, needs
+no AI notice and never drifts between episodes, because it is the same code.
+
+- **Take it from the product, don't invent it.** Its body, its colors and its eyes are
+  read from the logo and the app's code (read, not touched). If the app already gives it
+  states (listening, asleep without signal), the character keeps them, and it never
+  shows a state the product doesn't have.
+- **Flat, in the logo's register.** If the logo is flat and naive, so is the character:
+  one color, no gradient, no highlight and no shadow inside; the floor shadow is a flat
+  patch of the ink at 6 to 10%. Light and volume turn it into a 3D toy and break the link
+  with the logo. The accounts that live off a single character draw flat bodies with
+  drawn expressions.
+- **The logo's eyes.** The same pair as the logo, with their sizes and spacing; no white
+  rim and no glint. No mouth unless the logo has one: the face is the eyes, the body and
+  a few marks.
+- **An expression sheet before the first episode.** Each expression drawn with strokes
+  in the ink (round caps, one stroke width for all) and few color marks: calm,
+  listening, the sarcastic half-lidded look, happy, surprised, asleep, melted, proud,
+  the blink. It lives in the case (`caso/marca/`), with the coordinates in the logo's
+  units, so every episode draws the same face.
+- **Gummy motion.** It squashes before a jump, stretches on the way up and springs on
+  landing; when it melts, the width grows as the height drops. Still, it breathes (about
+  2% of its height) and blinks every three to four seconds. One expression per beat,
+  held long enough to read.
+- **The outline moves a little:** a slight wobble, about 2% of its size, keeps it from
+  looking like a vector icon, never so much that it reads as another shape.
+- **The set doesn't change between episodes:** the brand's ground edge to edge, the line
+  on top in the title font, the character in the same place. The profile is recognized
+  without reading its name.
+- **The product enters as itself:** the real recording, as an object of the scene,
+  before the closing.
+- **It ends turning into the logo.** It's section 6's closing, born from the character:
+  the body comes apart into the brand's signature (the dot pattern, the stroke), the
+  signature assembles the logo's shape with its eyes, and that shape turns into the
+  logotype's letter, landing exactly on the last frame of the case's usual closing. The
+  sound logo's second 0 goes at the start of that turn, not at the start of the
+  dissolve.
+
 **The finish review.**
 
 - Capture the frames of each stretch and also look at them at 360 px wide, as on a
@@ -687,6 +729,12 @@ and the cost is compared by quoting the same clip on both generators.
   attention": from looking in December 2026 at the reels of an AI and marketing account
   that builds them with code and a faceless character (144 reels measured against their
   median and two shot by shot).
+- The character drawn in code (section 8): from looking in December 2026, with the
+  browser, at three accounts that live off a single character (one sarcastic about adult
+  life and posting almost daily, one that sells its own apps and once made its app the
+  treasure of a playable ad, one tender and weekly), each measured against its profile's
+  median; and from a case's first mockup, whose character with light and volume its
+  owner found "too 3D" next to the flat logo.
 
 It is said in our own words, and no one's code or prompts were copied. These are working
 hypotheses: they are checked against the case's retention and shares.
