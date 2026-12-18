@@ -616,6 +616,17 @@ no AI notice and never drifts between episodes, because it is the same code.
 - **The logo's eyes.** The same pair as the logo, with their sizes and spacing; no white
   rim and no glint. No mouth unless the logo has one: the face is the eyes, the body and
   a few marks.
+- **An outline, if the references have one and the logo doesn't.** Draw it in the
+  brand's own accent, a deeper tone of the body's color (the one the app uses for that
+  element, if it has one), not in black: it gives the drawn look of the references, stays
+  in the palette and sits softer on the body. One line, as thick as the face's marks,
+  with a slight pen pulse (the width varies a little, always the same at the same point).
+  It draws itself from the head down when the character forms; the marks (a drop, a
+  blush) go without one. **At the closing it takes the body's color** while the character
+  is still moving, so it becomes part of the body and the usual closing runs unchanged:
+  the logo has no outline and stays as it is. A separate effect for the line (breaking
+  it into dots that fly to the eyes) was tested and pulls attention away from the
+  closing.
 - **An expression sheet before the first episode.** Each expression drawn with strokes
   in the ink (round caps, one stroke width for all) and few color marks: calm,
   listening, the sarcastic half-lidded look, happy, surprised, asleep, melted, proud,
@@ -625,7 +636,7 @@ no AI notice and never drifts between episodes, because it is the same code.
   landing; when it melts, the width grows as the height drops. Still, it breathes (about
   2% of its height) and blinks every three to four seconds. One expression per beat,
   held long enough to read.
-- **The outline moves a little:** a slight wobble, about 2% of its size, keeps it from
+- **The edge moves a little:** a slight wobble, about 2% of its size, keeps it from
   looking like a vector icon, never so much that it reads as another shape.
 - **The set doesn't change between episodes:** the brand's ground edge to edge, the line
   on top in the title font, the character in the same place. The profile is recognized
@@ -733,8 +744,10 @@ and the cost is compared by quoting the same clip on both generators.
   browser, at three accounts that live off a single character (one sarcastic about adult
   life and posting almost daily, one that sells its own apps and once made its app the
   treasure of a playable ad, one tender and weekly), each measured against its profile's
-  median; and from a case's first mockup, whose character with light and volume its
-  owner found "too 3D" next to the flat logo.
+  median; from a case's first mockup, whose character with light and volume its owner
+  found "too 3D" next to the flat logo; and from that case's outline tests (black against
+  the brand's accent, and two closings for the line), where its owner kept the accent and
+  the line that takes the body's color.
 
 It is said in our own words, and no one's code or prompts were copied. These are working
 hypotheses: they are checked against the case's retention and shares.
