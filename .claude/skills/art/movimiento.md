@@ -579,15 +579,30 @@ the idea, in one line. No bullets, no icons in circles and not the whole drawing
 - Each effect has its cause on screen: the tap, the cut, the text that arrives, what
   falls into place, a riser before the payoff (only once). No synthetic chimes. A sound
   that repeats alternates two or three takes.
+- **Against the voice,** each effect by its role, below the voice's loudest moments: a
+  tap or a screen about 14 dB under, a whoosh about 12, a hit about 8. Starting points
+  from one source, adjusted by ear. From 6 to 12 subtle effects a minute, never on top
+  of a word. Only the two or three moments that matter most get a layered sound.
+- **An effect that matters has to be heard:** in its 0.3-second window it raises the
+  level by 4 dB or more. One buried under continuous speech is moved to a pause or
+  removed, not pushed up.
+- **The effects come from the case's library,** each clip with its source, its license,
+  its measured loudness and the pieces that used it, brought to about -20 LUFS before
+  they are placed.
 - The effect sounds one frame after its image.
 - The music comes in on its downbeat, not on the intro, and ends at the end of a bar,
   with a short fade under the closing. Without voice, the payoffs land on the strong
   beats. The frames per beat (frames per second × 60 ÷ beats per minute) are calculated
   from the beat number each time, not by adding.
 - The final loudness, between -16 and -14 LUFS integrated, with the true peak at -1 dBTP
-  or lower. It is measured on the finished file.
+  or lower. It is measured on the finished file, after the AAC encode: the encoder can
+  push the peak over the ceiling. If it does, raise the audio bitrate (256 or 320 kbps)
+  before lowering the ceiling.
 - The music, from the network's library or licensed. Never the music from someone else's
-  video.
+  video. A library that is free for commercial use can still get claims on YouTube
+  (`FABRICA.md`, "YouTube Shorts").
+- The last frame has picture and the closing's sound fades into silence, not into a cut:
+  the networks play the video again from frame 0.
 
 **The image that survives compression.**
 
@@ -696,6 +711,10 @@ is presented as what it is, and nothing is copied); what is uploaded comes from 
 product, never conversations, because its terms let the inputs pass to other providers;
 and the cost is compared by quoting the same clip on both generators.
 
+**Motion cloning** (models that move a new clip the way a reference video moves) is used
+only with the case's own videos as the reference. With someone else's video it would be
+copying the piece, not taking its structure.
+
 ## Where this comes from
 
 - From looking in December 2026, with the browser and without downloading anything, at
@@ -748,6 +767,12 @@ and the cost is compared by quoting the same clip on both generators.
   found "too 3D" next to the flat logo; and from that case's outline tests (black against
   the brand's accent, and two closings for the line), where its owner kept the accent and
   the line that takes the body's color.
+- The effects against the voice, their density, the 4 dB that make one heard and the
+  library with its licenses: from reading in December 2026 the sound guides of two
+  open-source editing skills, ghost-editor and claude-faceless-shorts-creator (MIT
+  license). The true peak checked after the AAC encode, from ffmpeg-skill (MIT license).
+  The last frame with picture because the video replays, from ghost-editor. The claims
+  on free libraries, from YouTube's help pages.
 
 It is said in our own words, and no one's code or prompts were copied. These are working
 hypotheses: they are checked against the case's retention and shares.

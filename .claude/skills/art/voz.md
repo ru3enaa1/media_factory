@@ -30,6 +30,19 @@ loudness are still in `movimiento.md`, section 8, "Sound".
 - All in one go. If someone makes a mistake, they pause and repeat the whole sentence;
   the cuts are made later.
 
+**When a line was said several times,** the take is picked like this:
+
+1. The script's sentences are numbered, and each stretch of the transcript gets the
+   number of the sentence it says, or an `x` if it is a restart or a mutter.
+2. Of each sentence, the take that keeps the meaning and flows. Between two good ones,
+   the later one: people warm up. What was said in one breath stays as one take.
+3. To catch the hidden restarts, the voice is split into islands of speech (pauses of
+   0.3 seconds or more) and each island is transcribed on its own. A transcription of the
+   whole file joins a restart and its repeat into one clean sentence.
+4. The cut goes on word times: 0.10 to 0.15 seconds before the first word and 0.20 to
+   0.30 after the last.
+5. Nothing that wasn't said goes on screen, not even in the subtitles.
+
 ## 3. Cleaning and leveling
 
 In this order, on the voice alone and before mixing:
@@ -53,6 +66,8 @@ In this order, on the voice alone and before mixing:
 8. **The final loudness is measured in two passes on the finished mix,** from -16 to -14
    LUFS with the true peak at -1 dBTP or lower (`movimiento.md`, section 8). A single
    pass can drift 1 to 4 LU: the first measures and the second applies what was measured.
+   The true peak is checked again on the encoded video, because the AAC encode can push
+   it over.
 
 A starting ffmpeg chain, **to be tested by ear** before it is taken as good:
 
@@ -103,8 +118,73 @@ as `caso/REGLAS.md` requires.
   you want to hear. The cloner copies the room, and a flat sample clones flat.
   A longer sample isn't always better: each model says.
 - **Check the model's license before using it for a business.** Some open voices
-  have weights for non-commercial use only.
-- If the tool offers an inaudible watermark, it stays on.
+  have weights for non-commercial use only, and the free plan of a hosted tool often
+  doesn't allow commercial use of what it makes. Paying for a plan is the owner's call.
+- If the tool offers an inaudible watermark, it stays on. Removing one, even by
+  filtering the band where it sits, is not done.
+
+**The four ways, from closest to the person to furthest.** When the owner's own voice
+doesn't sell (it sounds flat, tired or dull even after section 3), the case tries them
+in this order:
+
+1. **The same voice, better directed.** A take with the energy that's wanted (section
+   2), read standing, smiling on the friendly lines. It costs nothing and is still the
+   person.
+2. **Voice to voice.** The person performs the line, with their pauses, their rhythm
+   and their accent, and the tool swaps only the timbre for another voice. It is the
+   closest of the generated voices, because the delivery is human. The accent control
+   stays at zero so the local accent isn't lost. The new timbre needs its own rights: a
+   library voice whose license allows it, or a person who authorized it.
+3. **A cloned voice** of someone who authorizes it. The clone copies how the sample was
+   said: a flat sample gives a flat clone, and clones come out faster than their
+   reference. The sample is recorded slower than the piece (about 130 words a minute),
+   talking about something real instead of reading, from 12 to 25 seconds, with its
+   exact transcript. Two windows of the same recording are cloned and compared.
+4. **A library or designed voice.** The accent comes from choosing a voice of the
+   region, not from asking for it in the instructions. A designed voice (described in
+   words) is saved as a reference the first time, so it is the same voice in every
+   video.
+
+**Directing it so it doesn't sound like a machine:**
+
+- **Two texts:** what the voice says, with figures, acronyms and brand words spelled the
+  way they are said, and what the subtitles show, with the script's spelling. How each
+  brand word is said is written once in the case and reused.
+- **One sentence at a time,** with the sentences before and after as context if the
+  tool accepts it, so the melody carries over. A mood or emotion tag goes at the start of
+  the sentence, never in the middle, and changes along the script: the same tag on every
+  line sounds like a parody.
+- **Three takes of each sentence,** and pick one. In one measured test, more than four
+  found nothing better. A sentence that comes out rushed in every take is a problem with
+  the sentence: it gets rewritten.
+- **The speed between 0.85 and 1.15.** Outside that it stops sounding natural; if it
+  doesn't fit, the script changes. If the tool has a stability setting, a high value
+  flattens the voice: lower it before touching anything else.
+- **Few pause marks,** only where the tool supports them; too many make it speed up or
+  break. A full stop or a dash pauses more reliably than an ellipsis.
+- **After generating:** the pauses carry the room tone, and the voice gets the same room
+  as the rest of the mix. Digital silence between words and a voice drier than
+  everything else are what give it away.
+- **The subtitles,** with the word times the tool returns, if it returns them. If not,
+  it is transcribed with a multilingual model and aligned as in section 4. Words are
+  never spread evenly across the line.
+
+**The closeness test,** before a generated voice goes into a series:
+
+1. The same three lines from a real script, with three or four candidate voices, plus
+   the owner's own take as the control.
+2. Each take is transcribed again: a word the transcription gets wrong is regenerated.
+3. The pace is measured over the stretch with speech, not the whole file, against the
+   script's.
+4. The melody: a voice whose pitch moves less than about two semitones across a
+   sentence sounds flat (a rule of thumb from one source, measured with the pitch range
+   set for that voice).
+5. **Blind:** the takes without names and in random order, played on a phone to a few
+   people like the customer. Which one would they keep listening to, and which one
+   sounds like someone from around here? If the owner's own take wins, nothing changes.
+
+The winner and its settings go in `caso/ESTILOS.md`, and how it is declared, in
+`caso/REGLAS.md`.
 
 **The figure that speaks.** If a series' figure says something, it is animated with the
 real recorded voice, from its image and the audio. Lips are never put on a generated human
@@ -143,3 +223,14 @@ And with the video built:
 - From Open Generative AI (public repository, MIT license): the lip-sync
   modes.
 - From recording a case's first script with voice.
+- From a dozen open-source video skills found through a public post listing GitHub
+  repositories for making video with an AI agent, read in December 2026, among them
+  ghost-editor, agent-video-toolkit, Aria, claude-youtube-editor and HyperFrames (MIT or
+  Apache 2.0 licenses): the take picked per sentence and the islands of speech, the two
+  texts, one sentence at a time with its context, the takes and their ceiling, the
+  stability that flattens, the speed range, the room tone after generating, the clone
+  that copies its sample and runs faster, and the transcription round trip. Their tests
+  were in English; in other languages they are a starting point. None of them ran a
+  blind test: that one is the factory's.
+- From the voice-to-voice tool's public documentation: the accent control at zero keeps
+  the speaker's accent.

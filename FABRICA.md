@@ -409,6 +409,57 @@ testing without wearing out the followers.
   The API gives average watch time. The owner sends a screenshot of the graph for the
   pieces the shift asks for.
 
+## YouTube Shorts
+
+A case can add YouTube as one more network for the same vertical videos. The pieces don't
+change; a few rules do. Read on YouTube's help pages in December 2026:
+
+- **What counts as a Short:** a vertical or square video of up to three minutes.
+- **Music:** a Short over one minute with any claim on its music is blocked worldwide;
+  under one minute nothing changes. Music from YouTube's own Audio Library is never
+  claimed. A library that is free for commercial use elsewhere can still be registered by
+  someone in YouTube's Content ID: free to use doesn't mean free of claims.
+- **Links:** the links in a Short's description and comments can't be tapped. The action
+  goes in the voice and in the channel's profile links. A Short can carry one "related
+  video" link, only to a video of the same channel. A funnel that starts with a link
+  (`caso/EMBUDO.md`) decides which profile link takes people there.
+- **AI disclosure:** the "AI use" attribute in YouTube Studio, set when uploading. YouTube
+  asks for it on realistic content that was made or altered, and its announcement names a
+  synthetic voice narrating a video. Cloning your own voice for a voice-over doesn't need
+  it. YouTube can also add its label on its own, for example when a generation tool wrote
+  content credentials (C2PA) into the file, and that label can't be removed. The line is
+  still the one in `caso/REGLAS.md`.
+- **The file:** the same original that goes to the other networks ("Original or
+  nothing"). YouTube recommends AAC at 48 kHz in stereo, at 384 kbps, and about 8 Mbps of
+  video at 30 frames per second.
+- **The safe zone:** YouTube publishes none for organic Shorts. Third-party measurements
+  put its interface at about 15% of the height at the top, 22% at the bottom, 5% on the
+  left and 15% on the right: at 1080 × 1920, 288, 422, 54 and 162 px. It is wider at the
+  top and on the right than the engine's zone. What is read in a piece that also goes to
+  Shorts stays inside the ad zone (`movimiento.md`, section 8, "The safe zone, measured"),
+  which covers both.
+- **No end screens:** Shorts don't carry them. The piece's own closing does the work.
+- **The loop:** the Short starts over at once, so the last frame has picture, never
+  black, and the closing's sound leads into frame 0 without a jolt.
+- **Scheduling:** YouTube Studio on a computer schedules uploads; its help page doesn't
+  name Shorts, so the first scheduled Short is checked once it goes out.
+- **The numbers:** in YouTube Studio. There is no API in the factory ("The study"); the
+  owner brings them, and they are read like the other networks' ("What counts as a
+  winner").
+
+**From a long recording to Shorts.** If the case has a long recording of its own (a
+talk, a class, a live session), it can give Shorts:
+
+- Candidates of 25 to 40 seconds that stand on their own. A candidate that leans on what
+  came before ("as I said", a "he" with nobody named) or ends mid-sentence is dropped.
+- Each one scored from 0 to 100 on hook (30%), coherence (25%), emotion (20%), how much it
+  says for its length (15%) and payoff (10%). A hook that contradicts something, opens a
+  question, or carries a figure, a name or a lived experience scores high; "so today I
+  want to talk about…" scores low. More than 30% filler lowers the score.
+- Each cut starts on a word, preferably at the start of a sentence, and ends at the next
+  full stop, in the middle of the silence that follows.
+- The text on screen at the start doesn't repeat the first words spoken.
+
 ## What counts as a winner
 
 In this order:
