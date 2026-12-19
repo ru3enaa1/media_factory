@@ -53,7 +53,9 @@ from `caso/`; nothing about a specific case is written here.
    pieces or few views, say the data
    isn't enough to draw a conclusion.
    Also say at which funnel step the most people are dropping off, and compare against
-   what the owner defined as validating in `caso/EMBUDO.md`. Use the diagnosis in "What
+   what the owner defined as validating in `caso/EMBUDO.md`. If a reading or verdict date
+   from `caso/EMBUDO.md` has arrived, read its kill criteria first (`FABRICA.md`, "When to
+   stop"): reach before results, the offer and the factory separately. Use the diagnosis in "What
    counts as a winner" to say where each piece fails (the hook, the body, the sends,
    the profile or the funnel). An own piece that wins goes into `caso/BANCO.csv` with
    `fuente` set to `propio`.

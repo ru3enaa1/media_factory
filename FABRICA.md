@@ -529,7 +529,7 @@ The factory does not come with a fixed funnel. Each case declares its own in
 - **How you know which network** each person came from (a tag in the link, a code, a
   question).
 - **Who talks** and the channel's rules.
-- **What counts as validating**, with a number and a date.
+- **What counts as validating**, with a number and a date, and **when to stop** (below).
 - **The input rules:** two or three things that depend only on the case and are counted
   every week (how many pieces go out, how fast replies are given, how many people get the
   follow-up question). The shift looks at them before the results: if the input was not
@@ -553,6 +553,72 @@ Each week's counts go to `caso/EMBUDO.csv`, one row per step and per network. Ch
 channels means changing that file: the scripts, the captions, `/feedback` and the
 measurement follow it.
 
+## When to stop
+
+A case and its factory can fail separately. The offer can be wanted while the content
+reaches no one, or the content can reach many while nobody wants the offer. Each case
+writes both kill criteria in `caso/EMBUDO.md` before the results come in, and the shift
+reads them on their date.
+
+- **A state and a date.** "If by this date this state hasn't been reached, we stop or
+  change." Setting them in advance keeps the decision from being made in the heat of the
+  moment (Annie Duke, *Quit*, 2022).
+- **Read every month, decide at the quarter.** The meetings to pivot or persevere go on
+  the calendar in advance: not every few weeks, not every several months (Eric Ries,
+  *The Lean Startup*). In practice, a reading at the end of each four-week round and a
+  verdict after three.
+- **A zero counts only if the offer reached people.** Before a count of zero actions is
+  read as a verdict, count how many people outside the account got past the first 3
+  seconds during the round, organic and paid together. With zero actions out of N
+  people, all that can be said with 95 % confidence is that the true rate is below 3 in N
+  (the rule of three; Hanley and Lippman-Hand, JAMA, 1983). The case sets N from the rate
+  that would matter to it. Below N, the round says nothing about the offer, and what gets
+  fixed is the reach.
+- **Talking to people runs alongside.** Content tests the channel. Whether the offer
+  serves someone is learned faster face to face: a capped number of conversations a
+  week, within the owner's time, counted in the funnel with their own origin (Paul
+  Graham, "Do things that don't scale").
+- **The offer's verdict.** On the date, the case stops or is rethought when the reach was
+  there in most rounds and both the action and the use stayed red. Rethinking is not
+  closing: another group, another offer, or stopping. If use is green and the content
+  brings no actions, the offer works and the channel doesn't: the channel changes.
+- **The factory's verdict.** On the same date, it looks only at what the factory
+  controls, and only at organic:
+  - the input rule: pieces out on their date, 90 % or more of each round;
+  - reach: at least one round in which organic alone got N people past 3 seconds;
+  - attention improving against itself: the last five reels on the network that shows
+    them to strangers all beat the median of the first five. Five out of five happens by
+    chance once in 32 (the sign test, `medicion.md`);
+  - every network of the case shows the pieces to someone outside, or was dropped by
+    decision.
+
+  If it fails, the factory changes (hooks, formats, networks), not the case.
+- **Organic as a channel is judged later.** Agencies speak of 3 to 6 months to see
+  results and 6 to 12 to build a community. These are estimates, not controlled studies.
+  The accounts that say "I grew in three months" are the ones that grew; the others don't
+  post about it (survivorship bias). The case sets a second date, around six months out,
+  to judge organic as a source of actions.
+- **The owner's time is a limit too.** If the case stops for lack of time before the
+  date, it is said that way: it wasn't tested, which is not the same as not working.
+
+## Answering where people already ask
+
+Someone who asks in public for a product like the case's, in the comments of a similar
+product or of the niche, is looking right then. Answering by hand, as the brand, brings in
+the first users one at a time. The networks treat repeated or templated comments, and
+comments with links or codes, as spam, and they publish no limit. So:
+
+- **Only where someone asks or describes the problem.** Never on just any post, and
+  never against the other product.
+- **One reply written for that person.** It answers what they asked, without promises,
+  links or numbers; the profile says how to take the first step.
+- **No private message** to someone who didn't write first (the case's channel rules).
+- **Human pace:** a few a day, never the same text.
+- **The factory finds the threads (only looking) and drafts the replies.** The owner
+  reviews and posts them.
+- **Counted with its own origin:** replies posted, replies that got an answer, and the
+  actions of people who say they came from a comment.
+
 ## Promotion rule
 
 - When a video goes past **100,000 views**, the shift suggests promoting it.
@@ -561,6 +627,17 @@ measurement follow it.
   for ads (`caso/OFERTA.md`).
 - Separate from that rule, the direct-response test (`/ads`) keeps running: what each
   action brought in by an ad costs decides whether to keep paying.
+- **Buying the test's reach.** When organic doesn't get the N people a round needs
+  ("When to stop"), a small budget buys that reach. Each week it goes to the reel with
+  the best 3-second rate, with the objective set to video views (ThruPlay), not
+  followers or messages.
+  - Followers are not what makes the next piece go out. Instagram says reels are
+    distributed by how people receive them, not by follower count. Meta has made no
+    statement that paying raises organic reach.
+  - The budget comes from the cost per thousand and the case's own 3-second rate:
+    N ÷ (1,000 ÷ CPM × rate).
+  - It stops for the round once that round has its N. What it brings is counted apart,
+    and it is left out of the factory's verdict.
 - The factory suggests. The owner pays and approves.
 
 ## The paid test
