@@ -200,6 +200,9 @@ And the qualified conversation always wins, not the bare conversation.
   (Navarro). A hook only goes on a body whose first seconds carry on with what that hook
   opened (`../shift/guion.md`, "The body of the reel").
 - **A log of hooks is kept** with their click and their retention. PRACTITIONER.
+- **The evidence on the creative itself** (standing out without hiding the brand, one
+  message, when the brand shows up, naming who it's for, seasons) and the five questions
+  each ad answers before it's launched: `creativo.md`.
 
 ## 8. After the click
 

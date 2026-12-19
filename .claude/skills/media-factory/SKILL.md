@@ -123,6 +123,30 @@ skips is measuring, learning and the queue.
 5. Leave it in `caso/salida/entregas/` like any proposal (`FABRICA.md`, "The folders"),
    and ask the owner whether it goes into `caso/COLA.csv`.
 
+## The evidence base
+
+What the skills repeat about attention, selling and numbers is checked against studies
+and the platforms' own pages, in four files. Each claim carries its strength (OFFICIAL,
+STUDY, PRACTITIONER, OPINION or FACTORY, as in `../ads/metodo.md`), its source, what it
+means in the factory, and a list of what not to repeat as fact.
+
+| File | What it holds | Who reads it |
+|---|---|---|
+| `enganche.md` | The first three seconds, curiosity, open loops, cuts, mistakes and losses, contrarian hooks, stories, showing, what gets sent | `/shift` (the hook and the body), `/caption`, `/linkedin`, `/art` (the first three seconds), `/study` (breaking a piece down) |
+| `medicion.md` | What each platform counts, how to read a retention curve, hook and hold rate, small numbers and when a format can be judged | `/shift` (Measure and Learn), `/study`, `/ads` (the weekly reading), `/bridge` |
+| `persuasion.md` | Effort and switching, plain words, acts over intentions, options and prices, free, selling in conversation, loss aversion | `/feedback`, `/ads` (the text and what comes after the click), `/caption`, `/shift` for BOFU pieces, and `caso/RESPUESTAS.md` and `caso/OFERTA.md` |
+| `../ads/creativo.md` | Standing out without hiding the brand, one message, when the brand shows up, outcome and feature, naming who it's for, seasons, and the five questions before launching an ad | `/ads`, `/spy` |
+
+- **A new rule from a creator** comes into a skill as PRACTITIONER or OPINION until it's
+  checked. Once checked, its verdict and its source go in the matching file, and the
+  skill links there instead of repeating it.
+- **Evidence doesn't decide alone.** Almost none of it was measured on short video or
+  in the case's market. It says where to start; the case's own numbers say what stays
+  (`medicion.md`, section 4).
+- **What's under "Do not repeat as fact"** isn't said in a piece, a caption or a reply,
+  even if a reference says it.
+- The files are read again when a platform changes what it counts, or once a year.
+
 ## What the owner does, not the factory
 
 Posting and scheduling, talking with people, paying, approving every expense (image

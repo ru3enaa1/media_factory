@@ -105,6 +105,10 @@ deceives. If the owner rules out a type of reference, it's written down in
       the bottom one, in `caso/MERCADO.md`, with the date.
     - The captions and hashtags noted stay for `/caption`'s study.
 
+**Reading the numbers.** Why the median and not the average, how noisy a rate is on few
+views, and how to read a retention curve: `../media-factory/medicion.md`. What a hook, a
+story and a payoff do, by the evidence: `../media-factory/enganche.md`.
+
 ## The bank: `caso/BANCO.csv`
 
 One row per studied piece that's useful. It's what the machines read when they build the batch.

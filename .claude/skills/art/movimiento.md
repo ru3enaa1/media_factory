@@ -148,17 +148,20 @@ back to show the result. One movement per shot; the camera arrives and stays. Wh
 tapped stays inside the safe zone. The screen is recorded at two or three times its size
 so it can be zoomed without looking blurry.
 
-## 5. AI video: character in action, cinematic scene or animated world
+## 5. AI video: character in action, cinematic scene, animated world or the figure in a real place
 
-Three forms of video made with AI. The first two use generated clips; the third, a few
-generated images and all the motion in code. All three show the real product, which is
-never generated, and all three go through "is there a generator?" (below).
+Four forms of video made with AI. The first two use generated clips; the third, a few
+generated images and all the motion in code; the fourth, a photo of a real place and the
+figure moving over it, in code or with a generator. All four show the real product, which
+is never generated, and all go through "is there a generator?" (below). The fourth is the
+only one that can be made with no AI at all: a real photo and the figure in code.
 
 | Form | What for | Cost | How often |
 |---|---|---|---|
 | **Animated world** | Explaining something (a trick, a mistake, how it's done), with the series' figure or without a figure | A few images | The cheapest. How many go in the profile is set by the case |
 | **Character in action** | The brand direct or the meme that ends in the product, in a series with a character | Several clips | The episodes that are worth it |
 | **Cinematic scene** | The brand direct with a serious tone | Several clips | The episodes that are worth it |
+| **The figure in a real place** | Explaining something where it happens, with the series' figure living in a photo of the customer's place | A photo, or a few clips | As often as the animated world; with a real photo, no AI notice |
 
 **The series picks the form, not the machine.** Each series of the case has its register
 and, if it has one, its figure (`caso/ESTILOS.md` and `FABRICA.md`, "The series rules;
@@ -401,6 +404,44 @@ structure and what the case already has:
 It is less action than an animated clip, but it meets the motion rules and the first
 three seconds. The script notes "without a generator", to compare it later with a
 generated one if permission arrives.
+
+### The figure in a real place
+
+The series' drawn figure lives inside a photo of the customer's place: it peeks out from
+behind the counter, jumps onto it, marks the real objects and steps aside for the
+product. The flat drawing against the real photo is the contrast that stops the scroll;
+what makes it believable is that the photo touches the figure.
+
+| What puts it in the photo | How |
+|---|---|
+| **Something real covers it** | An edge of the photo (the counter, a box, a door frame) cuts the figure while it's behind. The cut follows the edge's real line, measured on the photo: in perspective it is rarely horizontal, and a horizontal cut leaves a strip of air under the figure |
+| **It stands on the surface** | Its base follows the slope of the surface where it stands, and leans with it. In perspective the slope changes with depth (a counter's back edge and front edge don't slope the same), so it's measured at the point it stands on |
+| **Contact shadow** | A soft dark ellipse where it touches, turned with the surface, smaller and lighter when it jumps. None while it's behind |
+| **Depth** | A little bigger as it comes forward |
+| **Its marks on real things** | In the figure's line color, drawn stroke by stroke: it circles an object, points with an arrow, writes the question next to it. They leave before the product comes in |
+| **The product as an object** | The real screen comes in as a glass card resting on the surface, with its shadow (section 2) |
+| **No cutout edge** | The figure keeps only its own outline, without the white edge of a sticker: that edge makes it look pasted on. The handwritten labels can carry a soft halo so they read over a busy photo |
+| **Flat figure, graded photo** | The photo takes the series' grade (`matrices.md`, section 10); the figure stays flat, as in its sheet |
+| **One camera** | A slow push-in over the whole frame, the same for the photo, the marks and the figure |
+
+**Two ways to make it:**
+
+- **In code,** with the engine: the photo is the background and the figure is drawn in
+  code (section 8, "A character drawn in code"), so everything above is controlled frame
+  by frame. With a real photo of a business, with written permission from whoever owns
+  it and with no people or private data in view, the piece carries no AI notice; with a
+  generated photo it does.
+- **With a generator:** the drawing and the photo as references, and one action per clip
+  ("the drawing comes in from the left and jumps onto the counter"). It goes through "is
+  there a generator?". Each clip is reviewed against the figure's sheet: generators tend
+  to add a mouth, change the line or give the drawing volume, and a clip that changes the
+  figure is discarded. It carries the AI notice.
+
+**Which series.** It's a way of placing the figure a series already has. A series without
+a figure doesn't borrow another's to use this form (`FABRICA.md`, "The series rules; the
+machine doesn't mix"). If the owner decides that a figure moves to another series, or
+lives in two, that goes in `caso/ESTILOS.md` as a decision with its date, and the figure
+keeps one sheet in both.
 
 ## 6. The closing
 
@@ -782,6 +823,12 @@ copying the piece, not taking its structure.
   license). The true peak checked after the AAC encode, from ffmpeg-skill (MIT license).
   The last frame with picture because the video replays, from ghost-editor. The claims
   on free libraries, from YouTube's help pages.
+
+- The figure in a real place: from a public reel by a video creator (December 2026, about
+  8.8 times their account's median over its last 28 reels) where a hand-drawn doodle,
+  animated with a generator, lives over real photos of a restaurant; and from a case's
+  mockup of the same idea in code, where its owner asked for no cutout edge and for the
+  figure to lean with the counter's perspective.
 
 It is said in our own words, and no one's code or prompts were copied. These are working
 hypotheses: they are checked against the case's retention and shares.

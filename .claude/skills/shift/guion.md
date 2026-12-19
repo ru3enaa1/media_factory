@@ -146,6 +146,13 @@ Working rules:
 A weak hook isn't fixed with production. If all three come out weak, one of the
 three inputs is missing: go back to what people ask.
 
+**What the evidence says.** These rules were checked against studies and the platforms'
+pages in `../media-factory/enganche.md`. In short: the first three seconds are the one
+window every network measures by name; a gap pulls most when it's moderate and closes
+inside the piece; a concrete mistake stops a few more people, but fear doesn't, and a
+loss frame doesn't persuade more; question hooks lean negative in headline tests. None of
+it was tested on short video, so the case's retention decides.
+
 ### The hook forms
 
 Each type is written with one of these forms. The number goes in the script, next to the
@@ -174,9 +181,12 @@ people past the three seconds in the case.
 | F18 | The well-known reference | Trick | Something everyone knows, named in words, against how simple it is here. Never its image, its character or its music |
 | F19 | The reveal | Trick | "Look what's inside". In a carousel, the envelope or the zoom |
 | F20 | The date | Timeliness | Something real from the season or from a date that can be verified |
+| F21 | The turn I didn't see | Trick | "I thought the problem was X, until I saw Y": a belief reversed by something seen. Only with a real story from the case, or told as an example |
+| F22 | Can it be done in this time? | Trick or number | "Can you close the day in two minutes?": a task and the time the product really takes for it, measured. Never a result for the business |
 
 Not used: someone else's result ("my client made this much"), urgency that doesn't exist,
-the superlative ("the best") and "stealing" someone's idea. "What it cost me to learn this"
+the superlative ("the best"), "stealing" someone's idea, and "you're losing money" without
+a fact from `caso/` (`../media-factory/enganche.md`, section 5). "What it cost me to learn this"
 and "before and after" only with a fact that is in `caso/`.
 
 The form doesn't decide on its own. In the first account studied with the median, the same
@@ -391,6 +401,8 @@ Not everything is video. These are built in code and are a cheap way to test a m
 | **Contrarian idea** | A line that contradicts a common tip in the niche. The following slides back it up with something seen in the product |
 | **Backwards advice** | Numbered series: one slide with deliberately bad advice, said by a character or a seasonal object, and the next one with what you actually do. The caption repeats the bad advice, gives the good one, the why and three steps |
 | **Screenshot quote** | A short line from the founder shaped like a text post, and a word to comment |
+| **Three levels** | The same thing done badly, well and very well, one per slide or per beat, with what changes between them. The last level is the case's way, shown in the product. The bad one is never a real person's or a competitor's work |
+| **The list that fills** | A checklist on screen that fills item by item as each one is said. The cover says how many, and the list delivers exactly that. It gets saved because it's a list |
 | **Our own meme** | A customer situation that is funny because they know it: two panels or an image with one line on top. The second slide shows what is seen in the product |
 
 ### The mix: backwards advice in action
@@ -532,6 +544,9 @@ case sets its rhythm in its plan.
   reel becomes a carousel and a story, and the carousel becomes a reel. The idea stays;
   the form and the hook form change.
 - What wins goes into `caso/BANCO.csv` with `fuente` (source) set to `propio`.
+- **How many pieces before judging,** and how far small numbers can be trusted:
+  `../media-factory/medicion.md`, sections 3 and 4 (medians, the sign test, five or more
+  pieces).
 
 ## 9. Equipping an AI video
 
@@ -683,6 +698,13 @@ their offer and their way of speaking.
   prompts for a chatbot (model a piece that worked, script a reel, build a carousel, sell
   without selling). The order was taken, not the text. Here they don't need a prompt:
   the skills already read the case.
+
+- The hook forms F21 and F22, the three levels and the list that fills: from public
+  carousels and a reel that a case's owner shared in December 2026 (hook templates,
+  psychology principles for static ads with a bad, good and excellent level, and a
+  checklist reel). The form was taken, not the text, and the time challenge was adapted
+  so it never promises a result. The evidence on hooks is in
+  `../media-factory/enganche.md`.
 
 What 30X says are claims from someone who sells training. They carry weight because they
 showed the proof (the two videos from the same day) and because the niche's peaks point

@@ -68,6 +68,8 @@ it you can still run ads, and then the ad tests a hypothesis, it doesn't scale a
      the change has to be noticeable: changing the background doesn't count. Each one
      gets a letter, its own tag in the link and its own prefilled text ("Hi, I saw
      ad B"), so you know which one brought each person.
+   - Each one answers the five questions in `creativo.md` before it's launched. Two
+     "no" answers and it isn't launched.
    - They follow `caso/REGLAS.md` and the network's ad policies: no promised results,
      no commercial music, and labeled if they are mostly generated or use a
      generated voice (`caso/REGLAS.md`), or whenever the network's policy asks.

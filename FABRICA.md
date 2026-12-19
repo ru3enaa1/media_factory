@@ -485,7 +485,7 @@ not follow the account. That is why they are recorded like this in `caso/METRICA
 | Likes per reach | likes ÷ reach | Whether it pleased those who already follow |
 | Followers per reach | followers gained ÷ reach | Whether the profile convinces |
 | Non-follower reach | the percentage the network gives | Whether the network is recommending it |
-| Past 3 seconds | the percentage the network gives | Whether the hook worked |
+| Past 3 seconds | the percentage the network gives; Instagram now shows its opposite, the skip rate | Whether the hook worked |
 | Average time | in seconds | Whether the story holds up |
 | Own multiple | views ÷ median of the case's own pieces | Whether it broke from the account's usual |
 
@@ -500,10 +500,17 @@ not follow the account. That is why they are recorded like this in `caso/METRICA
 - Followers without action: too few MOFU and BOFU pieces in the batches, or the funnel
   (`caso/EMBUDO.md`).
 
+**The retention curve.** Read against the case's own pieces of the same length, with
+each dip marked to its frame and the last seconds left out. The shapes creators name
+("bad hook", "bad call to action", "going viral") say where to look, not the cause:
+`.claude/skills/media-factory/medicion.md`, section 2.
+
 **When there is a pattern.** With fewer than about 30 of the case's own pieces, what you
 see are hints. From there, patterns are looked for in this order: those that get past 3
 seconds, the hook form, the machine, the length, the topic, whether it was answered in the
-first hour and, last, the day and time.
+first hour and, last, the day and time. A single format is judged sooner, by the sign
+test against the case's own median: five or more pieces, with the rule written before
+posting (`.claude/skills/media-factory/medicion.md`, section 4).
 
 ## The funnel is a plug
 

@@ -93,7 +93,7 @@ output (`caso/salida/`) are never versioned.
 
 | Command | What it does |
 |---|---|
-| `/media-factory` | The guide: the order in which the skills are chained, from setting up a case to running ads, which one to use alone for a single job, and what you do at each step |
+| `/media-factory` | The guide: the order in which the skills are chained, from setting up a case to running ads, which one to use alone for a single job, and what you do at each step. It also keeps the evidence base the other skills read: what studies and the platforms say about hooks, retention, small numbers, selling and ad creative, each claim with its strength and its source |
 | `/study` | Studies the creators in your niche. Finds the videos and carousels that beat their author's usual, drops the paid ones, breaks them down into hook, proof and payoff, and fills the bank of what works |
 | `/spy` | Looks at what competitors, neighboring niches and format references from other industries are paying to promote, and what their audience asks for in public. Pulls out the format that repeats and translates it to your case |
 | `/art` | Builds how your case looks. Takes the essence of the brand from its product and turns it into a system: one style per series, where the color goes in each setting, the rhythm of the profile and the color grade |

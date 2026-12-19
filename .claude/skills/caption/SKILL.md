@@ -24,6 +24,9 @@ writes.
   something, with samples from other accounts and other countries. They are useful to
   start. What decides is your own data: the caption type and the hashtag set are
   experiment variables, just like the hook.
+- What the evidence says about first lines (questions, negative words, a gap that
+  closes) is in `../media-factory/enganche.md`; about offers and plain words, in
+  `../media-factory/persuasion.md`.
 
 ## Studying
 

@@ -42,6 +42,10 @@ email or a transcribed call. Which channel the case uses and what rules it has i
    of the messages). A late reply weighs on the score even if the text is good: an
    interested person who waits cools off.
 
+The evidence behind these points (follow-up questions, adapting the pitch, refuting
+the objection, reply time, social proof) is in `../media-factory/persuasion.md`, section
+6. What it says not to repeat as fact isn't used in a reply either.
+
 ## After
 
 - If a new question came up, add it to `caso/RESPUESTAS.md` with its answer and a
