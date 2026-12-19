@@ -595,8 +595,8 @@ the piece solves decide; in the art, that it looks like the brand and not cheap.
 
 **Which of the three forms.** The series sets it, with its register and its figure
 (`caso/ESTILOS.md`), not the machine. AI is the technique; the series stays the same
-with AI or without it, and its figure isn't lent to another series (`FABRICA.md`, "The series
-rules; the machine doesn't mix"). In cost, the animated world is the cheapest: a few
+with AI or without it, and its figure isn't lent to another series unless the owner
+decides it (`FABRICA.md`, "The series rules; the machine doesn't mix"). In cost, the animated world is the cheapest: a few
 images and the motion in code. The character in action and the cinematic scene cost
 clips and are saved for the episodes that are worth it (`../art/movimiento.md`, section
 5).

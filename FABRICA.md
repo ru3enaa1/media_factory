@@ -147,6 +147,10 @@ several series use it, each in its own register. So:
 
 - A series' figure is not carried over to another. The character from the humor series
   does not appear in the serious series, even if both use the same machine.
+- Only the owner can decide that a figure lives in two series. It's written in
+  `caso/ESTILOS.md` with its date; the figure keeps a single sheet, and in each series it
+  takes that series' register (the one who jokes in one series teaches in the other,
+  without the joke). The machine never makes that move on its own.
 - A serious series does not take on the meme form just because it uses AI.
 - If a piece does not fit any series, propose a new series with its own set, instead of
   lending it another series' face.

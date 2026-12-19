@@ -165,7 +165,8 @@ only one that can be made with no AI at all: a real photo and the figure in code
 
 **The series picks the form, not the machine.** Each series of the case has its register
 and, if it has one, its figure (`caso/ESTILOS.md` and `FABRICA.md`, "The series rules;
-the machine doesn't mix"). A figure belongs to a single series. If the series that
+the machine doesn't mix"). A figure belongs to a single series, unless the owner decides
+it lives in two (same place). If the series that
 explains has no figure, the animated world goes without it, and the product, a hand or
 the objects of the place lead the way. Two series can use the same form and look
 different: each with its register, its set and its style.
