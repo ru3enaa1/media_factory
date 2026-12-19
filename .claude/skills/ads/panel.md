@@ -5,7 +5,9 @@ with a command, has its own design in the terminal and its own shortcuts. The sa
 a browser window, which is the only one that gets customized.
 
 **Status: designed, not built.** It's built in `motor/panel/` before rung 1
-of the case's ladder, and ships with the engine at the end of the test.
+of the case's ladder, and ships with the engine at the end of the test. It shares its
+engine, its terminal design and `caso/panel.json` with the schedule panel
+(`../shift/panel.md`), which is built first.
 
 ## What it shows
 
