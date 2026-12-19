@@ -134,7 +134,10 @@ in this order:
    and their accent, and the tool swaps only the timbre for another voice. It is the
    closest of the generated voices, because the delivery is human. The accent control
    stays at zero so the local accent isn't lost. The new timbre needs its own rights: a
-   library voice whose license allows it, or a person who authorized it.
+   library voice whose license allows it, or a person who authorized it. It works best
+   when the performer and the new voice are alike: the tool's documentation says accents
+   convert best between similar ones. A voice of another gender or region than the
+   performer goes through the closeness test like any other candidate.
 3. **A cloned voice** of someone who authorizes it. The clone copies how the sample was
    said: a flat sample gives a flat clone, and clones come out faster than their
    reference. The sample is recorded slower than the piece (about 130 words a minute),

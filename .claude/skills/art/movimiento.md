@@ -711,6 +711,15 @@ is presented as what it is, and nothing is copied); what is uploaded comes from 
 product, never conversations, because its terms let the inputs pass to other providers;
 and the cost is compared by quoting the same clip on both generators.
 
+**3D in code.** If a case's style asks for volume (a product that turns, objects with
+depth, a set to move through), a three.js scene runs in the same Chrome that films the
+pieces, with no generator and no AI notice. Two conditions: the scene is moved by the
+piece's time, which the engine sets frame by frame, never by its own clock, so every
+capture comes out the same; and the code is written for the three.js version that is
+installed, because its interface changed a lot between versions. A skill with current
+three.js knowledge (Three.js Skills, MIT license) helps with the second. The style is the
+case's choice: flat, 3D, real footage or a mix, by series.
+
 **Motion cloning** (models that move a new clip the way a reference video moves) is used
 only with the case's own videos as the reference. With someone else's video it would be
 copying the piece, not taking its structure.
