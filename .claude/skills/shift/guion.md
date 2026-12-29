@@ -217,7 +217,7 @@ than at guessing the best one. The winner is decided by the case's retention.
 | Beat | Seconds | What happens |
 |---|---|---|
 | **Hook** | 0 to 3 | The above |
-| **What's at stake** | 3 to 7 | Why it matters now and to whom |
+| **What's at stake** | 3 to 7 | Why it matters now and to whom. It opens with the amplifier: one sentence (below) |
 | **The beats** | 2 to 4 each | One idea per beat, and the frame changes in each one |
 | **The answer** | Before the halfway point | What the hook promised is already visible. It isn't saved for the end |
 | **The payoff** | The last 3 | What the viewer takes away, and a single ask (section 6) |
@@ -229,6 +229,12 @@ Working rules:
   different one, the bridge is rewritten too. If not, people leave right after the hook,
   and the numbers blame the hook when what failed was the joint: the drop shows in who
   stays to the halfway point, not in the three seconds.
+- **The amplifier** is the first sentence after the hook, and only one. The hook stops
+  the scroll and opens a question; the amplifier makes the answer worth waiting for. It
+  raises what the question means to the viewer: what it costs them, how often it happens
+  to them, or what they had taken for granted. It doesn't answer, doesn't introduce
+  anyone and doesn't repeat the hook in other words. In a piece without a voice it can be
+  one line on screen or one image. Test: cover it. If nothing is lost, it wasn't one.
 - Three beats in a row of pure idea lose people. One of them shows the
   product, the scene or the number.
 - The last line repeats a word from the hook. The end calls back to the beginning and the
@@ -241,6 +247,29 @@ Working rules:
 - Subtitles go inside the video, always: many people watch without sound.
 - In a reel that explains, the promise stays written at the top for the whole video
   (`../art/movimiento.md`, section 5, "What holds attention").
+
+### The body by its goal
+
+The table above is the frame. What goes inside depends on what the piece is for, and that
+is decided before writing: a piece that tries to teach and move at the same time usually
+does neither.
+
+| Goal | When | The order |
+|---|---|---|
+| **Teach** (how something is done) | The viewer wants to be able to do it | Name the thing · what most people do · why it falls short · the way that works, step by step |
+| **Tell** (how someone went through it) | The viewer has to feel seen before they trust | Before · the moment they realize · what they do · how it ends, tied back to the before |
+| **Feel** (what it is like) | A brand piece, with little or no text | The same four steps as Tell, each one carried by a sensation (light, water, cloth, noise, silence), not by an explanation. The product appears as what changes the feeling |
+
+- In **Tell**, the ending says what changed for the person. A figure or a result only if
+  it is in `caso/`; otherwise the ending is a scene, never a promise.
+- "What most people do" is said about the habit, not about the viewer.
+- **Two optional parts,** only in pieces of more than about 25 seconds: a second hook
+  right after the first thing of value, which opens the next question; and a question left
+  open early and closed at the end. If it isn't closed, it's a trick, and it isn't used.
+- **The ask is the next step of what was just seen.** It names who it is for, says what
+  they get and follows from the last beat. The action is the one in `caso/EMBUDO.md`.
+- The goal is noted in the script, next to the stage. Pieces are compared within the same
+  goal.
 
 ### The HRST pass
 
@@ -710,3 +739,8 @@ What 30X says are claims from someone who sells training. They carry weight beca
 showed the proof (the two videos from the same day) and because the niche's peaks point
 the same way: in the message, what decides is the hook and the topic. Even so, they are
 working hypotheses and are checked against the case's data.
+- The amplifier, the body by its goal, the two optional parts and the ask as a next step:
+  from a public reel by a creator who teaches short-form scripts (December 2026), put in
+  our own words. They sell coaching, so their claim that the amplifier carries people past
+  the first ten seconds is a hypothesis: the retention graph of the case's own pieces
+  decides. "Feel" is ours.

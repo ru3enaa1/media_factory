@@ -444,6 +444,36 @@ machine doesn't mix"). If the owner decides that a figure moves to another serie
 lives in two, that goes in `caso/ESTILOS.md` as a decision with its date, and the figure
 keeps one sheet in both.
 
+### The felt film: moments, lettering and the product's gestures
+
+For a brand piece whose goal is to make someone feel (`../shift/guion.md`, "The body by
+its goal"). Three layers, and each has one job:
+
+| Layer | Its job | How |
+|---|---|---|
+| **The moments** | They rule. What the person lives | Five to eight close shots of one person or of hands, each around one sense (light on the skin, cold water, cloth, a laugh, rain on glass). Real, or generated from the same reference so the face holds |
+| **The lettering** | It says what the image doesn't | One word or short line per moment, large, at the same place. A long line only at the turn |
+| **The product's gestures** | They join one moment to the next | The movements of the interface, without its screens: the sheet that rises, the card that opens, the button that turns and becomes a window, the check that lands, the arrow that goes back. Its illustrations appear small and moving, never as the main image |
+
+- **One object crosses the whole piece.** A dot, a thread, a light: it causes each
+  transition and ends as part of the closing. If a cut works the same without it, that
+  cut isn't joined yet.
+- **How it's used is told by the gesture** (touch, keep, go back), not by a screen. The
+  gesture has to be true: if the product needs four steps, the text doesn't say one touch.
+- **Dense and empty take turns.** After a run of cuts every half second to a second, a
+  held shot of three or four seconds with almost nothing. The turn goes there.
+- **Three devices that say something, not just decorate:** the frame that splits into the
+  moments already seen (too much at once); a word or an image that breaks into dots and
+  falls (it's forgotten); many dots that, seen from far away, are the person (it adds up).
+- **The first question comes back** near the end, word for word, and this time it's
+  answered with the same moments from the beginning.
+- **An abstract version isn't enough on its own.** If the frames only show patterns,
+  icons and words, the piece explains but nobody lives it. Test: with the lettering
+  covered, does each frame still make you feel something?
+- Generated moments carry the network's AI notice, and count toward the profile's share.
+- A film like this can say little about the product. The caption carries what it is and
+  how to get it.
+
 ## 6. The closing
 
 The closing lands the story; it doesn't give an order. A "do this" card at the end looks
@@ -464,6 +494,11 @@ generic and salesy, and breaks the feeling that everything was flowing.
   go.
 - The whole closing lasts 3.5 to 4.5 seconds. It comes in with the color flood or, over a
   scene, with a shadow that comes down and the logotype over the last shot.
+- **The field is a choice, not a habit.** Going dark isn't the default: if the piece has
+  its own field (a wall, a sky, a pattern), the closing stays on it and only the line, the
+  logotype and the tagline change color until they read well (`cierre.js`, `colores` and
+  `velo`). The flood is for when the last shot leaves no room to read, or when the jump
+  means something. If there is a figure, it stays for the closing.
 - The line stays the time it takes to read: half a second plus 0.3 per word, counted
   from its first word. The logotype comes when it leaves, so a long line makes the
   closing longer, up to about 4.6 seconds with eight words.
@@ -833,3 +868,8 @@ copying the piece, not taking its structure.
 
 It is said in our own words, and no one's code or prompts were copied. These are working
 hypotheses: they are checked against the case's retention and shares.
+- The felt film: the grammar (a small word with the image, a held pause between dense runs,
+  the frame that splits, the motif that returns) from two public brand films by agencies
+  seen on Instagram in December 2026, watched without sound. The three layers, the
+  product's gestures as transitions and the test come from a case whose owner rejected two
+  versions: one that showed the app and one made only of patterns.

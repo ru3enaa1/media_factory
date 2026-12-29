@@ -19,6 +19,10 @@
 //              plano con una sombra que baja desde arriba (escena, para un plano oscuro) o
 //              con una claridad que baja desde arriba (luz, para un plano claro, como un
 //              cielo)
+//   colores    { fondo, texto, acento, logo, lema }: overrides any of the colors above, so the
+//              closing can stay on the piece's own field instead of the brand's dark one
+//   velo       false removes the shade over the last shot (escena, luz) when its field is
+//              already plain enough to read on
 //   origen     { x, y } de donde sale la inundación
 //   y          el centro de la frase (px); por defecto, el centro de la zona segura
 //   logotipo   el texto del logotipo; si falta, la variable --logotipo-texto de la marca
@@ -70,7 +74,7 @@
   function crear(c, raiz, W, H) {
     if (!c || c.desde === undefined) return () => {};
     const sobre = COLORES[c.sobre] ? c.sobre : 'tinta';
-    const col = COLORES[sobre];
+    const col = { ...COLORES[sobre], ...c.colores };
     // Las letras salen de la marca del caso; su hoja puede cargar después: se leen al pintar.
     const leer = () => c.logotipo || getComputedStyle(document.documentElement).getPropertyValue('--logotipo-texto').trim().replace(/^["']|["']$/g, '');
     const texto = leer();
@@ -98,7 +102,7 @@
     const marca = h('div', { class: 'cz-marca', style: `top:${yc - 120}px` }, logo, lema, accion);
     const fondo = h('div', { class: 'cz-fondo', style: `background:${col.fondo}` });
     const sobreLaEscena = sobre === 'escena' || sobre === 'luz';
-    const velo = sobreLaEscena ? h('div', { class: 'cz-velo' + (sobre === 'luz' ? ' luz' : '') }) : null;
+    const velo = sobreLaEscena && c.velo !== false ? h('div', { class: 'cz-velo' + (sobre === 'luz' ? ' luz' : '') }) : null;
     const el = raiz.appendChild(h('div', {
       class: 'cz',
       style: `--cz-texto:${col.texto};--cz-acento:${col.acento};--cz-logo:${col.logo};--cz-lema:${col.lema}`,

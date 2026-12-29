@@ -91,6 +91,8 @@ from `caso/`; nothing about a specific case is written here.
      three of at least two types, note the type and the form of each one ("The hook
      forms"), run them through "The hook review" and pick one; the others stay as
      variants. If none passes the first-frame test, it isn't produced.
+   - The amplifier: one sentence right after the hook. And the goal of the body (teach,
+     tell or feel), which sets its order (`guion.md`, "The body by its goal").
    - The body, in beats ("The body of the reel"). A carousel follows "The carousel
      machine", and a story, "The story in sequence".
    - Context: what, where, when.
