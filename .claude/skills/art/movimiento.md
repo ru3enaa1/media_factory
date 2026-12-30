@@ -474,6 +474,58 @@ its goal"). Three layers, and each has one job:
 - A film like this can say little about the product. The caption carries what it is and
   how to get it.
 
+### The small documentary: a big form for an everyday life
+
+The grammar of a film about a great founder, used for the ordinary customer. The contrast
+between the form and the subject is what moves people. About 35 seconds, in this order:
+
+1. **A screen inside the screen.** An old television, a projector or a window shows
+   something immense; the line that names the viewer is already there in the first frame,
+   and the camera goes into the screen.
+2. **The burst.** Five or six extreme close-ups, 0.1 to 0.15 s each, the tiny next to the
+   immense. Stills are enough: each one gets a small zoom and a hit in the sound.
+3. **The wall of screens.** Nine cells that switch on one by one, with the center cell
+   black. The phrase is written there, and the black cell grows until it is the cut.
+4. **One verb, one world.** Each everyday verb gets a scene where the trade changes scale
+   (a loaf the size of a planet). It isn't an illustration of the job: it's how big it
+   feels. A sideways push joins them.
+5. **The black.** Under a second, with the sound cut. Then portraits looking at the
+   camera, half a second each. If they are generated, no name, no quote, and nothing that
+   suggests they use the product.
+6. **The card and the question.** A plain light card, then the question alone in a wide
+   shot, unanswered for three seconds.
+7. **The answer is the real product** (a real piece of its screen, never generated), and
+   the same last scene, out of focus, receives the logo.
+
+One light film grain over everything ties together clips that don't match. Its weak point:
+the product arrives late (around 70 %). For a paid ad, compare it with a piece that shows
+the product in the first third, and carry the small logo from the first frame.
+
+### The design in motion: one color, squares and objects
+
+For showing several functions without filming the screen. It's built in code; a generator,
+if there is one, only makes the objects.
+
+- **One color does everything.** It floods the canvas, highlights a word, marks a cell and
+  closes. The accent appears only for what is missing or owed.
+- **The square comes from the product's world** (a notebook's grid, a tile, a stitch). It
+  floods cell by cell from the point of the last action, with an uneven edge; it switches
+  off to open the next scene; it assembles the logo; and it counts (one cell, one unit).
+- **The word made of things.** In the hook, one letter per line is a real object of the
+  trade with the same diameter as the letter. They swap twice and then become type.
+- **The frame with four handles** takes the text, then the objects (one every 0.1 s,
+  slowing down on the one that matters), and grows into the product's card. Something
+  always passes from one scene to the next.
+- **The highlighter block** sweeps behind the word 0.1 s before the word lands.
+- **The turning objects.** Generate one 3 × 3 sheet of objects on the piece's own plain
+  background, then one clip of the sheet with every object turning in place and a still
+  camera: nine turntables for the price of one clip. In code, lift the background to
+  white and draw with multiply, over a soft patch of the background color so the grid
+  doesn't show through. Clip each cell so neighbors don't leak.
+- **No empty instant.** The next headline enters while the last one leaves. Check the cuts
+  at ten frames a second: a half-second sheet doesn't show the gap.
+- **A counter only stops on real values.** Snap it to the sums, not to in-between figures.
+
 ## 6. The closing
 
 The closing lands the story; it doesn't give an order. A "do this" card at the end looks

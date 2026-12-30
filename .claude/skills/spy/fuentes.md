@@ -15,6 +15,14 @@ in a real pass: the first time it's used, correct it here. The rest was checked 
   Searching by a loose keyword brings noise. Sort by "Most recent" or by impressions.
 - **For ring 2:** search by the words of the problem, not by brand.
 
+## When a public Instagram video doesn't play well
+
+Some videos with unusual widths show stripes or a black frame in the browser. Open the
+post's embed page (the post's link plus `/embed/`) and press play there: it usually serves
+a smaller, clean version. To study the rhythm, move the video in steps and look at several
+frames side by side, waiting for each step to finish before the next. It's only for
+looking: nothing is downloaded or reused.
+
 ## Google Ads Transparency Center (YouTube)
 
 - **Where:** `adstransparency.google.com`.
